@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.DS_Store
+.env
+.env.*
+!.env.example
+*.local
+public/pdfs/
+public/figures/
+data/raw_annotations/
+*.zip
+*.pdf
+*.sqlite*

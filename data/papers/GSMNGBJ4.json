@@ -1,0 +1,488 @@
+{
+  "zoteroKey": "GSMNGBJ4",
+  "title": "AROMA : Augmented reality optimized tone mapping",
+  "year": 2026,
+  "venue": "ACM Transactions on Graphics",
+  "itemType": "journalArticle",
+  "authors": [
+    "Alexandre Chapiro",
+    "Krzysztof Wolski",
+    "Edgar Velázquez-Armendáriz",
+    "Jon McElvain",
+    "Ajit Ninan",
+    "Rafał K. Mantiuk"
+  ],
+  "normalizedAuthors": [
+    "Alexandre Chapiro",
+    "Krzysztof Wolski",
+    "Edgar Velázquez-Armendáriz",
+    "Jon McElvain",
+    "Ajit Ninan",
+    "Rafał K. Mantiuk"
+  ],
+  "teamId": "meta_cambridge",
+  "doi": "10.1145/3842539",
+  "pdfFile": "pdfs/GSMNGBJ4.pdf",
+  "downloadFilename": "Chapiro等-2026-AROMA_Augmented_reality_optimized_tone_mapping.pdf",
+  "pdfSizeMB": 27.42,
+  "pdfSha256": "1188f32ca53d31aaa6d69f69eeab277a61478357f13aa1450809276d27762c98",
+  "pageCount": 14,
+  "categoryId": "4",
+  "primaryTag": "4.2",
+  "secondaryTags": [
+    "1.2"
+  ],
+  "archetype": "algorithm_system",
+  "priority": "P0",
+  "rqMapping": [
+    "RQ2",
+    "RQ3",
+    "RQ4"
+  ],
+  "relatedVersions": [],
+  "titleZh": "AROMA：面向光学透视增强现实的感知优化色调映射算法",
+  "facets": {
+    "deviceType": [
+      "haploscope_bench",
+      "ost_hmd"
+    ],
+    "stimulusType": [
+      "short_text_reading",
+      "icons_symbology_ui",
+      "3d_objects_graphics",
+      "none_or_general"
+    ],
+    "backgroundType": [
+      "uniform_solid",
+      "textured_cluttered"
+    ],
+    "lightingCondition": [
+      "multi_level_controlled"
+    ],
+    "motionState": "static",
+    "compensationMechanism": [
+      "tone_color_mapping_algo"
+    ]
+  },
+  "verificationStatus": "full_text_verified",
+  "oneLineTakeaway": "AROMA 通过“部分环境光补偿 + 超阈值感知全局色调曲线 + 轻量保边局部细节增强 + 饱和度校正”的实时色调映射管线，在 3:1–10:1 低加光对比度下取得相当于提升 45%–59% 显示亮度的主观画质增益，并在消费级 AR 眼镜上以 3.99 ms/帧（约 250 FPS）稳定运行。",
+  "quickBullets": [
+    "低对比度显著增效：在 3:1–10:1 加光对比度下，AROMA 达到同等主观画质（JOD）可降低 31%–37% 显示亮度，等效提升 45%–59% 亮度。",
+    "客观画质全档位领跑：CVVDP-TM 在 5–50 cd/m² 全部 6 档入眼环境光下居首，较 Qian 等（2024）OST 基线平均提升 +0.63 至 +0.73 JOD。",
+    "消费级眼镜端侧实时运行：仅依赖常规 ALS 标量环境光，在 Meta Ray-Ban Display（AR1 Gen 1）上异步 Vulkan 仅需 3.99 ms/帧（约 250 FPS）。"
+  ],
+  "keyMetrics": [
+    {
+      "label": "等效亮度增益",
+      "value": "+45%–59%（省亮 31%–37%）",
+      "tone": "accent"
+    },
+    {
+      "label": "端侧异步帧耗时",
+      "value": "3.99 ms（Ray-Ban Display）",
+      "tone": "neutral"
+    },
+    {
+      "label": "客观画质领先",
+      "value": "+0.63–0.73 ΔJOD vs 基线",
+      "tone": "neutral"
+    }
+  ],
+  "researchQuestionBrief": "光学透视增强现实（OST-AR）因物理加光混合与功耗散热受限，实际有效对比度往往低于 6:1–10:1，如何构建一条仅依赖常规环境光传感器（ALS）且算力极轻的实时色调映射流水线，在不改变原图审美意图的前提下最大限度保真感知亮度、对比度与色彩？",
+  "experimentOverviewBrief": "研究包含三部分实证：(1) 在双 31.1 英寸 Eizo CG3146（86 cm）与 76 英寸 DynaScan 背景屏（210 cm）构成的高精度 AR 双眼分视仪台架上，由 40 名正式被试（另含 10 名预实验）对 9 张内容图 × 2 种静态背景（纯色与 1/f 噪声）× 3 档背景亮度（3/10/60 cd/m²）× 5 档加光对比度（3:1–10:1）做 2IFC 成对画质比较；(2) 用 CVVDP-TM 在 5–50 cd/m² 环境光下与 Qian 等（2024）OST 色调映射器对比；(3) 在 Meta Ray-Ban Display（Snapdragon AR1 Gen 1，640×640@30 Hz）与 Meta Quest 3 上实测纯 Vulkan 与 Halide 帧耗时。",
+  "mechanismExplanation": "在加光混合机制下，环境光 Y_amb 直接抬高显示黑位，使传统物理对比度急剧坍塌，而人眼在低亮度区间对相同物理对比度的超阈值感知又显著弱于高亮度区间。AROMA 不试图 100% 扣除全部环境光（否则在强环境光下有效动态范围被压死），而是仅执行部分环境光补偿（k_comp = 0.25），再在原生线性色彩空间的对数域提取“亮部取最大通道防裁剪、暗部取伪亮度防灰阶泛光”的混合色调值；随后利用基于 MIP-map 局部对比度加权的直方图，求解以 Peli 超阈值感知对比度模型与 castleCSF 对比敏感度峰值为权重的 33 节点单调二次规划全局色调曲线（环境光越强，暗部斜率越陡并整体提亮画面），并叠加 0.5 Hz 因果盒式时域滤波消除闪烁；接着复用第 5 级 MIP-map 做保边双线性上采样与上限 1.3 的自适应细节增益，补回被全局压缩和环境光吞噬的高频细节；最后用平滑斜率驱动的饱和度校正防止色调压缩后色彩过饱和，并将纯黑（透明）像素排除在直方图统计之外，避免稀疏 AR 界面边缘被过度锐化。",
+  "mechanismSections": [
+    {
+      "title": "部分环境光补偿与混合对数色调提取",
+      "body": "在加光混合机制下，环境光 Y_amb 直接抬高显示黑位，使物理对比度急剧坍塌，而人眼在低亮度区间对相同物理对比度的超阈值感知又显著弱于高亮度区间。AROMA 仅执行部分环境光补偿（k_comp = 0.25）而非 100% 扣除（避免强光下有效动态范围被压死），再在原生线性色彩空间的对数域提取“亮部取最大通道防裁剪、暗部取伪亮度防灰阶泛光”的混合色调值。"
+    },
+    {
+      "title": "超阈值感知全局色调曲线与时域防闪烁",
+      "body": "利用基于 MIP-map 局部对比度加权的直方图，求解以 Peli 超阈值感知对比度模型与 castleCSF 对比敏感度峰值为权重的 33 节点单调二次规划全局色调曲线（环境光越强，暗部斜率越陡并整体提亮画面），并叠加 0.5 Hz 因果盒式时域滤波消除动态闪烁。"
+    },
+    {
+      "title": "保边局部细节增强与透明像素边界保护",
+      "body": "复用第 5 级 MIP-map 进行保边双线性上采样与上限 1.3 的自适应细节增益，补回被全局压缩和环境光吞噬的高频细节；最后用平滑斜率驱动的饱和度校正防止色调压缩后过饱和，并将纯黑（透明）像素排除在直方图统计之外，避免稀疏 AR 界面边缘过度锐化。"
+    }
+  ],
+  "empiricalFindings": [
+    {
+      "headline": "低对比度下等效增亮45%–59%",
+      "claim": "在 3:1–10:1 加光对比度及 3/10/60 cd/m² 背景亮度下，AROMA 完整版（全局色调曲线 + 局部细节增强 + 色彩校正）与仅全局版均显著提升主观画质；完整版达到同等主观感知画质（JOD）所需的显示亮度比无映射降低 31%–37%，等效于将显示亮度提升 45%–59%。",
+      "sourceAnchor": "p.1 Abstract; p.11–12, Sec.9, Fig.12",
+      "metricAndUnit": "主观画质增益：JOD（Just-Objectionable-Difference）；等效亮度节省 31%–37%（等效亮度提升 45%–59%）；加光对比度 3:1–10:1",
+      "grade": "primary_empirical",
+      "researchDetail": "40 名正式被试经 Perez-Ortiz & Mantiuk (2017) 异常值检测剔除 4 人后，采用自助法 N-way ANOVA（Perez-Ortiz et al. 2019）检验：加光对比度、背景亮度与色调映射类型三个主效应均高度显著（p ≪ 0.01），所有交互效应均不显著（p ≫ 0.05）。仅全局版同样带来显著画质收益（Fig.12 插图显示等效亮度降低约 14%–19%），叠加局部细节增强后收益几乎翻倍。"
+    },
+    {
+      "headline": "CVVDP-TM全档位客观评测领跑",
+      "claim": "在基于感知差异指标 CVVDP-TM 的客观仿真评测中，AROMA 完整版在 5–50 cd/m² 全部 6 档入眼环境光水平下均取得最高平均 JOD 分数，仅全局版稳居第二，完整版较近期 OST-AR 色调映射基线 Qian 等（2024）平均每对提升 +0.63 至 +0.73 JOD。",
+      "sourceAnchor": "p.9–10, Sec.8, Table 1, Fig.8",
+      "metricAndUnit": "CVVDP-TM JOD（满分 10.0）：AROMA full 8.35±0.55（5 cd/m²）至 6.53±0.50（50 cd/m²）；Qian 等 7.72±0.30 至 5.80±0.59；无映射 7.83±0.28 至 5.64±0.70",
+      "grade": "primary_empirical",
+      "researchDetail": "仿真设定 L_P = 200 cd/m²、Y_black = 0.1 cd/m²，参考图采用匹配 200 cd/m² 无环境光显示。在 100–400 cd/m² 更高环境光下趋势一致，但作者指出此时加光对比度已极低，实际产品需协同拉高显示亮度或启用硬件电致调光。"
+    },
+    {
+      "headline": "消费级AR眼镜端侧仅耗时3.99ms",
+      "claim": "纯 Vulkan 端侧实现在 Meta Ray-Ban Display（Snapdragon AR1 Gen 1，640×640@30 Hz）上以异步流水重叠方式仅耗时 3.99 ms/帧（约 250 FPS），远低于 33.3 ms 帧预算；在 Meta Quest 3 上仅需 0.72 ms/帧。",
+      "sourceAnchor": "p.11–13, Sec.10, Fig.13, Table 3",
+      "metricAndUnit": "端到端帧耗时：Ray-Ban Display 3.99 ms（异步）/ 7.75 ms（串行，节省 48%）；Quest 3 0.72 ms（异步）/ 1.27 ms（串行，节省 43%）；Halide 路径 14.6 ms",
+      "grade": "primary_empirical",
+      "researchDetail": "Ray-Ban Display 分阶段耗时（Table 3，100 帧中位数，30 帧预热，锁频）：GPU 融合色调提取与保边非锐化掩模 2.56 ms（~3 KiB）、加权直方图 0.30 ms（~16 KiB）、应用色调曲线 0.48 ms（~0.5 KiB），CPU Cortex-A55 活跃集法求解 33 节点 QP 1.47 ms（~36 KiB；若退化为非超阈值版 Eq.14 为 1.40 ms，仅快 5%）。采用故意延迟 1 帧的双缓冲异步架构，其 1 帧滞后远短于 0.5 Hz 时域盒式滤波窗口，主观不可察觉。"
+    },
+    {
+      "headline": "透明黑排统计与增益封顶抑制光晕过饱和",
+      "claim": "将纯黑像素（在加光 OST 中等效透明背景）排除出直方图统计并保持零输出，以及对局部细节增益设置上限 g_max = 1.3 与平滑斜率饱和度校正，是避免稀疏 AR 界面边界过度锐化光晕和肤色/色彩过饱和的关键机制。",
+      "sourceAnchor": "p.8–9, Sec.6–7, Fig.6–7",
+      "metricAndUnit": "关键超参数：k_comp = 0.25，λ = 0.01，g_max = 1.3，32×32 分块 MIP-map（n=5），21-tap 三角斜率平滑，σ = 1.0（log2 单位）",
+      "grade": "secondary_empirical",
+      "researchDetail": "Sec.7（p.9）定性消融与 Fig.7 显示：不做色彩饱和度校正会导致压缩后肤色明显泛红过饱和；不排除零值像素会使大片透明背景与亮前景间的极端阶跃霸占对比度预算，扭曲全局曲线并在 UI 边缘引发刺眼光晕。"
+    }
+  ],
+  "applicableBoundaries": [
+    {
+      "dimension": "ambient_illuminance",
+      "detail": "主观验证仅覆盖 3、10、60 cd/m² 三档室内典型入眼背景亮度（对应室内第一人称亮度数据集的第 25、50、75 百分位），未在无调光户外强日照（数百至数千 cd/m²）下做真人验证；户外极端强光下仍需依赖电致/光致调光镜片将入眼背景压回可映射区间。",
+      "sourceAnchor": "p.9–10, Sec.8–9, Table 2; p.13, Sec.11"
+    },
+    {
+      "dimension": "background_feature",
+      "detail": "出于功耗考虑，AROMA 仅读取单标量环境光亮度 Y_amb（来自 ALS），不获取逐像素真实世界背景图像；虽在 1/f 噪声背景上验证有效，但面对高对比度局部强光源（如台灯）或密集文字/高频纹理背景时，无法做空间自适应局部避让或抗频谱掩蔽。",
+      "sourceAnchor": "p.2, Sec.2.1; p.3, Sec.4; p.13, Sec.11"
+    },
+    {
+      "dimension": "device_optics",
+      "detail": "主观画质实验是在高均匀性双 Eizo + 分束镜光学台架（45 ppd，无波导彩虹纹/亮度不均）上完成的，真实光波导眼镜的光学串扰、色散与非均匀性未进入主观实验；且 OST 硬件无法在无局部光学遮挡器件时凭算法凭空生成纯黑。",
+      "sourceAnchor": "p.9–10, Sec.9, Fig.9; p.13, Sec.11"
+    },
+    {
+      "dimension": "stimulus_color_luminance",
+      "detail": "算法目标是保持自然图像、人脸与通用界面（含 3 张未公开展示的生产力刺激）的整体亮度与对比度感知等价，未专门建模同时对比（Simultaneous Contrast）色偏或透明知觉分层（Scission），亦未以阅读速度或短文本误读率作为核心因变量。",
+      "sourceAnchor": "p.10–11, Sec.9, Fig.10; p.13, Sec.11"
+    },
+    {
+      "dimension": "motion_state",
+      "detail": "主观评测全部在静态头位、静态背景图下完成；虽然算法设计了 0.5 Hz 因果盒式时域滤波器以抑制视频/环境光变化闪烁，但未对步行转头等快速动态场景做实证用户测试。",
+      "sourceAnchor": "p.7–8, Sec.5.4; p.10, Sec.9"
+    }
+  ],
+  "enterpriseImplications": [
+    {
+      "content": "将 AROMA 作为显示合成管线末端的常驻后处理模块，与自动亮度控制（如 Kim et al. 2025）和电致调光协同部署：在同等视觉清晰度下可下调微显示器驱动亮度 31%–37%，直接换取显著的整机续航延长与镜腿温控余量，且无需开启高功耗前摄画面分析。",
+      "sourceType": "paper_explicit",
+      "sourceAnchor": "p.1–3, Sec.1–2.3; p.11–12, Sec.9–10",
+      "a4Relevance": "回应 RQ4 视觉通道与硬件功耗极限：在硬件亮度受限时，感知色调映射可作为纯软件层的高性价比增效底座。"
+    },
+    {
+      "content": "对智能眼镜稀疏通知、悬浮卡片与透明背景界面，必须严格执行“零值（透明黑）像素排除统计”策略，并结合 1 帧异步 GPU+CPU 流水与 0.5 Hz 时域滤波，既防止黑底透明区扭曲色调曲线引发文字光晕，又把端侧算力压至 4 ms 以内。",
+      "sourceType": "paper_explicit",
+      "sourceAnchor": "p.7, Sec.5.4; p.9, Sec.7; p.12, Sec.10",
+      "a4Relevance": "直接指导 A4 后续在暗黑模式/半透明遮罩界面上接入实时对比度优化时的透明像素边界处理。"
+    },
+    {
+      "content": "在面向短文本阅读的轻量化信息提示眼镜中，AROMA 的标量环境光色调映射不能完全替代“遮罩/字色策略”：面对密集电脑文档或局部高亮窗框等空间高度不均匀背景时，建议将 AROMA 用于全局画质与功耗兜底，同时叠加针对文字区域的适度底板遮罩或视图避让以对抗局部视觉掩蔽。",
+      "sourceType": "careful_extrapolation",
+      "sourceAnchor": "p.3, Sec.4; p.13, Sec.11（基于原文标量 Y_amb 与局部掩蔽局限向 A4 文本场景审慎推演）",
+      "a4Relevance": "精准界定 RQ2/RQ3 中“全局算法补偿”与“局部字色/遮罩补偿”的分工边界，避免企业误以为单一色调映射即可包治强杂乱文字背景。"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig2_pipeline",
+      "tier": "A_original_crop",
+      "src": "./figures/GSMNGBJ4/fig2_pipeline.png",
+      "caption": "AROMA 完整实时色调映射处理流水线及模块消融效果对照（无映射 / 缺细节增强 / 缺色彩校正 / AROMA 完整输出）",
+      "sourceAnchor": "Fig.2, p.4",
+      "oneLineRead": "主链在原生色彩空间的对数色调域串行执行全局曲线、保边细节增强、饱和度校正与部分环境光补偿，上方并行支路通过局部对比度加权直方图与时域滤波实时更新曲线。",
+      "boundaryNote": "截取自原文 p.4 Fig.2（~288 DPI）；顶部与右下图像为加光环境下的常规屏幕模拟呈现，作者提示普通显示器无法完全复现真实 OST-AR 观感。"
+    },
+    {
+      "id": "fig12_subjective_jod",
+      "tier": "A_original_crop",
+      "src": "./figures/GSMNGBJ4/fig12_subjective_jod.png",
+      "caption": "光学台架主观心理物理验证结果：加光对比度（3:1–10:1）与感知画质增益（JOD）关系及同等画质下的显示亮度节省比例（插图）",
+      "sourceAnchor": "Fig.12, p.12",
+      "oneLineRead": "在 3:1–10:1 全部加光对比度下，AROMA 完整版（绿色星标）持续大幅领先仅全局版与无映射；沿水平等画质线对照，可降低 31%–37% 显示亮度（等效增亮 45%–59%）。",
+      "boundaryNote": "截取自原文 p.12 Fig.12（~324 DPI）；数据为双 Eizo+DynaScan 静态光学台架上跨 9 张内容图平均结果（背景亮度 3/10/60 cd/m²，误差棒为置信区间）。"
+    },
+    {
+      "id": "formula_aroma_objective",
+      "tier": "C_formula_card",
+      "src": null,
+      "caption": "AROMA 部分环境光补偿与超阈值感知对比度全局优化目标公式",
+      "sourceAnchor": "Eq.1, Eq.15, Eq.18, Eq.21, p.3 & p.5–6",
+      "oneLineRead": "先按比例 k_comp 仅补偿部分环境光，再用 Peli 超阈值感知比（结合 castleCSF 检测阈值）与残留环境光衰减因子 c_R 共同约束 33 节点单调色调曲线，优先保真对比度而非机械匹配绝对亮度。",
+      "boundaryNote": "公式基于标量均匀环境光 Y_amb 与非色度（亮度通道）对比度敏感度峰值，实验中取 k_comp = 0.25、λ = 0.01。",
+      "formulaLatex": "Y_{\\text{comp}} = k_{\\text{comp}} Y_{\\text{amb}}, \\quad c_R(Y) = \\frac{Y}{Y + Y_{\\text{amb}} - Y_{\\text{comp}}}, \\quad \\pi(c, Y) = \\frac{c}{c_T(Y)}",
+      "formulaVariables": [
+        {
+          "symbol": "Y_amb",
+          "meaning": "经调光镜片（若有）后进入人眼的平均环境光亮度（ALS 标量估计）",
+          "unit": "cd/m² (nit)"
+        },
+        {
+          "symbol": "k_comp",
+          "meaning": "部分环境光补偿比例（实验固定为 0.25，避免强光下有效动态范围被扣空）",
+          "unit": "无量纲 (0, 1]"
+        },
+        {
+          "symbol": "c_R(Y)",
+          "meaning": "未被补偿的残留环境光对显示亮度 Y 处物理对比度的衰减系数",
+          "unit": "无量纲 (0, 1]"
+        },
+        {
+          "symbol": "c_T(Y)",
+          "meaning": "由 castleCSF 峰值无彩色对比敏感度取倒数得到的对比度检测阈值",
+          "unit": "无量纲对比度"
+        },
+        {
+          "symbol": "π(c, Y)",
+          "meaning": "亮度 Y 下的超阈值感知对比度（物理对比度与检测阈值之比）",
+          "unit": "阈值倍数 (JND 尺度)"
+        }
+      ]
+    }
+  ],
+  "compareEligible": true,
+  "nonEmpiricalCompareCard": null,
+  "experiments": [
+    {
+      "expId": "exp1",
+      "expLabel": "Exp 1: 光学台架主观心理物理画质评测（2IFC + ASAP）",
+      "summary": "在双 31.1 英寸 Eizo + 76 英寸 DynaScan 高精度 AR 双眼分视仪上，由 40 名正式被试（另 10 名预实验）评估无映射、仅全局与完整 AROMA 在 5 档加光对比度与 3 档室内背景亮度下的感知保真度与等效亮度增益。",
+      "core10": {
+        "deviceAndOptics": {
+          "status": "reported",
+          "value": "定制 AR 双眼分视仪台架（2 台 31.1\" Eizo CG3146 侧置显示器经分束镜投射虚像 + 1 台 76\" DynaScan DK751DH5 背景屏），FoV 46°×26°，45 ppd",
+          "sourceAnchor": "p.9–10, Sec.9, Fig.9"
+        },
+        "sampleSizeAndDemographics": {
+          "status": "reported",
+          "value": "总计 N = 50（10 名预实验 + 40 名正式实验；剔除 4 名异常值后分析 36 人）；年龄与性别均衡（采集后按规范销毁人口学明细）；视力正常或矫正至正常，通过石原氏色盲测试",
+          "sourceAnchor": "p.9–11, Sec.9"
+        },
+        "experimentalDesign": {
+          "status": "reported",
+          "value": "混合/不完全被试内成对比较设计：每人完成 9 张基图中的 3 张 × 2 背景纹理 × 3 背景亮度 × 5 加光对比度 × 3 映射方法 = 270 条件，每个条件由约 13 名被试评分，采用 ASAP 主动采样降低配对试次数",
+          "sourceAnchor": "p.9–10, Sec.9"
+        },
+        "independentVariables": {
+          "status": "reported",
+          "value": "色调映射方法（3 档：无映射 / 仅全局曲线+色校 / 全局+局部细节+色校）× 加光对比度（5 档：3:1, 4:1, 6:1, 8:1, 10:1）× 背景亮度（3 档：3, 10, 60 cd/m²）× 背景纹理（2 档：纯色平坦 / 1/f 噪声）× 内容图（9 张：人脸、自然实景、3 张生产力界面）",
+          "sourceAnchor": "p.10–11, Sec.9, Table 2, Fig.10–11"
+        },
+        "dependentVariables": {
+          "status": "reported",
+          "value": "2IFC 成对选择偏好转化得到的 JOD（Just-Objectionable-Difference）主观感知质量分数，及等 JOD 水平下相对无映射的显示亮度降低百分比",
+          "sourceAnchor": "p.10–12, Sec.9, Fig.12"
+        },
+        "stimulusSpec": {
+          "status": "reported",
+          "value": "9 张静态图像（增强通话人脸、自然实景 HDR/媒体、以及 3 张未展示的生产力界面内容）；参考图为无背景光、峰值 500 cd/m² 的原始未映射图像",
+          "sourceAnchor": "p.10–11, Sec.9, Fig.10"
+        },
+        "backgroundCondition": {
+          "status": "reported",
+          "value": "2 种静态数字背景图案（纯色平坦图 vs 代表自然场景频谱的 1/f 噪声图），显示于 210 cm 处 76\" DynaScan 背景屏",
+          "sourceAnchor": "p.10–11, Sec.9, Fig.11"
+        },
+        "ambientIlluminance": {
+          "status": "reported",
+          "value": "入眼背景亮度 3、10、60 cd/m²（对应室内第一人称亮度分布的 25/50/75 百分位）；未单独报告环境照度 lux",
+          "sourceAnchor": "p.10–11, Sec.9, Table 2, Fig.11"
+        },
+        "taskAndMotionState": {
+          "status": "reported",
+          "value": "纯静止（光学台架固定观看）；2IFC 任务——先看无背景参考图，再以随机顺序看两张测试图并选出在亮度与对比度上最接近参考图的一张",
+          "sourceAnchor": "p.10, Sec.9"
+        },
+        "keyQuantitativeResult": {
+          "status": "reported",
+          "value": "色调映射类型、加光对比度与背景亮度三主效应均高度显著（p ≪ 0.01），交互效应不显著（p ≫ 0.05）；完整版 AROMA 达到同等 JOD 画质可降低 31%–37% 显示亮度（等效增亮 45%–59%）",
+          "sourceAnchor": "p.11–12, Sec.9, Fig.12"
+        }
+      },
+      "deep12": {
+        "displayPeakLuminanceAndCalibration": {
+          "status": "reported",
+          "value": "虚像峰值亮度随背景亮度与加光对比度在 6–540 cd/m² 间动态设定（3 nit 背景配 6–27 nit；10 nit 配 20–90 nit；60 nit 配 120–540 nit；参考图 500 cd/m²）；全部 3 台显示器经 CS2000-A 分光辐射亮度计在人眼位标定，光路亚像素几何对齐",
+          "sourceAnchor": "p.10, Sec.9, Table 2"
+        },
+        "virtualFocalDistance": {
+          "status": "reported",
+          "value": "虚像显示器光学距离 86 cm，背景 DynaScan 屏距离 210 cm",
+          "sourceAnchor": "p.9–10, Sec.9, Fig.9"
+        },
+        "colorSpaceAndContrastFormula": {
+          "status": "reported",
+          "value": "线性 BT.709 转显示原生线性色彩空间后对数编码（Eq.4–6）；加光对比度 (Y_dmax+Y_amb)/(Y_dmin+Y_amb)（Eq.2）；超阈值感知对比度 π(c,Y)=c/c_T(Y)（Peli 1991 + castleCSF，Eq.18–21）",
+          "sourceAnchor": "p.3–6, Sec.4–5, Eq.2, Eq.4–6, Eq.18–21"
+        },
+        "alphaBlendingOrMaskSpec": {
+          "status": "reported",
+          "value": "无软件文本遮罩；纯黑零值像素在加光显示中视为透明背景并被排除出直方图统计以防边缘过锐化（Sec.7）",
+          "sourceAnchor": "p.9, Sec.7"
+        },
+        "viewingAngleAndEccentricity": {
+          "status": "reported",
+          "value": "虚像视场角 46°×26°（中心全画面观看，未操纵偏心角）",
+          "sourceAnchor": "p.9–10, Sec.9, Fig.9"
+        },
+        "exposureDurationAndPacing": {
+          "status": "reported",
+          "value": "单次实验会话平均持续 46 分钟；被试须看完全部两张测试图后才可作答，单试次呈现时长自定节奏",
+          "sourceAnchor": "p.10, Sec.9"
+        },
+        "controlVariablesAndRandomization": {
+          "status": "reported",
+          "value": "两张测试图呈现顺序随机化；采用 ASAP 主动采样选择高信息增益配对；实验前进行统一培训（指导检查亮暗全局并识别色调映射伪影）；控制 3 张/人子集分配使每条件约 13 人次评分",
+          "sourceAnchor": "p.10, Sec.9"
+        },
+        "realWorldInterferenceMetric": {
+          "status": "not_applicable",
+          "value": null,
+          "sourceAnchor": "Sec.9 仅评估虚拟内容相对无环境光参考图的画质保真度，未测量对背景真实目标的干扰"
+        },
+        "visualFatigueAndComfortMetric": {
+          "status": "not_reported",
+          "value": null,
+          "sourceAnchor": "Sec.9 未收集 SSQ、眼疲劳或阅读舒适度问卷"
+        },
+        "statisticalMethodAndEffectSize": {
+          "status": "reported",
+          "value": "Perez-Ortiz & Mantiuk (2017) 异常值剔除（4 人）+ Perez-Ortiz et al. (2019) 自助法 N-way ANOVA 标定 JOD 尺度；报告主效应 p ≪ 0.01、交互 p ≫ 0.05 及等效亮度节省 31%–37%，未报告 η² 等标准化效应量",
+          "sourceAnchor": "p.11–12, Sec.9, Fig.12"
+        },
+        "ecologicalValidityAndLimitations": {
+          "status": "reported",
+          "value": "采用无波导伪影的静态光学台架与静态纯色/1/f 噪声背景（≤60 cd/m²）；仅使用标量 Y_amb，不处理空间不均背景掩蔽、同时对比色偏与透明知觉分层，也无法在无遮挡硬件时呈现纯黑",
+          "sourceAnchor": "p.10, Sec.9; p.13, Sec.11"
+        },
+        "a4DirectBenchmarkMapping": {
+          "status": "reported",
+          "value": "为 A4 RQ2–RQ4 提供“显示管线级软件补偿上限”参照：在 3:1–10:1 低对比度下可释放 45%–59% 等效亮度余量，但针对 A4 的强杂乱文字背景（白屏文档）仍需与遮罩/字色策略互补而非替代",
+          "sourceAnchor": "p.11–13, Sec.9–11（映射至 A4 RQ2–RQ4）"
+        }
+      }
+    },
+    {
+      "expId": "exp2",
+      "expLabel": "Exp 2: CVVDP-TM 客观画质对比与端侧 Vulkan 实时性能基准",
+      "summary": "用 CVVDP-TM 客观画质指标在 6 档入眼环境光下与 Qian 等（2024）对比，并在 Meta Ray-Ban Display 与 Meta Quest 3 上实测纯 Vulkan/Halide 端侧每帧计算延迟与内存开销。",
+      "core10": {
+        "deviceAndOptics": {
+          "status": "reported",
+          "value": "端侧性能实测：Meta Ray-Ban Display（单目 OST-AR，Snapdragon AR1 Gen 1，640×640@30 Hz）与 Meta Quest 3（Snapdragon XR2 Gen 2，Adreno 740）；客观画质为光度仿真（L_P=200 cd/m²）",
+          "sourceAnchor": "p.9, Sec.8; p.11–13, Sec.10, Fig.13"
+        },
+        "sampleSizeAndDemographics": {
+          "status": "not_applicable",
+          "value": null,
+          "sourceAnchor": "Sec.8 与 Sec.10 为纯客观画质模型仿真（9 张图）与硬件帧耗时基准（100 帧中位数），无真人被试"
+        },
+        "experimentalDesign": {
+          "status": "reported",
+          "value": "客观仿真：9 图 × 6 档环境光 × 4 种算法全因子对照；端侧基准：2 设备 × 2 执行模式（串行 vs 1 帧异步重叠）+ Vulkan 与 Halide 后端对比（30 帧预热后取 100 帧中位数）",
+          "sourceAnchor": "p.9, Sec.8, Table 1; p.12–13, Sec.10, Fig.13, Table 3"
+        },
+        "independentVariables": {
+          "status": "reported",
+          "value": "客观仿真：算法（无映射 / Qian et al. 2024 / AROMA global / AROMA full）× 入眼环境光 y_amb（5, 10, 20, 30, 40, 50 cd/m²）；端侧基准：硬件平台（Ray-Ban Display vs Quest 3）、流水调度（串行 vs 异步）、实现后端（Vulkan vs Halide）",
+          "sourceAnchor": "p.9, Sec.8, Table 1; p.12, Sec.10, Fig.13, Table 3"
+        },
+        "dependentVariables": {
+          "status": "reported",
+          "value": "CVVDP-TM JOD 分数（满分 10.0）与 ΔJOD；端侧单帧计算耗时（ms）、分阶段 GPU/CPU 耗时与暂存内存开销（KiB / MiB）",
+          "sourceAnchor": "p.9, Sec.8, Table 1; p.12, Sec.10, Table 3"
+        },
+        "stimulusSpec": {
+          "status": "reported",
+          "value": "客观仿真同 Exp 1 的 9 张测试图；端侧基准输入为预加载 GPU 驻留 RGBA8-sRGB 640×640 VkImage（匹配 Android Surface/合成器交换链格式）",
+          "sourceAnchor": "p.9, Sec.8; p.12–13, Sec.10"
+        },
+        "backgroundCondition": {
+          "status": "reported",
+          "value": "客观仿真采用均匀加光环境亮度 y_amb（5–50 cd/m²，另补充验证 100–400 cd/m² 趋势一致）",
+          "sourceAnchor": "p.9, Sec.8"
+        },
+        "ambientIlluminance": {
+          "status": "reported",
+          "value": "入眼环境光亮度 y_amb ∈ {5, 10, 20, 30, 40, 50} cd/m²（主表 Table 1），补充评估 100–400 cd/m²",
+          "sourceAnchor": "p.9, Sec.8, Table 1"
+        },
+        "taskAndMotionState": {
+          "status": "not_applicable",
+          "value": null,
+          "sourceAnchor": "Sec.8 与 Sec.10 为离线仿真与锁频端侧算力测试，无被试任务"
+        },
+        "keyQuantitativeResult": {
+          "status": "reported",
+          "value": "CVVDP-TM 全档位 AROMA full 最优（较 Qian 等 +0.63 至 +0.73 ΔJOD）；Meta Ray-Ban Display 端到端异步耗时 3.99 ms/帧（250 FPS，占 33.3 ms 预算 12%），Quest 3 仅 0.72 ms/帧",
+          "sourceAnchor": "p.9, Sec.8, Table 1; p.12, Sec.10, Fig.13, Table 3"
+        }
+      },
+      "deep12": {
+        "displayPeakLuminanceAndCalibration": {
+          "status": "reported",
+          "value": "客观仿真 L_P = 200 cd/m²、Y_black = 0.1 cd/m²；Ray-Ban Display 基准在 640×640 面板、30 Hz 锁频（QP 绑定 Cortex-A55 性能核）下测得",
+          "sourceAnchor": "p.9, Sec.8; p.12–13, Sec.10"
+        },
+        "virtualFocalDistance": {
+          "status": "not_applicable",
+          "value": null,
+          "sourceAnchor": "Sec.8 光度仿真与 Sec.10 算力基准不涉及光学焦距"
+        },
+        "colorSpaceAndContrastFormula": {
+          "status": "reported",
+          "value": "CVVDP-TM（Chen et al. 2026，支持分离参考/测试显示光度学的 ColorVideoVDP 扩展）评估 JOD；端侧执行完整 32 段 33 节点超阈值 QP（Eq.21）与边缘停止双线性上采样",
+          "sourceAnchor": "p.9, Sec.8; p.12–13, Sec.10"
+        },
+        "alphaBlendingOrMaskSpec": {
+          "status": "not_applicable",
+          "value": null,
+          "sourceAnchor": "基准未单独测试遮罩 Alpha 参数"
+        },
+        "viewingAngleAndEccentricity": {
+          "status": "not_applicable",
+          "value": null,
+          "sourceAnchor": "离线仿真与端侧算力基准未涉及偏心角"
+        },
+        "exposureDurationAndPacing": {
+          "status": "reported",
+          "value": "端侧计时取 30 帧预热后的 100 帧中位数；Ray-Ban Display 帧周期 33.3 ms（30 Hz），时域盒式滤波 30-tap（1 s）",
+          "sourceAnchor": "p.12–13, Sec.10"
+        },
+        "controlVariablesAndRandomization": {
+          "status": "reported",
+          "value": "锁频运行（Cortex-A55 性能核），排除系统合成器与 OS 额外开销但保留管线内图像读取成本；QP 求解每帧冷启动（收敛阈值 ε_rel = 10^-6，上限 200 次迭代）",
+          "sourceAnchor": "p.12–13, Sec.10"
+        },
+        "realWorldInterferenceMetric": {
+          "status": "not_applicable",
+          "value": null,
+          "sourceAnchor": "离线仿真与算力基准未测量现实干扰"
+        },
+        "visualFatigueAndComfortMetric": {
+          "status": "not_applicable",
+          "value": null,
+          "sourceAnchor": "离线仿真与算力基准无主观问卷"
+        },
+        "statisticalMethodAndEffectSize": {
+          "status": "reported",
+          "value": "CVVDP-TM 报告 n=9 图的均值 ± 1 SD 及平均配对 ΔJOD（+0.63 至 +0.73）；端侧延迟报告 100 帧中位数及串行/异步节省百分比（48% / 43%）",
+          "sourceAnchor": "p.9, Sec.8, Table 1; p.12–13, Sec.10"
+        },
+        "ecologicalValidityAndLimitations": {
+          "status": "reported",
+          "value": "端侧基准仅测试 640×640 分辨率与锁频环境，排除 OS 合成器开销；手写 Vulkan（~4.9 kLoC）比 Halide（~2.3 kLoC，14.6 ms）需约 2 倍工程量；高环境光（100–400 cd/m²）下纯映射对比度极限仍需硬件调光配合",
+          "sourceAnchor": "p.9, Sec.8; p.12–13, Sec.10"
+        },
+        "a4DirectBenchmarkMapping": {
+          "status": "reported",
+          "value": "证实轻量感知补偿算法可在真实消费级智能眼镜（Snapdragon AR1 Gen 1）上以 <4 ms 延迟和约 55 KiB 暂存内存实时落地，为 A4 规范的端侧算法工程化提供直接算力可行性基线",
+          "sourceAnchor": "p.12–13, Sec.10, Table 3（映射至 A4 工程落地）"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "zoteroKey": "GYULURQT",
+  "title": "A review of visual perception research in optical see-through augmented reality",
+  "year": 2020,
+  "venue": "ICAT-EGVE 2020 (Eurographics Proceedings)",
+  "itemType": "conferencePaper",
+  "authors": [
+    "Austin Erickson",
+    "Kangsoo Kim",
+    "Gerd Bruder",
+    "Gregory F Welch"
+  ],
+  "normalizedAuthors": [
+    "Austin Erickson",
+    "Kangsoo Kim",
+    "Gerd Bruder",
+    "Gregory F. Welch"
+  ],
+  "teamId": "ucf_sreal",
+  "doi": null,
+  "pdfFile": "pdfs/GYULURQT.pdf",
+  "downloadFilename": "Erickson等-2020-A_review_of_visual_perception_research_in.pdf",
+  "pdfSizeMB": 0.29,
+  "pdfSha256": "270cfa07108305ff6f9c6e69ad96acf74f58f434b63a290c1836d5af72074ca9",
+  "pageCount": 9,
+  "categoryId": "1",
+  "primaryTag": "1.2",
+  "secondaryTags": [
+    "1.1",
+    "3.1"
+  ],
+  "archetype": "review",
+  "priority": "P0",
+  "rqMapping": [
+    "RQ1",
+    "RQ2",
+    "RQ3",
+    "RQ4"
+  ],
+  "relatedVersions": [
+    {
+      "key": "8MTLEVVW",
+      "relation": "thesis_full",
+      "note": "Erickson 2023 博士论文综述前作"
+    }
+  ],
+  "titleZh": "光学透视增强现实视觉感知研究系统综述",
+  "facets": {
+    "deviceType": [
+      "ost_hmd",
+      "ar_hud",
+      "vst_or_simulated_ost",
+      "theoretical_or_na"
+    ],
+    "stimulusType": [
+      "short_text_reading",
+      "icons_symbology_ui",
+      "color_patches_charts",
+      "none_or_general"
+    ],
+    "backgroundType": [
+      "uniform_solid",
+      "textured_cluttered",
+      "real_indoor_outdoor",
+      "driving_walking_scene"
+    ],
+    "lightingCondition": [
+      "dark_dim",
+      "indoor_office",
+      "bright_outdoor",
+      "multi_level_controlled"
+    ],
+    "motionState": "mixed",
+    "compensationMechanism": [
+      "text_color_chrominance",
+      "contrast_polarity_dark_mode",
+      "billboard_mask_outline",
+      "tone_color_mapping_algo",
+      "view_placement_layout"
+    ]
+  },
+  "verificationStatus": "full_text_verified",
+  "oneLineTakeaway": "通过对 IEEE 与 ACM 库中 14 篇核心光学透视（OST-AR）视知觉研究进行系统梳理，明确了加光混合导致“冲淡”与色偏、暗黑模式/负极性总体占优但跨硬件结论存在分歧的领域版图，并揭示了硬件碎片化、动态背景缺失、人群单一与效应量漏报四大关键研究空白。",
+  "quickBullets": [
+    "领域版图量化：从 IEEE（297 篇）与 ACM（50 篇）初检中筛选 14 篇 OST-AR 视知觉核心文献，横跨 10 款设备，色彩与光照对比度研究最集中。",
+    "共识与分歧并存：高照度冲淡、红字常偏弱、加光去饱和与色偏具跨研究共识；正负极性与底板分歧主要源于硬件亮度架构与静态/动态变色机制差异。",
+    "四大研究空白：设备碎片化严重、13/14 仅测静态背景、13/14 仅覆盖年轻正常视力人群，且效应量及 300–1,000 lx / >4,000 lx 照度区间普遍缺失。"
+  ],
+  "keyMetrics": [
+    {
+      "label": "最终纳入文献",
+      "value": "14 篇（初检 347 篇）",
+      "tone": "accent"
+    },
+    {
+      "label": "硬件碎片化",
+      "value": "横跨 10 款 OST 设备",
+      "tone": "neutral"
+    },
+    {
+      "label": "生态与人群空白",
+      "value": "动态背景与低视力均仅 1/14",
+      "tone": "warn"
+    }
+  ],
+  "researchQuestionBrief": "光学透视头显（OST-HMD）因加光显示特性无法直接照搬平面屏或 VR 的界面设计规范，现有计算机与工程文献对 OST-AR 文本增强、色彩、光照对比度及布局究竟形成了哪些共识、存在哪些互相矛盾的结论，以及还有哪些被严重忽视的研究空白？",
+  "experimentOverviewBrief": "本文未开展新的心理物理实验，而是针对 IEEE（297 篇）与 ACM（50 篇）数字图书馆执行系统文献检索，剔除非 OST（VST/VR/手持 AR）及重复发表后精读 14 篇核心文献（含 12 项用户研究、1 项色度计工程测量与 1 项评估测试平台（Evaluation Testbed），横跨 10 款不同 OST 硬件），按 8 大主题维度统计分布并综合提炼领域共识、分歧与未来议程。",
+  "mechanismExplanation": "光学透视显示遵循加光混合（Additive Light Model），人眼接收的光线是虚拟投射光、环境光照与背景表面反射光三者叠加的结果，不能“做减法”遮蔽现实光线。由此诱发三大底层知觉难题：(1) 调节-辐辏冲突（VAC）与近三联征失配——固定焦平面（常在约 2 米）迫使眼睛在虚实不同深度间频繁切焦，引发视疲劳与距离误判；(2) 环境光照“冲淡”效应与瞳孔调节——强光既直接压低虚像对比度，又改变瞳孔直径影响视敏度与对比敏感度，而有色墨镜遮光片会同步压暗现实世界对比度；(3) 加光色彩混合与个体色觉差异——虚拟色光与彩色背景叠加后出现饱和度下降与色相偏移，叠加人群中常见的红绿色觉缺陷（北欧男性约 1/12、女性约 1/200），导致单纯依赖颜色编码的界面在跨环境使用时极易失真。",
+  "mechanismSections": [
+    {
+      "title": "调节-辐辏冲突与近三联征失配",
+      "body": "光学透视显示遵循加光混合（Additive Light Model），人眼接收的光线是虚拟投射光、环境光照与背景表面反射光三者叠加的结果，无法做物理减法遮蔽现实光。固定虚像焦平面（常在约 2 米）迫使眼睛在虚实不同深度间频繁切焦，诱发调节-辐辏冲突（VAC）与近三联征失配，带来视疲劳与距离误判。"
+    },
+    {
+      "title": "环境光冲淡效应与瞳孔调节制约",
+      "body": "强环境光既直接压低虚像有效对比度（“冲淡”效应），又改变瞳孔直径影响视敏度与对比敏感度；而单纯叠加有色墨镜遮光片会在压暗环境光的同时同步降低现实世界的对比度。"
+    },
+    {
+      "title": "加光色彩混叠与个体色觉差异",
+      "body": "虚拟色光与彩色真实背景叠加后会出现饱和度下降与色相偏移；叠加上人群中常见的红绿色觉缺陷（北欧男性约 1/12、女性约 1/200），单纯依赖颜色编码的界面在跨环境使用时极易失真。"
+    }
+  ],
+  "empiricalFindings": [
+    {
+      "headline": "核心文献集中于色彩光照，描边研究偏少",
+      "claim": "【本综述元分析统计】从 347 篇初检文献中最终纳入 14 篇 OST-AR 视知觉核心研究，标签频次最高的是“色彩”（23 标签，含 10 篇前景/字色、7 篇背景色、3 篇加光混色、3 篇动态色彩）与“光照与对比度”（19 标签），其次是“文本增强”（12 标签：8 篇底板 Billboard、3 篇描边 Outline、仅 1 篇投影 Drop-shadow），显示描边、投影与动态色彩仍被严重低估。",
+      "sourceAnchor": "p.3–5, Sec.3–4, Fig.1–2",
+      "metricAndUnit": "检索漏斗：IEEE 297 + ACM 50 → 相关性筛选 16 → 去重最终 14 篇；8 大类别标签频次见 Fig.2（单篇可多标）",
+      "grade": "theoretical_review",
+      "researchDetail": "室内场景 9 篇、室外 6 篇（其中仅 1 篇基于图像同时覆盖室内外）、工业应用 4 篇（其中 3 篇出自同一研究团队（[FDUM13/DFG*14/GUFM15]））、车载 HUD 1 篇；硬件涵盖 8 篇立体 OST-HMD、4 篇单目 OST-HMD、1 篇平面显示器模拟（Orlosky et al. 2013）与 1 篇车载 HUD（Merenda et al. 2016），共使用多达 10 款不同设备。"
+    },
+    {
+      "headline": "正负极性与底板分歧源于硬件与动态机制",
+      "claim": "【综述归纳 · 对比极性与文本底板存在跨硬件分歧】多项研究支持负极性/OST 暗黑模式（亮字配透明/暗底，如 Kim 等 2019 HoloLens 1、Debernardis 等 2014 白字蓝底最佳、Zhao 等 2017 低视力群体偏好暗底），但 Fiorentino 等 2013（黑/透明字配白底最快）与 Gabbard 等 2006（蓝字白底优于纯红/绿字）呈现相反趋势；综述指出这种分歧很大程度上源于各研究使用的 OST 硬件亮度与光学方案差异。",
+      "sourceAnchor": "p.5–6, Sec.5.1 (引用 GSH06, KEL*19, ZHHA17, FDUM13, DFG*14, GUFM15, GSH*07)",
+      "metricAndUnit": "涉及 7 篇核心实证综述对比（横跨 Sony Glasstron PLM A55、Liteye 750A、HoloLens 1 等设备）",
+      "grade": "theoretical_review",
+      "researchDetail": "文本描边与动态底板亦呈条件依赖：Gattullo 等（2015）显示深/透明字配亮描边时增粗描边可显著降低错误率，而亮字配暗描边绩效与底板相近却更省视野空间；Gabbard 等（2007）发现底板错误率最高，但综述特别提醒该结论发生在“随背景动态变色”条件下，不可直接外推至静态底板。"
+    },
+    {
+      "headline": "红字普遍偏弱，加光导致去饱和与色偏",
+      "claim": "【综述归纳 · 红色界面常偏弱、加光导致去饱和与色相漂移】4 项独立研究（Fiorentino 2013、Gabbard 2006/2007、Zhao 2017）一致报告红色文字表现差于多数其他字色（仅 Debernardis 2014 例外）；色度计测量（Gabbard 2010）与车载 HUD 颜色匹配实验（Merenda 2016）共同证实：白背景主要造成虚拟色饱和度下降，而彩色背景会诱发明显色相偏移（如紫色易偏红或偏蓝，绿色相对较稳）。",
+      "sourceAnchor": "p.6, Sec.5.2 (引用 FDUM13, GSH06, GSH*07, ZHHA17, DFG*14, GSZW10, HRISI15, MSG*16)",
+      "metricAndUnit": "4/5 项字色对比研究显示红字偏弱；2 项混色研究（色度计 + 人类 WCS 色卡匹配）证实饱和度损失与色相偏移",
+      "grade": "theoretical_review",
+      "researchDetail": "关于背景视觉复杂度，综述指出反直觉现象：Gabbard 等（2007）中砖墙与树叶等高复杂背景的反应时反而快于浅色路面/人行道；Kim 等（2019）未发现纯色与复杂背景间客观绩效显著差异，但用户显著更偏好纯色背景。此外，Kruijff 等（2019）发现蓝色底板最易引起注意（推测与周边视野 S 感光机制相关）。"
+    },
+    {
+      "headline": "高照度削弱可读性，中亮与强光测点缺失",
+      "claim": "【综述归纳 · 环境照度升高持续削弱可读性，且中亮室内与强光户外均存在测量空白】既有研究在 10–300 lux（Kim 等 2019）与 1,000–4,000 lux（Gattullo 等 2015）下均观察到照度升高导致绩效下降，但 300–1,000 lux 室内区间及 >4,000 lux 户外强日照区间仍缺乏系统实验，且部分早期研究（如 Debernardis 2014）根本未报告照度数值。",
+      "sourceAnchor": "p.7, Sec.5.3 (引用 KEL*19, GUFM15, DFG*14, EKBW20)",
+      "metricAndUnit": "已覆盖照度段：10–300 lux 与 1,000–4,000 lux；待补白区间：300–1,000 lux 及 >4,000 lux",
+      "grade": "theoretical_review",
+      "researchDetail": "深度与字号综述（Sec.5.4）同时指出：Gabbard 等（2019）证实虚拟文字与真实注视目标位于同一焦深时准确率和完成量更高，但虚实切换总比“现实-现实”切换存在绩效代价；Zhao 等（2017）显示低视力用户需要 >100 px（约 2° 垂直视角）大字号。"
+    },
+    {
+      "headline": "揭示硬件、动态、人群与效应量四大短板",
+      "claim": "【本综述核心空白诊断】14 篇文献暴露出 4 大结构性短板：(1) 跨 10 款硬件导致结论难以迁移；(2) 13/14 仅测静态海报或静态场景，仅 1 篇（Kruijff 2019）用视频模拟动态背景；(3) 13/14 仅招募 35–40 岁以下视力 ≥20/25 且色觉正常的年轻高校人群，仅 1 篇（Zhao 2017）关注低视力群体；(4) 大量研究未报告效应量（尤其是无显著差异项），不利于大规模普及后的长尾人群评估。",
+      "sourceAnchor": "p.4–5, Sec.4; p.7–8, Sec.6.1–6.4, Fig.2",
+      "metricAndUnit": "10 款不同 OST 设备 / 14 篇；动态背景仅 1/14；特殊视力人群仅 1/14（低视力 ≤20/100）",
+      "grade": "theoretical_review",
+      "researchDetail": "作者在 Sec.7（p.8）亦坦承本综述检索范围限于 IEEE 与 ACM 两个计算机工程数据库，尚未涵盖视觉科学期刊（如 JoV、Optometry & Vision Science 等）的相关基础文献。"
+    }
+  ],
+  "applicableBoundaries": [
+    {
+      "dimension": "other",
+      "detail": "本综述仅检索 IEEE 与 ACM 两个计算机工程数据库（截止 2020 年），共纳入 14 篇核心文献，未覆盖视觉科学、色彩光学期刊（如 Color Research & Application、Journal of Vision）以及 2020 年后的新一代波导、电致调光与超阈值对比度研究。",
+      "sourceAnchor": "p.2–3, Sec.3; p.8, Sec.7"
+    },
+    {
+      "dimension": "device_optics",
+      "detail": "所综述 14 篇文献横跨 10 款亮度与光学架构迥异的老一代设备（如 Sony Glasstron、Liteye 750A、HoloLens 1 等），且全部为加光型设备，尚无减光/局部遮挡型消费级 OST 眼镜实证，因此单篇早期结论不能脱离设备光学参数直接照搬。",
+      "sourceAnchor": "p.5, Sec.4–5.1; p.7–8, Sec.6.1"
+    },
+    {
+      "dimension": "user_population",
+      "detail": "综述揭示 93%（13/14）既有实证仅覆盖年轻、正常色觉、视力 ≥20/25 的受控被试，结论对老花/高龄用户、红绿色觉异常群体及低视力人群的外推风险极高。",
+      "sourceAnchor": "p.4, Sec.4; p.8, Sec.6.3"
+    },
+    {
+      "dimension": "motion_state",
+      "detail": "综述所覆盖证据几乎全部基于静态场景与静态背景海报（仅 1/14 含背景视频），缺乏真实移动行走、多深度动态遮挡场景下的有效证据。",
+      "sourceAnchor": "p.8, Sec.6.2"
+    }
+  ],
+  "enterpriseImplications": [
+    {
+      "content": "不要将传统平面屏或 VR 的 UI 设计指南（如默认正极性白底黑字、纯红高亮文字）直接套用到光学透视智能眼镜上；在加光架构下优先以负极性/暗黑模式为基线，对易引发色偏与低辨识度的纯红等彩色文本保持谨慎，并针对色觉缺陷人群避免仅靠颜色编码传递关键状态。",
+      "sourceType": "paper_explicit",
+      "sourceAnchor": "p.1–2, Sec.1–2; p.5–6, Sec.5.1–5.2",
+      "a4Relevance": "直接支撑 A4 RQ1–RQ2：确立“白字无遮罩/暗黑模式”作为默认对照基线，并解释为何必须验证字色（红/蓝/绿/白）与遮罩的交互。"
+    },
+    {
+      "content": "在开展内部企业评测或跨代硬件验收时，必须强制测量并记录环境照度（lux）、报告标准化效应量（含不显著结果），并尽可能在同一评测体系下纳入多款 OST 设备、动态真实背景及跨年龄/色觉人群，否则测试结论无法跨机型复用。",
+      "sourceType": "paper_explicit",
+      "sourceAnchor": "p.7–8, Sec.5.3 & Sec.6.1–6.4",
+      "a4Relevance": "直接规范 A4 正式实验的方法学标准：必须精确标定室内/室外照度与背景亮度、开展 Ishihara 色觉筛查并报告效应量。"
+    },
+    {
+      "content": "鉴于底板（Billboard）与描边（Outline）在不同极性与视野占用上各有利弊，企业规范可按“亮字优先无底板或轻量描边/半透明遮罩、避免强光下盲目铺满不透明白底，且慎用随背景频繁跳变的动态底板色”的思路分层设计。",
+      "sourceType": "careful_extrapolation",
+      "sourceAnchor": "p.5–6, Sec.5.1（综合 Gattullo 2015、Kim 2019 与 Gabbard 2007 审慎推演）",
+      "a4Relevance": "直接启发 A4 RQ2–RQ3 对 0%–100% 连续白色遮罩不透明度拐点与现实干扰代价的精细量化。"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig2_keyword_meta_analysis",
+      "tier": "A_original_crop",
+      "src": "./figures/GYULURQT/fig2_keyword_meta_analysis.png",
+      "caption": "Erickson 等（2020）系统综述元分析：14 篇 OST-AR 视觉感知核心文献在 8 大主题维度下的关键词频次分布",
+      "sourceAnchor": "Figure 2, p.4",
+      "oneLineRead": "色彩（蓝）与光照对比度（青）研究最集中，而投影、动态文本、低视力/跨年龄人群（紫）与车载/非静态场景明显稀疏，一眼看清 OST-AR 视知觉研究版图与空白。",
+      "boundaryNote": "截取自原文 p.4 Figure 2（~288 DPI）；纵轴为被标记该关键词的文献篇数（总样本 14 篇，单篇可含多个关键词标签）。"
+    },
+    {
+      "id": "fig1_pruning_process",
+      "tier": "A_original_crop",
+      "src": "./figures/GYULURQT/fig1_pruning_process.png",
+      "caption": "IEEE 与 ACM 数字图书馆系统文献检索与去重筛选漏斗图",
+      "sourceAnchor": "Figure 1, p.3",
+      "oneLineRead": "展示综述如何从 IEEE（297 篇）与 ACM（50 篇）初检结果经相关性排除（16 篇）与会议/期刊及博论工作坊去重最终锁定 14 篇核心文献。",
+      "boundaryNote": "截取自原文 p.3 Figure 1（~360 DPI）；仅覆盖 IEEE 与 ACM 两个计算机工程数据库，检索截至 2020 年。"
+    }
+  ],
+  "compareEligible": false,
+  "nonEmpiricalCompareCard": {
+    "scope": "面向光学透视增强现实（OST-HMD / 含 1 篇车载 OST-HUD）文本与 UI 视觉感知的系统综述与元分析（IEEE 297 + ACM 50 → 最终纳入 14 篇核心研究，覆盖 10 款硬件、12 项用户实验、1 项色度计测量与 1 项桌面算法评估）。",
+    "coreFrameworkOrFormula": "8 维主题元分析框架（文本增强 / 光照与对比度 / 色彩与混色 / 位置与字号 / 用户人口学 / 应用场景 / 设备规格 / 研究类型）+ 加光混合模型、环境光冲淡、加光色偏与调节-辐辏冲突（VAC）机理总览。",
+    "keyTakeawayForCompare": "为跨论文横向对比提供顶层坐标系：(1) 解释为何不同论文在正负极性与底板结论上出现矛盾（硬件亮度与光学方案差异 + 静态 vs 动态变色差异）；(2) 凝练出“高照度冲淡、红字常偏弱、加光去饱和与色相漂移、虚实焦深一致更佳”等早期共识；(3) 标出 A4 RQ1–RQ4 亟待补齐的实验空白（300–1,000 lux 与 >4,000 lux 照度段、真实动态背景、完整照度与效应量报告）。",
+    "sourceAnchor": "p.1–8, Sec.2–6, Fig.1–2"
+  },
+  "experiments": []
+}

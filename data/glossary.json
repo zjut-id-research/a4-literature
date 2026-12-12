@@ -1,0 +1,457 @@
+{
+  "$schema_version": "1.0.0",
+  "description": "A4 虚实融合文献总结网站受控专业术语词表（50 词）。前端在单篇正文首次出现时以低调虚线下划线高亮，桌面端 Hover/点击钉住、移动端底部轻抽屉展示 3 行（通俗解释 / 对智能眼镜的意义 / 英文原词），并支持研究者全局一键关闭。",
+  "totalTerms": 50,
+  "terms": [
+    {
+      "id": "optical-see-through",
+      "term": "光学透视",
+      "english": "Optical See-Through (OST)",
+      "aliases": ["OST", "OST-AR", "OST-HMD", "光学透视显示"],
+      "category": "optics_hardware",
+      "plainExplain": "透过半透明镜片直接看到真实世界，同时镜片把虚拟图像的光线直接叠加进眼睛里。",
+      "whyMattersForGlasses": "无法遮住背后的真实光线，只能做“加法发光”，因此强光或杂乱背景会直接冲淡虚拟文字。"
+    },
+    {
+      "id": "additive-blending",
+      "term": "加光混合",
+      "english": "Additive Color Blending",
+      "aliases": ["物理加光", "加性混合", "光叠加"],
+      "category": "optics_color",
+      "plainExplain": "光学镜片上的虚拟光和透过镜片的环境光直接相加，人眼看到的是两者叠加后的总光线。",
+      "whyMattersForGlasses": "智能眼镜无法直接投射“纯黑色”，在亮背景上加光会让颜色变浅发白、对比度被压缩。"
+    },
+    {
+      "id": "photopic-luminous-efficiency",
+      "term": "明视觉光视效率",
+      "english": "Photopic Luminous Efficiency V(λ)",
+      "aliases": ["光视效率", "V(λ)", "明视觉敏感度"],
+      "category": "vision_science",
+      "plainExplain": "明亮环境下人眼对不同颜色光线的敏感程度曲线：对约 555 nm 绿光最敏感，对红光和蓝光敏感度明显下降。",
+      "whyMattersForGlasses": "同样发射功率下，绿字和白字看起来最亮最清楚，纯红尤其是纯蓝字更容易显得暗淡费眼。"
+    },
+    {
+      "id": "nominal-relative-luminance",
+      "term": "名义相对亮度",
+      "english": "Nominal Relative Luminance",
+      "aliases": ["相对亮度", "sRGB 相对亮度"],
+      "category": "optics_color",
+      "plainExplain": "按标准色彩公式估算某种 RGB 颜色在人眼中的相对明暗权重（白 1.00、绿约 0.72、红约 0.21、蓝仅 0.07）。",
+      "whyMattersForGlasses": "直接决定不同字色在同亮度眼镜下的反差底气，是解释为什么纯蓝字无遮罩最难读的核心指标。"
+    },
+    {
+      "id": "michelson-contrast",
+      "term": "迈克尔逊对比度",
+      "english": "Michelson Contrast",
+      "aliases": ["Michelson 对比度"],
+      "category": "contrast_metrics",
+      "plainExplain": "用最亮与最暗亮度之差除以两者之和 (Lmax - Lmin)/(Lmax + Lmin)，常用于衡量条纹或周期图案的明暗反差。",
+      "whyMattersForGlasses": "适合评估等宽笔画、光栅及对称界面的清晰程度，数值越接近 1 代表明暗分离越干脆。"
+    },
+    {
+      "id": "weber-contrast",
+      "term": "韦伯对比度",
+      "english": "Weber Contrast",
+      "aliases": ["Weber 对比度"],
+      "category": "contrast_metrics",
+      "plainExplain": "用目标与背景的亮度差除以背景亮度 (Lt - Lb)/Lb，常用于衡量大面积均匀背景上的小字或小图标。",
+      "whyMattersForGlasses": "智能眼镜中背景越亮（分母 Lb 越大），即使文字发光不变，韦伯对比度也会迅速暴跌。"
+    },
+    {
+      "id": "ost-michelson-contrast",
+      "term": "OST-迈克尔逊对比度",
+      "english": "OST-Michelson Contrast",
+      "aliases": ["OST 对比度", "光学透视对比度"],
+      "category": "contrast_metrics",
+      "plainExplain": "专为光学透视改写的对比度公式，把透过镜片的背景光强直接加进前景和背景两项中再算反差。",
+      "whyMattersForGlasses": "比传统屏幕公式更真实地预测用户在户外强光或亮墙前到底能不能看清眼镜里的字。"
+    },
+    {
+      "id": "supra-threshold-contrast",
+      "term": "超阈值对比度",
+      "english": "Supra-Threshold Contrast",
+      "aliases": ["超阈对比度"],
+      "category": "contrast_metrics",
+      "plainExplain": "高于“勉强能看见”的最低门槛、达到日常舒适轻松阅读水平所需的明暗对比度范围。",
+      "whyMattersForGlasses": "产品规范不能只守“刚好认得出”的底线，必须留出超阈值余量才能避免用户越看越累。"
+    },
+    {
+      "id": "contrast-polarity",
+      "term": "对比极性",
+      "english": "Contrast Polarity (Positive vs. Negative)",
+      "aliases": ["正极性", "负极性", "正负极性"],
+      "category": "ui_legibility",
+      "plainExplain": "文字与底色的明暗关系：正极性是暗字配亮底（如白纸黑字），负极性是亮字配暗底。",
+      "whyMattersForGlasses": "传统屏幕常偏爱正极性，但智能眼镜加光画大面积白底容易刺眼并遮挡现实，因此常需反向权衡。"
+    },
+    {
+      "id": "s-cones",
+      "term": "S 型视锥细胞",
+      "english": "Short-Wavelength Cones (S-Cones)",
+      "aliases": ["S 视锥细胞", "蓝敏视锥细胞"],
+      "category": "vision_science",
+      "plainExplain": "视网膜上专门感知短波蓝光的感光细胞，数量极少且在视线最敏锐的中央凹核心几乎缺失。",
+      "whyMattersForGlasses": "决定人眼天生不擅长靠纯蓝光辨认细小笔画，因此智能眼镜 UI 应避免纯蓝小字直出。"
+    },
+    {
+      "id": "longitudinal-chromatic-aberration",
+      "term": "纵向色差",
+      "english": "Longitudinal Chromatic Aberration (LCA)",
+      "aliases": ["色差", "轴向色差", "LCA"],
+      "category": "vision_science",
+      "plainExplain": "人眼晶状体对不同颜色光的折射率不同，导致短波蓝光常提前聚焦在视网膜前方，边缘发虚。",
+      "whyMattersForGlasses": "叠加 S 型视锥稀疏效应后，蓝色细字和蓝红相邻排布在眼镜上极易模糊并加重聚焦疲劳。"
+    },
+    {
+      "id": "veiling-glare",
+      "term": "幕状眩光",
+      "english": "Veiling Glare",
+      "aliases": ["光幕眩光", "漫射眩光"],
+      "category": "optics_hardware",
+      "plainExplain": "强光在光学镜片内部或眼球介质中散射，像在画面前蒙上一层发白光雾，整体冲淡暗部对比度。",
+      "whyMattersForGlasses": "户外逆光或高亮白底遮罩过高时容易诱发幕状眩光，既毁掉文字清晰度又让背景发灰刺眼。"
+    },
+    {
+      "id": "visual-clutter",
+      "term": "视觉杂乱度",
+      "english": "Visual Clutter",
+      "aliases": ["背景杂乱度", "杂乱度", "Clutter"],
+      "category": "background_perception",
+      "plainExplain": "衡量一幅画面里颜色、线条、边缘和纹理拥挤无序程度的综合指标，越高越难在其中搜寻目标。",
+      "whyMattersForGlasses": "背景杂乱度比单纯亮暗更常“吞掉”AR 细字，可用于触发眼镜自动开启遮罩或避让位置。"
+    },
+    {
+      "id": "spatial-frequency",
+      "term": "空间频率",
+      "english": "Spatial Frequency",
+      "aliases": ["高频纹理", "低频背景"],
+      "category": "vision_science",
+      "plainExplain": "单位视角内明暗交替变化的疏密程度：树叶、砖缝、密排小字属于高频，蓝天、白墙属于低频。",
+      "whyMattersForGlasses": "当背景的空间频率与 AR 文字笔画粗细接近时，最容易发生特征混淆，让文字边缘断碎。"
+    },
+    {
+      "id": "visual-crowding",
+      "term": "视觉拥挤",
+      "english": "Visual Crowding",
+      "aliases": ["拥挤效应", "笔画拥挤"],
+      "category": "vision_science",
+      "plainExplain": "目标字符周围挨着相似线条或文字时，大脑会把邻近笔画错误拼进目标里，导致认错字。",
+      "whyMattersForGlasses": "把透明 AR 字幕直接叠在电脑文档或招牌字上时，即使亮度够高也会因拥挤效应变难读。"
+    },
+    {
+      "id": "common-region",
+      "term": "共同区域原则",
+      "english": "Principle of Common Region",
+      "aliases": ["共同区域", "格式塔共同区域"],
+      "category": "vision_science",
+      "plainExplain": "格式塔心理学规律：被同一个清晰边框或底色块包住的元素，会被大脑自动归为一个独立整体。",
+      "whyMattersForGlasses": "解释为什么哪怕加一层很淡的矩形半透明遮罩，就能把零散的 AR 字符从杂乱背景里“拎”出来。"
+    },
+    {
+      "id": "perceptual-scission",
+      "term": "知觉分层",
+      "english": "Perceptual Scission",
+      "aliases": ["Scission", "透明分层"],
+      "category": "vision_science",
+      "plainExplain": "大脑把重叠在一起的混合光线自动拆解成“前面的半透明层”和“后面的真实背景层”两层来理解。",
+      "whyMattersForGlasses": "好的遮罩边缘能触发知觉分层，让用户既读清前景消息，又不会把虚拟光误当成真实物体表面颜色。"
+    },
+    {
+      "id": "stereopsis-occlusion-conflict",
+      "term": "立体视差与遮挡冲突",
+      "english": "Stereopsis–Occlusion Conflict",
+      "aliases": ["遮挡冲突", "深度遮挡冲突"],
+      "category": "background_perception",
+      "plainExplain": "双眼立体视觉告诉大脑“虚拟物体在真物体后面”，但因无法被真物体遮住，虚拟图像仍亮在最前面。",
+      "whyMattersForGlasses": "会破坏空间距离判断并引发眼胀头晕，提醒 UI 尽量避免把半透明界面硬塞进近处真实物体背后。"
+    },
+    {
+      "id": "inattentional-blindness",
+      "term": "非注意盲视",
+      "english": "Inattentional Blindness (IB)",
+      "aliases": ["IB", "视而不见"],
+      "category": "human_factors",
+      "plainExplain": "当注意力高度集中在某个任务上时，哪怕视线范围内突然出现明显物体或危险，人也会完全没注意到。",
+      "whyMattersForGlasses": "过度花哨、动效太强或不透明度过高的 AR 弹窗会夺走注意力，在步行和驾驶时造成严重安全隐患。"
+    },
+    {
+      "id": "situation-awareness",
+      "term": "情境意识",
+      "english": "Situation Awareness (SA)",
+      "aliases": ["SA", "环境态势感知"],
+      "category": "human_factors",
+      "plainExplain": "人对周围现实环境正在发生什么、关键人车物在哪里以及下一秒会如何变化的实时把握能力。",
+      "whyMattersForGlasses": "虚实融合不是“字越清楚越好”，必须在保障文字可读的同时守住用户对现实世界的情境意识。"
+    },
+    {
+      "id": "optical-dimming",
+      "term": "电致调光",
+      "english": "Optical Dimming / Electrochromic Dimming",
+      "aliases": ["Dimming", "调光镜片", "电致变色调光"],
+      "category": "optics_hardware",
+      "plainExplain": "在镜片外侧加装可通电压变暗的液晶或电致变色层，按需挡掉一部分外部环境强光。",
+      "whyMattersForGlasses": "相当于给眼镜装了可编程“墨镜”，能从源头压低户外背景亮度，是突破纯软件补偿极限的关键硬件手段。"
+    },
+    {
+      "id": "tone-mapping",
+      "term": "色调映射",
+      "english": "Tone Mapping",
+      "aliases": ["Tone Mapping", "色调映射算法"],
+      "category": "algorithms",
+      "plainExplain": "按人眼感知规律重新分配图像各区域的亮度与明暗层次，使画面在受限显示条件下保留细节与对比。",
+      "whyMattersForGlasses": "面向 OST-AR 优化的色调映射（如 AROMA）能在不把背景糊死的前提下，精准拉高关键文字和图标的可见度。"
+    },
+    {
+      "id": "waveguide",
+      "term": "光波导",
+      "english": "Waveguide Optics",
+      "aliases": ["Waveguide", "衍射波导", "几何波导"],
+      "category": "optics_hardware",
+      "plainExplain": "利用轻薄玻璃片内的全反射和微纳光栅把微显示器光线导进眼睛，是轻量化智能眼镜的主流光学方案。",
+      "whyMattersForGlasses": "外观最接近普通眼镜且透光率高，但光能利用率低、易出现彩虹纹或色散，对高亮度文字补偿要求更苛刻。"
+    },
+    {
+      "id": "birdbath-optics",
+      "term": "Birdbath 光学",
+      "english": "Birdbath Optics",
+      "aliases": ["Birdbath", "分束镜方案"],
+      "category": "optics_hardware",
+      "plainExplain": "通过倾斜半反半透镜和曲面反射镜把微屏幕画面折进人眼，因光路截面像“鸟浴盆”而得名。",
+      "whyMattersForGlasses": "色彩还原与对比度通常优于波导，但镜片较厚且物理透光率偏低（自带墨镜感），导致与波导眼镜的户外结论不能直接互套。"
+    },
+    {
+      "id": "haploscope",
+      "term": "双眼分视仪",
+      "english": "Haploscope",
+      "aliases": ["Haploscope", "光学分视实验台"],
+      "category": "optics_hardware",
+      "plainExplain": "实验室高精度光学台架，用分束镜把左右眼画面与背景光路精确叠加，并固定头部位置进行严格测控。",
+      "whyMattersForGlasses": "数据非常纯净适合研究底层视觉机理，但脱离了真实眼镜重量、晃动和散射，工程落地时必须注意生态效度边界。"
+    },
+    {
+      "id": "visual-angle-arcmin",
+      "term": "视角与角分",
+      "english": "Visual Angle (deg / arcmin)",
+      "aliases": ["视角", "角分", "arcmin", "视度"],
+      "category": "contrast_metrics",
+      "plainExplain": "目标在人眼视网膜上张开的角度大小（1 度 = 60 角分），比像素或毫米更能跨设备统一衡量“字看起来有多大”。",
+      "whyMattersForGlasses": "不同眼镜焦距和分辨率差异巨大，只有用角分（如字符高度 20–30 arcmin）制定字号规范才能跨机型复用。"
+    },
+    {
+      "id": "correlated-color-temperature",
+      "term": "相关色温",
+      "english": "Correlated Color Temperature (CCT)",
+      "aliases": ["CCT", "色温"],
+      "category": "optics_color",
+      "plainExplain": "用开尔文（K）描述光源偏暖黄还是偏冷白：室内暖灯约 3000K，正午日光约 5500–6500K，阴天更高。",
+      "whyMattersForGlasses": "不同色温的环境光叠加到半透明彩色文字上，会改变用户感受到的真实文字颜色和舒适度。"
+    },
+    {
+      "id": "chromaticity-difference",
+      "term": "色度差",
+      "english": "Chromaticity Difference (ΔE / Δu'v')",
+      "aliases": ["色差值", "ΔE", "颜色对比度"],
+      "category": "optics_color",
+      "plainExplain": "不考虑明暗亮度、单看两种颜色在色彩坐标上的“纯颜色距离”大小。",
+      "whyMattersForGlasses": "人眼辨认小字主要靠亮度差而非色度差；单靠红绿或蓝白的大色度差却缺亮度差时，小字依然模糊难读。"
+    },
+    {
+      "id": "simultaneous-contrast",
+      "term": "同时对比",
+      "english": "Simultaneous Contrast",
+      "aliases": ["同时色彩对比", "亮度诱导"],
+      "category": "vision_science",
+      "plainExplain": "周围背景的颜色和明暗会“拉偏”我们对中间目标颜色的判断，例如同一块灰在黑底上显亮、在白底上显暗。",
+      "whyMattersForGlasses": "光学透视下的颜色观感并非纯物理光叠加，还会被周边环境色诱发非线性色偏，是做色彩补偿必须考虑的效应。"
+    },
+    {
+      "id": "cam16-cielab",
+      "term": "CAM16 / CIELAB",
+      "english": "CAM16 / CIELAB Color Appearance Spaces",
+      "aliases": ["CIELAB", "CAM16", "感知均匀色彩空间"],
+      "category": "optics_color",
+      "plainExplain": "尽量贴合人眼真实明暗与色差感受的科学色彩空间，其中 CAM16 还能计入环境光亮度和周边适应状态。",
+      "whyMattersForGlasses": "比普通 RGB 更准确地衡量智能眼镜在不同照度下的真实颜色失真与可读对比度。"
+    },
+    {
+      "id": "nasa-tlx",
+      "term": "NASA-TLX",
+      "english": "NASA Task Load Index",
+      "aliases": ["任务负荷指数", "TLX"],
+      "category": "human_factors",
+      "plainExplain": "国际通用的主观认知负荷量表，从脑力、体力、时间压力、绩效、努力和挫败感 6 个维度给任务费力程度打分。",
+      "whyMattersForGlasses": "很多时候用户读 AR 文字虽然“答对了”，但 NASA-TLX 已显著飙升，能提前暴露隐藏的阅读负担。"
+    },
+    {
+      "id": "ssq",
+      "term": "SSQ 晕动症问卷",
+      "english": "Simulator Sickness Questionnaire (SSQ)",
+      "aliases": ["SSQ", "模拟器晕动症问卷"],
+      "category": "human_factors",
+      "plainExplain": "评估佩戴头显后恶心、眼部不适（眼动疲劳）和定向障碍三大类不适症状的标准问卷。",
+      "whyMattersForGlasses": "在评估暗黑模式、高亮遮罩或长时间佩戴 AR 眼镜的眼部健康代价时，SSQ 的眼动子量表是核心指标。"
+    },
+    {
+      "id": "rsvp",
+      "term": "RSVP 快速串行呈现",
+      "english": "Rapid Serial Visual Presentation (RSVP)",
+      "aliases": ["快速串行视觉呈现"],
+      "category": "ui_legibility",
+      "plainExplain": "在屏幕同一个固定位置逐词或逐短语高速闪现文本，减少眼球左右扫视动作的阅读方式。",
+      "whyMattersForGlasses": "智能眼镜可视窗口很小，RSVP 能在有限空间里呈现更长通知，但对背景稳定性和字色对比度更敏感。"
+    },
+    {
+      "id": "luminance-vs-illuminance",
+      "term": "亮度与照度",
+      "english": "Luminance (cd/m² or nit) vs. Illuminance (lux)",
+      "aliases": ["亮度", "照度", "尼特", "勒克斯", "nit", "lux"],
+      "category": "contrast_metrics",
+      "plainExplain": "照度（lux）是照到环境表面上的光有多强；亮度（cd/m² 或 nit）是发光面或反光面实际射进人眼的明亮程度。",
+      "whyMattersForGlasses": "眼镜参数常用入眼亮度（nit），环境测量常用照度（lux）；两者不能混为一谈，因为深色墙和白纸在同照度下反射亮度差十倍。"
+    },
+    {
+      "id": "dark-mode-ost",
+      "term": "OST 暗黑模式",
+      "english": "Dark Mode in OST-HMDs",
+      "aliases": ["暗黑模式", "暗色界面", "Dark Mode"],
+      "category": "ui_legibility",
+      "plainExplain": "界面背景设为纯黑（在光学透视镜片上即“不发光、完全透明”），只点亮白色或浅色文字与图标。",
+      "whyMattersForGlasses": "大幅减少多余白光发射，既省电、减轻视疲劳，又能最大程度保留现实世界通透感，是智能眼镜的常见默认起点。"
+    },
+    {
+      "id": "billboard-mask",
+      "term": "文本底板与遮罩",
+      "english": "Text Billboard / Backplate / Mask",
+      "aliases": ["文本底板", "白色遮罩", "背景遮罩", "Billboard"],
+      "category": "ui_legibility",
+      "plainExplain": "在 AR 文字背后人为垫一块半透明或不透明的矩形发光色块，用来隔离杂乱背景或制造明暗反差。",
+      "whyMattersForGlasses": "是 A4 课题的核心补偿手段：加得适度能把字拎出来，加得太亮则反过来压低白字对比度并遮挡现实视线。"
+    },
+    {
+      "id": "visual-masking",
+      "term": "视觉掩蔽",
+      "english": "Visual Masking",
+      "aliases": ["掩蔽效应", "模式掩蔽"],
+      "category": "vision_science",
+      "plainExplain": "一个视觉图案（如杂乱背景线条）的出现，直接削弱人眼对叠加在同一位置的目标图案的辨认能力。",
+      "whyMattersForGlasses": "解释为什么透明文字叠在密集文字或细碎树影上时，即使测光对比度达标，实际读起来仍然吃力。"
+    },
+    {
+      "id": "visual-acuity-logmar",
+      "term": "视敏度与 logMAR",
+      "english": "Visual Acuity (logMAR)",
+      "aliases": ["视敏度", "logMAR", "分辨力"],
+      "category": "contrast_metrics",
+      "plainExplain": "人眼分辨极小细节的能力；logMAR 数值越小代表看得越清（0.0 对应常见 1.0/20-20 视力，负值代表视力更好）。",
+      "whyMattersForGlasses": "光学透视文献常用 logMAR 变化量来客观衡量不同字色、暗黑模式或调光对清晰度的真实影响。"
+    },
+    {
+      "id": "vergence-accommodation-conflict",
+      "term": "调节-辐辏冲突",
+      "english": "Vergence–Accommodation Conflict (VAC)",
+      "aliases": ["VAC", "辐辏调节冲突"],
+      "category": "vision_science",
+      "plainExplain": "双眼转动瞄准的虚拟深度（辐辏）和眼球晶状体实际对焦的镜片虚像距离（调节）不一致所引发的冲突。",
+      "whyMattersForGlasses": "会导致长时间阅读 AR 文字眼胀酸痛，且在虚实景物距离不同时造成看前景字模糊背景、看背景模糊前景。"
+    },
+    {
+      "id": "virtual-focal-plane",
+      "term": "虚像焦平面",
+      "english": "Virtual Focal Plane",
+      "aliases": ["焦平面", "虚像距离"],
+      "category": "optics_hardware",
+      "plainExplain": "智能眼镜光学系统把虚拟画面固定成像在眼前某个等效距离上（消费级眼镜常见在 1.5–4 米处）。",
+      "whyMattersForGlasses": "当用户看近处电脑屏幕（约 0.5 米）而 AR 虚像在 2 米外时，视距差既可能帮助大脑区分虚实，也可能带来频繁切焦疲劳。"
+    },
+    {
+      "id": "optical-transmittance",
+      "term": "光学透光率",
+      "english": "Optical Transmittance",
+      "aliases": ["透光率", "镜片透过率"],
+      "category": "optics_hardware",
+      "plainExplain": "外部真实世界光线穿过智能眼镜镜片后还剩下多少比例（例如 80% 像普通眼镜，20% 像墨镜）。",
+      "whyMattersForGlasses": "透光率低有利于压暗户外强光提高 AR 对比度，但进室内后世界会明显发暗，影响安全与社交眼神交流。"
+    },
+    {
+      "id": "mutual-occlusion-soft-edge",
+      "term": "光学遮挡与软边缘遮挡",
+      "english": "Mutual Occlusion & Soft-Edge Occlusion",
+      "aliases": ["局部光学遮挡", "软边缘遮挡", "像素级遮挡"],
+      "category": "optics_hardware",
+      "plainExplain": "通过额外光学调制器件在虚拟物体对应区域精准挡住背景真实光线，软边缘版本则让遮挡边界平滑过渡。",
+      "whyMattersForGlasses": "能真正画出“不透光的黑底”极大提升强光可读性，软边缘设计还能避免硬黑框带来的生硬割裂感。"
+    },
+    {
+      "id": "view-management",
+      "term": "视图管理",
+      "english": "View Management",
+      "aliases": ["眼视角视图管理", "空间布局管理"],
+      "category": "algorithms",
+      "plainExplain": "根据现实背景结构和视觉显著性，自动计算 AR 标签或文字放在视野哪个位置最不遮挡重点且最好读。",
+      "whyMattersForGlasses": "与其在极杂乱区域硬拉高亮度，不如把短消息轻柔挪到附近较干净的背景区域，体验代价更低。"
+    },
+    {
+      "id": "field-of-view",
+      "term": "视场角",
+      "english": "Field of View (FoV)",
+      "aliases": ["FoV", "视野范围"],
+      "category": "optics_hardware",
+      "plainExplain": "眼镜光学模组能投射虚拟画面的最大角度范围，轻量化信息提示眼镜常在 20°–35°，头显可达 50° 以上。",
+      "whyMattersForGlasses": "小 FoV 眼镜留给文字避让背景的空间非常有限，因此文字自身的字色与遮罩鲁棒性显得尤为关键。"
+    },
+    {
+      "id": "visual-fatigue",
+      "term": "视疲劳",
+      "english": "Visual Fatigue / Eyestrain",
+      "aliases": ["眼部疲劳", "视觉疲劳"],
+      "category": "human_factors",
+      "plainExplain": "因低对比度勉强辨认、强眩光刺激、焦距冲突或长时间紧盯界面导致的眼干、眼胀、聚焦变慢等不适。",
+      "whyMattersForGlasses": "高管最怕“演示一分钟觉得酷、戴半小时眼睛酸”；控制对比度与最高亮度上限是避免视疲劳的底线。"
+    },
+    {
+      "id": "contrast-sensitivity-function",
+      "term": "对比敏感度函数",
+      "english": "Contrast Sensitivity Function (CSF)",
+      "aliases": ["CSF", "对比敏感度"],
+      "category": "vision_science",
+      "plainExplain": "描述人眼对不同粗细（空间频率）图案所需最低对比度的倒数曲线，中等粗细最敏感、极细笔画需极高对比度。",
+      "whyMattersForGlasses": "说明把字体适当加粗或放大一点点，往往能大幅降低对眼镜峰值亮度的苛刻需求。"
+    },
+    {
+      "id": "color-shift-blending",
+      "term": "加光色偏",
+      "english": "Blending-Induced Color Shift",
+      "aliases": ["色彩偏移", "色度漂移"],
+      "category": "optics_color",
+      "plainExplain": "虚拟彩色光与带颜色的真实背景光相加后，用户看到的既不是原虚拟色也不是背景色，而是偏离预期的新颜色。",
+      "whyMattersForGlasses": "比如红字叠在绿叶上可能发黄、蓝字叠在暖光墙上发灰，导致依赖颜色编码的状态提示（如红=警告）失效。"
+    },
+    {
+      "id": "visual-saliency",
+      "term": "视觉显著性",
+      "english": "Visual Saliency",
+      "aliases": ["显著性", "注意吸引度"],
+      "category": "background_perception",
+      "plainExplain": "画面中某个区域因亮暗、颜色或运动突出而自然抢走人眼第一眼注意力的程度。",
+      "whyMattersForGlasses": "背景里的高显著物体（如亮灯招牌、移动车灯）会和 AR 通知抢注意力，算法常靠显著性图来避让放置。"
+    },
+    {
+      "id": "retinal-eccentricity",
+      "term": "视网膜离心率",
+      "english": "Retinal Eccentricity",
+      "aliases": ["偏心角", "离心率", "周边视野"],
+      "category": "vision_science",
+      "plainExplain": "目标偏离视线正中心（中央凹）的角度大小；偏离越大，分辨细节和颜色的能力下降越剧烈。",
+      "whyMattersForGlasses": "把通知放在视线偏上或偏角位置虽少挡正前方，但字号必须更大、对比度更高，否则眼角余光根本看不清。"
+    },
+    {
+      "id": "selective-attention",
+      "term": "选择性注意",
+      "english": "Selective Attention",
+      "aliases": ["注意过滤", "定向注意"],
+      "category": "human_factors",
+      "plainExplain": "大脑主动放大当前想看的目标（如前景 AR 文字）并暂时忽略重叠在一起的无关背景信息的能力。",
+      "whyMattersForGlasses": "解释为什么用户在电脑文档前短时看清了白字（靠主动聚焦压制背景），但这会消耗隐性脑力，不能长期透支。"
+    }
+  ]
+}

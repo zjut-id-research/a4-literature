@@ -1,0 +1,843 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://a4-literature-hub.local/schemas/paper.schema.json",
+  "title": "A4 Literature Hub Paper Record",
+  "description": "单篇文献数据结构（对应 data/papers/<zoteroKey>.json），严格对齐 V2 因果链标签树与 data/papers_master.json 契约。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "zoteroKey",
+    "title",
+    "titleZh",
+    "year",
+    "yearVerifiedNote",
+    "venue",
+    "itemType",
+    "authors",
+    "normalizedAuthors",
+    "teamId",
+    "doi",
+    "pdfFile",
+    "downloadFilename",
+    "pdfSizeMB",
+    "pageCount",
+    "annotationCount",
+    "archetype",
+    "primaryTag",
+    "secondaryTags",
+    "rqMapping",
+    "priority",
+    "unannotatedRecommended",
+    "recommendationReason",
+    "facets",
+    "relatedVersions",
+    "verificationStatus",
+    "verifiedDate",
+    "reviewerNotes",
+    "oneLineTakeaway",
+    "researchQuestionBrief",
+    "experimentOverviewBrief",
+    "mechanismExplanation",
+    "empiricalFindings",
+    "applicableBoundaries",
+    "enterpriseImplications",
+    "figures",
+    "compareEligible",
+    "experiments"
+  ],
+  "properties": {
+    "zoteroKey": {
+      "type": "string",
+      "pattern": "^[A-Z0-9]{8}$",
+      "description": "Zotero 8 位大写字母数字唯一键（与单篇 JSON 文件名一致）。"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "description": "文献英文/原始标准标题。"
+    },
+    "titleZh": {
+      "type": "string",
+      "minLength": 1,
+      "description": "准确、符合中文学术与工程表达习惯的中文标题。"
+    },
+    "year": {
+      "type": "integer",
+      "minimum": 1950,
+      "maximum": 2030,
+      "description": "经 PDF 内页核验后的正式发表年份。"
+    },
+    "zoteroOriginalYear": {
+      "type": ["integer", "null"],
+      "description": "可选审计字段：Zotero 原始导出年份。"
+    },
+    "yearVerifiedNote": {
+      "type": ["string", "null"],
+      "description": "年份核验备注（说明 PDF 首页年份与 Zotero 元数据核验结果）。"
+    },
+    "dirtyDataFixed": {
+      "type": "boolean",
+      "description": "可选审计字段：是否修正了 Zotero 原始脏数据。"
+    },
+    "venue": {
+      "type": "string",
+      "minLength": 1,
+      "description": "发表期刊、会议、标准或学位论文出处。"
+    },
+    "zoteroOriginalVenue": {
+      "type": ["string", "null"],
+      "description": "可选审计字段：Zotero 原始出处字符串。"
+    },
+    "itemType": {
+      "type": "string",
+      "enum": [
+        "journalArticle",
+        "conferencePaper",
+        "thesis",
+        "preprint",
+        "bookSection",
+        "report",
+        "standard"
+      ]
+    },
+    "zoteroOriginalItemType": {
+      "type": ["string", "null"],
+      "description": "可选审计字段：Zotero 原始条目类型。"
+    },
+    "authors": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 },
+      "description": "原文署名顺序的作者列表。"
+    },
+    "normalizedAuthors": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 },
+      "description": "规范化去重后的作者姓名列表，用于课题组与协作图谱统计。"
+    },
+    "teamId": {
+      "type": ["string", "null"],
+      "description": "归属课题组 ID（对应 data/teams.json 与 taxonomy.json 中的 teamsCatalog）。"
+    },
+    "doi": {
+      "type": ["string", "null"],
+      "description": "标准 DOI（不含 https://doi.org/ 前缀，无则 null）。"
+    },
+    "url": {
+      "type": ["string", "null"],
+      "description": "可选：原始文献外部 URL。"
+    },
+    "zoteroCollections": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "可选审计字段：Zotero 原始子集合名（仅作溯源审计，不用于网站分类导航）。"
+    },
+    "zoteroTags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "可选审计字段：Zotero 原始标签。"
+    },
+    "pdfFile": {
+      "type": "string",
+      "minLength": 1,
+      "description": "相对 PDF 路径（如 pdfs/JRU2246X.pdf），前端结合 PDF_BASE_URL 生成完整下载链接。"
+    },
+    "sourcePdfFilename": {
+      "type": ["string", "null"],
+      "description": "可选审计字段：Zotero 本地原始 PDF 文件名。"
+    },
+    "downloadFilename": {
+      "type": "string",
+      "minLength": 5,
+      "pattern": "\\.pdf$",
+      "description": "用户点击一键下载 PDF 时保存的规范可读文件名。"
+    },
+    "pdfSizeMB": {
+      "type": "number",
+      "minimum": 0,
+      "description": "PDF 文件大小（MB）。"
+    },
+    "pdfSizeBytes": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "可选审计字段：PDF 精确字节数。"
+    },
+    "pdfSha256": {
+      "type": ["string", "null"],
+      "description": "可选审计字段：PDF SHA-256 校验和。"
+    },
+    "pageCount": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "PDF 总页数。"
+    },
+    "visualClues": {
+      "type": ["object", "null"],
+      "description": "可选审计字段：Phase 0 扫描得到的内嵌图片与矢量图线索统计。"
+    },
+    "pdfMetadataTitle": {
+      "type": ["string", "null"],
+      "description": "可选审计字段：PDF 文件元数据标题。"
+    },
+    "annotationCount": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Zotero 库中已有人为批注/高亮条目数。"
+    },
+    "annotationsFile": {
+      "type": ["string", "null"],
+      "description": "可选审计字段：导出的 Zotero 批注文件路径。"
+    },
+    "categoryId": {
+      "type": "string",
+      "enum": ["1", "2", "3", "4", "5"],
+      "description": "可选衍生字段：primaryTag 所属一级大类 ID（1–5）。"
+    },
+    "categoryName": {
+      "type": "string",
+      "description": "可选衍生字段：一级大类中文名。"
+    },
+    "primaryTag": {
+      "$ref": "#/$defs/secondaryTagEnum",
+      "description": "唯一主二级标签（V2 因果链编码 1.1–5.2）。"
+    },
+    "primaryTagName": {
+      "type": "string",
+      "description": "可选衍生字段：主二级标签中文名。"
+    },
+    "secondaryTags": {
+      "type": "array",
+      "maxItems": 2,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/secondaryTagEnum" },
+      "description": "最多 2 个交叉次级标签（1.1–5.2）。"
+    },
+    "archetype": {
+      "$ref": "#/$defs/archetypeEnum"
+    },
+    "rqMapping": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": ["RQ1", "RQ2", "RQ3", "RQ4", "extension"]
+      },
+      "description": "映射到的 A4 核心研究问题（RQ1–RQ4）或外延支撑（extension）。"
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["P0", "P1", "P2"]
+    },
+    "unannotatedRecommended": {
+      "type": "boolean",
+      "description": "0 批注高价值推荐标记：当 annotationCount === 0 且对 A4 具有高参考价值时设为 true。"
+    },
+    "recommendationReason": {
+      "type": ["string", "null"],
+      "description": "若 unannotatedRecommended 为 true，必须说明为何该 0 批注论文值得优先补读。"
+    },
+    "facets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "deviceType",
+        "stimulusType",
+        "backgroundType",
+        "lightingCondition",
+        "motionState",
+        "compensationMechanism"
+      ],
+      "properties": {
+        "deviceType": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "ost_hmd",
+              "ar_hud",
+              "haploscope_bench",
+              "vst_or_simulated_ost",
+              "mobile_ar",
+              "theoretical_or_na"
+            ]
+          }
+        },
+        "stimulusType": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "short_text_reading",
+              "icons_symbology_ui",
+              "color_patches_charts",
+              "3d_objects_graphics",
+              "none_or_general"
+            ]
+          }
+        },
+        "backgroundType": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "uniform_solid",
+              "textured_cluttered",
+              "dense_text_ui",
+              "real_indoor_outdoor",
+              "human_face_social",
+              "driving_walking_scene",
+              "na"
+            ]
+          }
+        },
+        "lightingCondition": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "dark_dim",
+              "indoor_office",
+              "bright_outdoor",
+              "multi_level_controlled",
+              "not_reported_or_na"
+            ]
+          }
+        },
+        "motionState": {
+          "type": "string",
+          "enum": ["static", "dynamic_background", "walking_head_motion", "mixed", "na"]
+        },
+        "compensationMechanism": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "text_color_chrominance",
+              "contrast_polarity_dark_mode",
+              "billboard_mask_outline",
+              "opacity_transparency",
+              "optical_dimming_occlusion",
+              "tone_color_mapping_algo",
+              "view_placement_layout",
+              "none_diagnostic_only"
+            ]
+          }
+        }
+      }
+    },
+    "relatedVersions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["key", "relation", "note"],
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[A-Z0-9]{8}$",
+            "description": "关联文献的 Zotero Key（与 papers_master.json 对齐）。"
+          },
+          "relation": {
+            "type": "string",
+            "enum": [
+              "thesis_full",
+              "chapter_paper",
+              "conference_origin",
+              "journal_extension",
+              "journal_paper",
+              "predecessor",
+              "follow_up",
+              "same_lab_series"
+            ]
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "verificationStatus": {
+      "type": "string",
+      "enum": ["full_text_verified", "metadata_only"]
+    },
+    "verifiedDate": {
+      "type": "string",
+      "format": "date"
+    },
+    "reviewerNotes": {
+      "type": ["string", "null"]
+    },
+    "oneLineTakeaway": {
+      "type": "string",
+      "minLength": 10,
+      "description": "企业默认层顶部一句话核心结论（准确、自然中文、不夸大）。"
+    },
+    "quickBullets": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "items": {
+        "type": "string",
+        "minLength": 5
+      },
+      "description": "可选：3 条精炼分点，专供加宽速览抽屉 5 秒扫读。"
+    },
+    "keyMetrics": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "value"],
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tone": {
+            "type": "string",
+            "enum": ["neutral", "accent", "warn"]
+          }
+        }
+      },
+      "description": "可选：3 个关键量化数值芯片，专供详读页顶部核心结论摘要卡。"
+    },
+    "researchQuestionBrief": {
+      "type": "string",
+      "minLength": 10,
+      "description": "企业默认层简明研究问题（1–2 句，帮读者理解结论背景）。"
+    },
+    "experimentOverviewBrief": {
+      "type": "string",
+      "minLength": 10,
+      "description": "企业默认层简明实验概况（1–3 句讲清设备、被试、任务与场景，不堆砌统计公式）。"
+    },
+    "mechanismExplanation": {
+      "type": "string",
+      "minLength": 15,
+      "description": "企业默认层底层机制解释（讲清光学/视知觉/认知上的“为什么”，帮助读者长知识）。"
+    },
+    "mechanismSections": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "body"],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 2
+          },
+          "body": {
+            "type": "string",
+            "minLength": 10
+          }
+        }
+      },
+      "description": "可选：将底层机制拆分为 2–3 个清晰短节，提升详读页层次感与扫读体验。"
+    },
+    "empiricalFindings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["claim", "sourceAnchor", "metricAndUnit", "grade"],
+        "properties": {
+          "headline": {
+            "type": "string",
+            "minLength": 4,
+            "description": "可选：12–18 字加粗点题小标题，便于快速扫读每条核心实证发现。"
+          },
+          "claim": {
+            "type": "string",
+            "minLength": 5,
+            "description": "原文实证结论，表述尽量忠实原文并符合自然中文习惯。"
+          },
+          "sourceAnchor": {
+            "type": "string",
+            "minLength": 2,
+            "description": "必填原文页码/章节/图表号锚点，如 'p.5, Sec.4.2, Fig.3'。"
+          },
+          "metricAndUnit": {
+            "type": "string",
+            "minLength": 1,
+            "description": "涉及的量化指标、数值范围与单位（无量化数据时说明定性证据形式）。"
+          },
+          "grade": {
+            "type": "string",
+            "enum": ["primary_empirical", "secondary_empirical", "theoretical_review"]
+          },
+          "researchDetail": {
+            "type": ["string", "null"],
+            "description": "内部研究层就地展开的 [研究细节]：精确统计量、p 值、效应量、控制变量说明等。"
+          }
+        }
+      }
+    },
+    "applicableBoundaries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["dimension", "detail"],
+        "properties": {
+          "dimension": {
+            "type": "string",
+            "enum": [
+              "device_optics",
+              "stimulus_color_luminance",
+              "motion_state",
+              "background_feature",
+              "ambient_illuminance",
+              "user_population",
+              "task_duration_cognitive",
+              "other"
+            ]
+          },
+          "detail": {
+            "type": "string",
+            "minLength": 5,
+            "description": "重点适用边界与外推风险提示，只写实质性重点，不套话。"
+          },
+          "sourceAnchor": {
+            "type": ["string", "null"]
+          }
+        }
+      }
+    },
+    "enterpriseImplications": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["content", "sourceType", "sourceAnchor", "a4Relevance"],
+        "properties": {
+          "content": {
+            "type": "string",
+            "minLength": 5,
+            "description": "面向智能眼镜产品与设计的原则/工程用法；无直接用法时明确留白说明不硬凑。"
+          },
+          "sourceType": {
+            "type": "string",
+            "enum": ["paper_explicit", "careful_extrapolation", "none_direct"],
+            "description": "严格区分 [原文明确建议] vs [审慎工程推演] vs [无直接工程用法，仅作机理参考]。"
+          },
+          "sourceAnchor": {
+            "type": ["string", "null"],
+            "description": "paper_explicit 时必须提供原文页码/章节锚点。"
+          },
+          "a4Relevance": {
+            "type": "string",
+            "minLength": 3,
+            "description": "与 A4 课题研究问题或实验设计的关联说明。"
+          }
+        },
+        "allOf": [
+          {
+            "if": { "properties": { "sourceType": { "const": "paper_explicit" } } },
+            "then": {
+              "properties": {
+                "sourceAnchor": { "type": "string", "minLength": 2 }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "figures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "tier", "src", "caption", "sourceAnchor", "oneLineRead", "boundaryNote"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "tier": {
+            "type": "string",
+            "enum": ["A_original_crop", "B_concept_svg", "C_formula_card"]
+          },
+          "src": {
+            "type": ["string", "null"],
+            "description": "Tier A 原文高清截图路径或 Tier B 概念 SVG 路径；Tier C 可为 null。"
+          },
+          "caption": {
+            "type": "string",
+            "minLength": 2
+          },
+          "sourceAnchor": {
+            "type": "string",
+            "minLength": 2,
+            "description": "Tier A 须标明 Fig.X, p.Y；Tier B/C 须标明依据章节或公式编号。"
+          },
+          "oneLineRead": {
+            "type": "string",
+            "minLength": 5,
+            "description": "一句话读图提示。"
+          },
+          "boundaryNote": {
+            "type": "string",
+            "minLength": 2,
+            "description": "Tier B 强制包含 '[概念示意图 · 非原始数据]' 声明；Tier A 注明截取条件。"
+          },
+          "formulaLatex": {
+            "type": ["string", "null"],
+            "description": "Tier C 公式卡专用公式文本。"
+          },
+          "formulaVariables": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["symbol", "meaning", "unit"],
+              "properties": {
+                "symbol": { "type": "string" },
+                "meaning": { "type": "string" },
+                "unit": { "type": "string" }
+              }
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": { "properties": { "tier": { "const": "A_original_crop" } } },
+            "then": {
+              "properties": {
+                "src": { "type": "string", "minLength": 3 }
+              }
+            }
+          },
+          {
+            "if": { "properties": { "tier": { "const": "B_concept_svg" } } },
+            "then": {
+              "properties": {
+                "src": { "type": "string", "minLength": 3 },
+                "boundaryNote": { "pattern": "概念示意图 · 非原始数据" }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "compareEligible": {
+      "type": "boolean",
+      "description": "是否具备可横切对比的实证/评测实验数据；非实验综述或纯理论文献设为 false。"
+    },
+    "nonEmpiricalCompareCard": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["scope", "coreFrameworkOrFormula", "keyTakeawayForCompare", "sourceAnchor"],
+      "properties": {
+        "scope": { "type": "string", "minLength": 2 },
+        "coreFrameworkOrFormula": { "type": "string", "minLength": 2 },
+        "keyTakeawayForCompare": { "type": "string", "minLength": 5 },
+        "sourceAnchor": { "type": "string", "minLength": 2 }
+      },
+      "description": "当 compareEligible 为 false 时，在 Compare 视图展示的对照摘要卡。"
+    },
+    "experiments": {
+      "type": "array",
+      "description": "单篇多实验数组；compareEligible 为 true 时至少包含 1 个实验对象。",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["expId", "expLabel", "summary", "core10", "deep12"],
+        "properties": {
+          "expId": {
+            "type": "string",
+            "pattern": "^exp[0-9]+(_[a-z0-9]+)?$",
+            "description": "实验标识符，如 exp1, exp2。"
+          },
+          "expLabel": {
+            "type": "string",
+            "minLength": 2,
+            "description": "实验可读标题，如 'Exp 1: 室内受控暗室对比度阈值'。"
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 5,
+            "description": "该子实验的一句话概况。"
+          },
+          "core10": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "deviceAndOptics",
+              "sampleSizeAndDemographics",
+              "experimentalDesign",
+              "independentVariables",
+              "dependentVariables",
+              "stimulusSpec",
+              "backgroundCondition",
+              "ambientIlluminance",
+              "taskAndMotionState",
+              "keyQuantitativeResult"
+            ],
+            "properties": {
+              "deviceAndOptics": { "$ref": "#/$defs/triStateField" },
+              "sampleSizeAndDemographics": { "$ref": "#/$defs/triStateField" },
+              "experimentalDesign": { "$ref": "#/$defs/triStateField" },
+              "independentVariables": { "$ref": "#/$defs/triStateField" },
+              "dependentVariables": { "$ref": "#/$defs/triStateField" },
+              "stimulusSpec": { "$ref": "#/$defs/triStateField" },
+              "backgroundCondition": { "$ref": "#/$defs/triStateField" },
+              "ambientIlluminance": { "$ref": "#/$defs/triStateField" },
+              "taskAndMotionState": { "$ref": "#/$defs/triStateField" },
+              "keyQuantitativeResult": { "$ref": "#/$defs/triStateField" }
+            }
+          },
+          "deep12": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "displayPeakLuminanceAndCalibration",
+              "virtualFocalDistance",
+              "colorSpaceAndContrastFormula",
+              "alphaBlendingOrMaskSpec",
+              "viewingAngleAndEccentricity",
+              "exposureDurationAndPacing",
+              "controlVariablesAndRandomization",
+              "realWorldInterferenceMetric",
+              "visualFatigueAndComfortMetric",
+              "statisticalMethodAndEffectSize",
+              "ecologicalValidityAndLimitations",
+              "a4DirectBenchmarkMapping"
+            ],
+            "properties": {
+              "displayPeakLuminanceAndCalibration": { "$ref": "#/$defs/triStateField" },
+              "virtualFocalDistance": { "$ref": "#/$defs/triStateField" },
+              "colorSpaceAndContrastFormula": { "$ref": "#/$defs/triStateField" },
+              "alphaBlendingOrMaskSpec": { "$ref": "#/$defs/triStateField" },
+              "viewingAngleAndEccentricity": { "$ref": "#/$defs/triStateField" },
+              "exposureDurationAndPacing": { "$ref": "#/$defs/triStateField" },
+              "controlVariablesAndRandomization": { "$ref": "#/$defs/triStateField" },
+              "realWorldInterferenceMetric": { "$ref": "#/$defs/triStateField" },
+              "visualFatigueAndComfortMetric": { "$ref": "#/$defs/triStateField" },
+              "statisticalMethodAndEffectSize": { "$ref": "#/$defs/triStateField" },
+              "ecologicalValidityAndLimitations": { "$ref": "#/$defs/triStateField" },
+              "a4DirectBenchmarkMapping": { "$ref": "#/$defs/triStateField" }
+            }
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "unannotatedRecommended": { "const": true } } },
+      "then": {
+        "properties": {
+          "recommendationReason": { "type": "string", "minLength": 5 }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "compareEligible": { "const": true } } },
+      "then": {
+        "properties": {
+          "experiments": { "minItems": 1 }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "compareEligible": { "const": false } } },
+      "then": {
+        "required": ["nonEmpiricalCompareCard"],
+        "properties": {
+          "nonEmpiricalCompareCard": { "type": "object" }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "archetypeEnum": {
+      "type": "string",
+      "enum": [
+        "empirical",
+        "model_standard",
+        "algorithm_system",
+        "review",
+        "dataset_tool"
+      ]
+    },
+    "secondaryTagEnum": {
+      "type": "string",
+      "enum": [
+        "1.1",
+        "1.2",
+        "1.3",
+        "2.1",
+        "2.2",
+        "2.3",
+        "3.1",
+        "3.2",
+        "3.3",
+        "4.1",
+        "4.2",
+        "4.3",
+        "5.1",
+        "5.2"
+      ]
+    },
+    "triStateField": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "value", "sourceAnchor"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["reported", "not_reported", "not_applicable"],
+          "description": "三态防造假枚举：reported=原文明确报告；not_reported=实验适用但原文未报告；not_applicable=该实验不涉及此参数。"
+        },
+        "value": {
+          "type": ["string", "null"],
+          "description": "status 为 reported 时填写忠实原文的参数值；其余两态必须为 null。"
+        },
+        "sourceAnchor": {
+          "type": ["string", "null"],
+          "description": "status 为 reported 时必填页码/图表号锚点；其余两态可为 null 或简注说明。"
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "reported" } } },
+          "then": {
+            "properties": {
+              "value": { "type": "string", "minLength": 1 },
+              "sourceAnchor": { "type": "string", "minLength": 2 }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "status": { "enum": ["not_reported", "not_applicable"] } } },
+          "then": {
+            "properties": {
+              "value": { "type": "null" }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

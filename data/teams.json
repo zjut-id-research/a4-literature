@@ -1,0 +1,286 @@
+{
+  "teams": [
+    {
+      "id": "ucf_sreal",
+      "name": "UCF SREAL 课题组（Welch / Bruder / Erickson / Choudhary）",
+      "shortName": "UCF SREAL",
+      "institution": "University of Central Florida (Synthetic Reality Laboratory) / KBR-AFRL",
+      "region": "USA",
+      "leadAuthors": [
+        "Gregory F. Welch",
+        "Gerd Bruder",
+        "Austin Erickson",
+        "Kangsoo Kim",
+        "Zubin Datta Choudhary"
+      ],
+      "focus": "OST-HMD 暗黑模式、环境照度与透光率、OST-迈克尔逊对比度、分区调光协同、显示因素与信任/补偿行为",
+      "paperCount": 9,
+      "yearRange": [
+        2019,
+        2026
+      ],
+      "paperKeys": [
+        "ANQ9NXAN",
+        "GYULURQT",
+        "VJWRBAJG",
+        "CXVKJHEF",
+        "Q5PZJ4LF",
+        "8MTLEVVW",
+        "PFXTY23Z",
+        "SHRBKJ6G",
+        "UJJBWVM8"
+      ]
+    },
+    {
+      "id": "meta_cambridge",
+      "name": "Meta Reality Labs & 剑桥大学联合组（Mantiuk / Chapiro / Kim / Spiegel）",
+      "shortName": "Meta + Cambridge",
+      "institution": "Meta Reality Labs / University of Cambridge / New York University",
+      "region": "USA / UK",
+      "leadAuthors": [
+        "Alexandre Chapiro",
+        "Rafał K. Mantiuk",
+        "Dongyeon Kim",
+        "Yuta Asano",
+        "Minjung Kim",
+        "Daniel P. Spiegel"
+      ],
+      "focus": "超阈值对比度建模、AR-DAVID/Read-AR 基准数据集、AROMA 色调映射、色域与环境亮度体验、立体视差-遮挡冲突",
+      "paperCount": 7,
+      "yearRange": [
+        2024,
+        2026
+      ],
+      "paperKeys": [
+        "J8KYULK9",
+        "LAKILJYE",
+        "RCGDDUGX",
+        "8QRGBQFN",
+        "E7ZLS26Q",
+        "GSMNGBJ4",
+        "JRU2246X"
+      ]
+    },
+    {
+      "id": "bari_poliba",
+      "name": "意大利巴里理工大学工业 AR 组（Fiorentino / Gattullo / Uva / Monno）",
+      "shortName": "Politecnico di Bari",
+      "institution": "Politecnico di Bari",
+      "region": "Italy",
+      "leadAuthors": [
+        "Michele Fiorentino",
+        "Michele Gattullo",
+        "Antonio E. Uva",
+        "Giuseppe Monno",
+        "Saverio Debernardis"
+      ],
+      "focus": "工业场景 OST/VST 文本样式、描边、对比极性、色码与纹理背景可读性预测模型",
+      "paperCount": 5,
+      "yearRange": [
+        2013,
+        2017
+      ],
+      "paperKeys": [
+        "ACA7GFFG",
+        "BV74UBEH",
+        "5BRXRMP7",
+        "MBIXQ8DB",
+        "L5UTPIML"
+      ]
+    },
+    {
+      "id": "manitoba_ubc_irani",
+      "name": "曼尼托巴 / UBC 交互可视化组（Pourang Irani / Hincapié-Ramos）",
+      "shortName": "Manitoba / UBC (Irani)",
+      "institution": "University of Manitoba / University of British Columbia (Okanagan)",
+      "region": "Canada",
+      "leadAuthors": [
+        "Pourang Irani",
+        "Juan David Hincapié-Ramos",
+        "Srikanth K. Sridharan",
+        "Yumiko Sakamoto"
+      ],
+      "focus": "OST 实时色彩与对比度校正（SmartColor 系列）及彩色编码可视化在复杂观看条件下的可解释性",
+      "paperCount": 4,
+      "yearRange": [
+        2013,
+        2026
+      ],
+      "paperKeys": [
+        "9EZYHP4V",
+        "NETA6P85",
+        "72LKBTBU",
+        "87M4QSWD"
+      ]
+    },
+    {
+      "id": "vt_gabbard_swan",
+      "name": "弗吉尼亚理工 & 密西西比州立先驱组（Gabbard / Swan / Hix）",
+      "shortName": "Virginia Tech / MSU",
+      "institution": "Virginia Tech / Mississippi State University",
+      "region": "USA",
+      "leadAuthors": [
+        "Joseph L. Gabbard",
+        "J. Edward Swan",
+        "Deborah Hix"
+      ],
+      "focus": "户外 OST 文本绘制样式（含动态背景自适应）与早期加光色彩混合实证奠基",
+      "paperCount": 3,
+      "yearRange": [
+        2006,
+        2010
+      ],
+      "paperKeys": [
+        "RRNVIWZ8",
+        "HRSHW3P7",
+        "JY2C3EJL"
+      ]
+    },
+    {
+      "id": "rit_murdoch",
+      "name": "罗彻斯特理工色彩科学实验室（Murdoch / Hassani / Herbeck）",
+      "shortName": "RIT Munsell Lab",
+      "institution": "Rochester Institute of Technology (Munsell Color Science Laboratory)",
+      "region": "USA",
+      "leadAuthors": [
+        "Michael J. Murdoch",
+        "Nargess Hassani",
+        "Sofie R. Herbeck"
+      ],
+      "focus": "OST-AR 加光色貌心理物理建模与面向人物面部外观保护的透明度优化",
+      "paperCount": 3,
+      "yearRange": [
+        2019,
+        2024
+      ],
+      "paperKeys": [
+        "C27V5XTQ",
+        "QSYUPL93",
+        "628IGHX8"
+      ]
+    },
+    {
+      "id": "nus_cityu_zhao",
+      "name": "NUS / 香港城大 / 清华智能眼镜组（Shengdong Zhao / Yue Gu / Ashwin Ram）",
+      "shortName": "NUS / CityU (Zhao)",
+      "institution": "National University of Singapore / City University of Hong Kong / Tsinghua University",
+      "region": "Singapore / China",
+      "leadAuthors": [
+        "Shengdong Zhao",
+        "Yue Gu",
+        "Ashwin Ram"
+      ],
+      "focus": "多色复杂背景下的 OST 最优配色方案与基于设计融合视频的 SimulataR 快速原型评测工具",
+      "paperCount": 2,
+      "yearRange": [
+        2025,
+        2025
+      ],
+      "paperKeys": [
+        "9MANNVYS",
+        "NN5AYY2M"
+      ]
+    },
+    {
+      "id": "incheon_park_hussain",
+      "name": "韩国仁川国立大学 / 光云大学（Jaehyun Park / Hyun K. Kim / Hussain）",
+      "shortName": "INU / Kwangwoon",
+      "institution": "Incheon National University / Kwangwoon University",
+      "region": "South Korea",
+      "leadAuthors": [
+        "Jaehyun Park",
+        "Hyun K. Kim",
+        "Muhammad Hussain"
+      ],
+      "focus": "AR 界面按钮颜色、色彩透明度等级与背景交互对操作绩效及偏好的影响",
+      "paperCount": 2,
+      "yearRange": [
+        2023,
+        2024
+      ],
+      "paperKeys": [
+        "AAP4URN9",
+        "IW86II7D"
+      ]
+    },
+    {
+      "id": "naist_kiyokawa",
+      "name": "日本奈良先端大交互光学组（Kiyoshi Kiyokawa / Kruijff / Hu）",
+      "shortName": "NAIST (Kiyokawa)",
+      "institution": "Nara Institute of Science and Technology (NAIST) / BRSU",
+      "region": "Japan / Germany",
+      "leadAuthors": [
+        "Kiyoshi Kiyokawa",
+        "Ernst Kruijff",
+        "Xiaodan Hu"
+      ],
+      "focus": "OST 标签显著性与视觉搜索、以及感知驱动的软边缘光学遮挡硬件与算法",
+      "paperCount": 2,
+      "yearRange": [
+        2019,
+        2025
+      ],
+      "paperKeys": [
+        "RKQUQVI3",
+        "2XDBKZGF"
+      ]
+    },
+    {
+      "id": "fda_osel",
+      "name": "美国 FDA 监管科学光学实验室（CDRH/OSEL：Badano / Beams / Zhao）",
+      "shortName": "FDA CDRH/OSEL",
+      "institution": "U.S. Food and Drug Administration (CDRH / OSEL)",
+      "region": "USA",
+      "leadAuthors": [
+        "U.S. Food and Drug Administration",
+        "Chumin Zhao",
+        "Ryan Beams",
+        "Aldo Badano"
+      ],
+      "focus": "医用扩展现实光学评测、空间依赖幕状眩光测量及 OST-AR 对比度标准测量方法",
+      "paperCount": 2,
+      "yearRange": [
+        2024,
+        2024
+      ],
+      "paperKeys": [
+        "GFC6TZFX",
+        "UIRXGRQ2"
+      ]
+    },
+    {
+      "id": "other_teams",
+      "name": "其他代表性高校与产业研究团队",
+      "shortName": "Other Teams",
+      "institution": "MIT / CSU / Chiba / ZJU / WHU / NTHU / KAIST / Graz / IMT Atlantique / VTT / RISE / Carleton / Instrument Systems 等",
+      "region": "Global",
+      "leadAuthors": [],
+      "focus": "中文 OST 阅读、空间照明色温、同时对比非线性、视觉杂乱度奠基、眼视角视图管理、车载/行人安全与工业光学测量白皮书",
+      "paperCount": 18,
+      "yearRange": [
+        2007,
+        2026
+      ],
+      "paperKeys": [
+        "ITNBHH9A",
+        "XZ5I75ZH",
+        "4SZVA987",
+        "PXJYZ65X",
+        "YMIJFU6U",
+        "6I9DT59P",
+        "Z2ZEH6M7",
+        "VQIWM8WA",
+        "9HKLVEP6",
+        "CH4RX4QL",
+        "GRZRMTI3",
+        "JD65695G",
+        "2HNS9LQA",
+        "6XP4XTHU",
+        "7NVIH7K6",
+        "SXJ46XH3",
+        "UXZAS2R5",
+        "V2EEHJGF"
+      ]
+    }
+  ]
+}

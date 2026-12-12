@@ -1,0 +1,2468 @@
+{
+  "papers": [
+    {
+      "zoteroKey": "JRU2246X",
+      "title": "Perceptual color experience on conventional and AR displays across color gamut and ambient luminance",
+      "titleZh": "跨色域与环境亮度下传统显示器与增强现实显示的色彩感知体验",
+      "year": 2026,
+      "venue": "Proceedings of the SIGGRAPH Asia 2026 Conference Papers",
+      "itemType": "conferencePaper",
+      "authors": [
+        "Yunxiang Zhang",
+        "Yuta Asano",
+        "Thomas Wan",
+        "Qi Sun",
+        "Alexandre Chapiro"
+      ],
+      "normalizedAuthors": [
+        "Yunxiang Zhang",
+        "Yuta Asano",
+        "Thomas Wan",
+        "Qi Sun",
+        "Alexandre Chapiro"
+      ],
+      "teamId": "meta_cambridge",
+      "doi": "10.1145/3829340.3842215",
+      "pdfFile": "pdfs/JRU2246X.pdf",
+      "downloadFilename": "Zhang等-2026-Perceptual_color_experience_on_conventional_and.pdf",
+      "pdfSizeMB": 13.04,
+      "pdfSha256": "dcb88abf83aec6b6618f63e561a59622ad625c47e79ab9d0324d601baa775a1e",
+      "pageCount": 20,
+      "categoryId": "1",
+      "primaryTag": "1.1",
+      "secondaryTags": [
+        "2.1",
+        "4.2"
+      ],
+      "archetype": "empirical",
+      "priority": "P1",
+      "rqMapping": [
+        "RQ1",
+        "RQ2"
+      ],
+      "relatedVersions": []
+    },
+    {
+      "zoteroKey": "V2EEHJGF",
+      "title": "Bridging physical additivity and simultaneous contrast: An analysis of nonlinearities in color appearance in optical see-through augmented reality",
+      "titleZh": "弥合物理加光与同时对比：光学透视增强现实色貌非线性特征分析",
+      "year": 2026,
+      "venue": "Journal of Perceptual Imaging",
+      "itemType": "journalArticle",
+      "authors": [
+        "Wei Li",
+        "Midori Tanaka",
+        "Takahiko Horiuchi"
+      ],
+      "normalizedAuthors": [
+        "Wei Li",
+        "Midori Tanaka",
+        "Takahiko Horiuchi"
+      ],
+      "teamId": "other_teams",
+      "doi": "10.2352/j.percept.imaging.2026.9.000402",
+      "pdfFile": "pdfs/V2EEHJGF.pdf",
+      "downloadFilename": "Li等-2026-Bridging_physical_additivity_and_simultaneous.pdf",
+      "pdfSizeMB": 0.99,
+      "pdfSha256": "a90cf1aeac95dfce802deddce3d684c0fa5fbc96b666d8a371b5783ddee3cab9",
+      "pageCount": 14,
+      "categoryId": "1",
+      "primaryTag": "1.1",
+      "secondaryTags": [
+        "2.2"
+      ],
+      "archetype": "empirical",
+      "priority": "P0",
+      "rqMapping": [
+        "RQ1",
+        "RQ2",
+        "RQ3"
+      ],
+      "relatedVersions": []
+    },
+    {
+      "zoteroKey": "C27V5XTQ",
+      "title": "Investigating color appearance in optical see‐through augmented reality",
+      "titleZh": "光学透视增强现实中的色貌感知机制研究",
+      "year": 2019,
+      "venue": "Color Research & Application",
+      "itemType": "journalArticle",
+      "authors": [
+        "Nargess Hassani",
+        "Michael J. Murdoch"
+      ],
+      "normalizedAuthors": [
+        "Nargess Hassani",
+        "Michael J. Murdoch"
+      ],
+      "teamId": "rit_murdoch",
+      "doi": "10.1002/col.22380",
+      "pdfFile": "pdfs/C27V5XTQ.pdf",
+      "downloadFilename": "Hassani等-2019-Investigating_color_appearance_in_optical_see.pdf",
+      "pdfSizeMB": 4.49,
+      "pdfSha256": "9f2becb7dcd62da75e697a05e7dbfa836c99335e851f38d76224939c9a7ff110",
+      "pageCount": 16,
+      "categoryId": "1",
+      "primaryTag": "1.1",
+      "secondaryTags": [
+        "2.1"
+      ],
+      "archetype": "model_standard",
+      "priority": "P0",
+      "rqMapping": [
+        "RQ2",
+        "RQ3"
+      ],
+      "relatedVersions": [
+        {
+          "key": "QSYUPL93",
+          "relation": "thesis_full",
+          "note": "Hassani 2019 RIT 博士论文核心章节的期刊发表版"
+        }
+      ]
+    },
+    {
+      "zoteroKey": "QSYUPL93",
+      "title": "Modeling color appearance in augmented reality",
+      "titleZh": "增强现实中的色貌感知建模",
+      "year": 2019,
+      "venue": "Rochester Institute of Technology (Ph.D. Dissertation)",
+      "itemType": "thesis",
+      "authors": [
+        "Nargess Hassani"
+      ],
+      "normalizedAuthors": [
+        "Nargess Hassani"
+      ],
+      "teamId": "rit_murdoch",
+      "doi": null,
+      "pdfFile": "pdfs/QSYUPL93.pdf",
+      "downloadFilename": "Hassani-2019-Modeling_color_appearance_in_augmented_reality.pdf",
+      "pdfSizeMB": 17.14,
+      "pdfSha256": "f0189eba03f513877750e5bd2230da9469cb60dd46e1866ecbf8bb86e87659c9",
+      "pageCount": 157,
+      "categoryId": "1",
+      "primaryTag": "1.1",
+      "secondaryTags": [
+        "1.2"
+      ],
+      "archetype": "model_standard",
+      "priority": "P1",
+      "rqMapping": [
+        "RQ1",
+        "RQ2",
+        "RQ3"
+      ],
+      "relatedVersions": [
+        {
+          "key": "C27V5XTQ",
+          "relation": "journal_paper",
+          "note": "本博论配套发表于 Color Research & Application 2019 的期刊论文"
+        }
+      ]
+    },
+    {
+      "zoteroKey": "JY2C3EJL",
+      "title": "More than meets the eye: An engineering study to empirically examine the blending of real and virtual color spaces",
+      "titleZh": "眼见未必为实：真实与虚拟色彩空间加性混合的实证工程研究",
+      "year": 2010,
+      "venue": "2010 IEEE Virtual Reality Conference (VR)",
+      "itemType": "conferencePaper",
+      "authors": [
+        "Joseph L. Gabbard",
+        "J. Edward Swan",
+        "Jason Zedlitz",
+        "Woodrow W. Winchester"
+      ],
+      "normalizedAuthors": [
+        "Joseph L. Gabbard",
+        "J. Edward Swan",
+        "Jason Zedlitz",
+        "Woodrow W. Winchester"
+      ],
+      "teamId": "vt_gabbard_swan",
+      "doi": "10.1109/VR.2010.5444808",
+      "pdfFile": "pdfs/JY2C3EJL.pdf",
+      "downloadFilename": "Gabbard等-2010-More_than_meets_the_eye_An_engineering.pdf",
+      "pdfSizeMB": 2.7,
+      "pdfSha256": "9ad62db4e3bcf1e457e80388b1e72ee23a3f2d41763f012e4cf82027ab6848e4",
+      "pageCount": 8,
+      "categoryId": "1",
+      "primaryTag": "1.1",
+      "secondaryTags": [
+        "2.2"
+      ],
+      "archetype": "empirical",
+      "priority": "P0",
+      "rqMapping": [
+        "RQ1",
+        "RQ2"
+      ],
+      "relatedVersions": []
+    },
+    {
+      "zoteroKey": "RCGDDUGX",
+      "title": "Supra-threshold contrast perception in augmented reality",
+      "titleZh": "增强现实中的超阈值对比度感知建模",
+      "year": 2025,
+      "venue": "Proceedings of the SIGGRAPH Asia 2025 Conference Papers",
+      "itemType": "conferencePaper",
+      "authors": [
+        "Dongyeon Kim",
+        "Maliha Ashraf",
+        "Alexandre Chapiro",
+        "Rafał K. Mantiuk"
+      ],
+      "normalizedAuthors": [
+        "Dongyeon Kim",
+        "Maliha Ashraf",
+        "Alexandre Chapiro",
+        "Rafał K. Mantiuk"
+      ],
+      "teamId": "meta_cambridge",
+      "doi": "10.1145/3757377.3763824",
+      "pdfFile": "pdfs/RCGDDUGX.pdf",
+      "downloadFilename": "Kim等-2025-Supra_threshold_contrast_perception_in_augmented.pdf",
+      "pdfSizeMB": 2,
+      "pdfSha256": "dcd6b8276ea3d90613c49498530284ba9342cc7ca1b711aeda42421cb95f09e4",
+      "pageCount": 21,
+      "categoryId": "1",
+      "primaryTag": "1.2",
+      "secondaryTags": [
+        "1.1"
+      ],
+      "archetype": "model_standard",
+      "priority": "P0",
+      "rqMapping": [
+        "RQ1",
+        "RQ2"
+      ],
+      "relatedVersions": []
+    },
+    {
+      "zoteroKey": "8MTLEVVW",
+      "title": "Understanding, modeling, and simulating the discrepancy between intended and perceived image appearance on optical see-through augmented reality displays",
+      "titleZh": "光学透视增强现实预期与感知图像外观差异的理解、建模与仿真",
+      "year": 2023,
+      "venue": "University of Central Florida (Ph.D. Dissertation)",
+      "itemType": "thesis",
+      "authors": [
+        "Austin Erickson"
+      ],
+      "normalizedAuthors": [
+        "Austin Erickson"
+      ],
+      "teamId": "ucf_sreal",
+      "doi": null,
+      "pdfFile": "pdfs/8MTLEVVW.pdf",
+      "downloadFilename": "Erickson-2023-Understanding_modeling_and_simulating_the.pdf",
+      "pdfSizeMB": 2.27,
+      "pdfSha256": "b4ef1060768ebb02fa2f4da68cfdb09d4563a26631e28122c67857f621986e79",
+      "pageCount": 240,
+      "categoryId": "1",
+      "primaryTag": "1.2",
+      "secondaryTags": [
+        "1.1",
+        "3.3"
+      ],
+      "archetype": "model_standard",
+      "priority": "P0",
+      "rqMapping": [
+        "RQ1",
+        "RQ2",
+        "RQ3",
+        "RQ4"
+      ],
+      "relatedVersions": [
+        {
+          "key": "Q5PZJ4LF",
+          "relation": "chapter_paper",
+          "note": "OST-迈克尔逊对比度核心章节"
+        },
+        {
+          "key": "CXVKJHEF",
+          "relation": "chapter_paper",
+          "note": "暗黑模式扩展分析章节"
+        },
+        {
+          "key": "VJWRBAJG",
+          "relation": "chapter_paper",
+          "note": "环境照度与透光率极限章节"
+        },
+        {
+          "key": "GYULURQT",
+          "relation": "chapter_paper",
+          "note": "文献综述基础章节"
+        }
+      ]
+    },
+    {
+      "zoteroKey": "Q5PZJ4LF",
+      "title": "Adapting michelson contrast for use with optical see-through displays",
+      "titleZh": "面向光学透视显示的迈克尔逊对比度公式适配研究",
+      "year": 2022,
+      "venue": "2022 IEEE International Symposium on Mixed and Augmented Reality Adjunct (ISMAR-Adjunct)",
+      "itemType": "conferencePaper",
+      "authors": [
+        "Austin Erickson",
+        "Gerd Bruder",
+        "Gregory F. Welch"
+      ],
+      "normalizedAuthors": [
+        "Austin Erickson",
+        "Gerd Bruder",
+        "Gregory F. Welch"
+      ],
+      "teamId": "ucf_sreal",
+      "doi": "10.1109/ISMAR-Adjunct57072.2022.00088",
+      "pdfFile": "pdfs/Q5PZJ4LF.pdf",
+      "downloadFilename": "Erickson等-2022-Adapting_michelson_contrast_for_use_with_optical.pdf",
+      "pdfSizeMB": 0.77,
+      "pdfSha256": "d4d5273b957581fc4091c4911d7403f14f4b2237bb19bee3ef10c22493a0b2de",
+      "pageCount": 2,
+      "categoryId": "1",
+      "primaryTag": "1.2",
+      "secondaryTags": [
+        "1.3"
+      ],
+      "archetype": "model_standard",
+      "priority": "P0",
+      "rqMapping": [
+        "RQ1",
+        "RQ2",
+        "RQ3"
+      ],
+      "relatedVersions": [
+        {
+          "key": "8MTLEVVW",
+          "relation": "thesis_full",
+          "note": "核心公式被纳入 Erickson 2023 UCF 博士论文"
+        }
+      ]
+    },
+    {
+      "zoteroKey": "GYULURQT",
+      "title": "A review of visual perception research in optical see-through augmented reality",
+      "titleZh": "光学透视增强现实视觉感知研究系统综述",
+      "year": 2020,
+      "venue": "ICAT-EGVE 2020 (Eurographics Proceedings)",
+      "itemType": "conferencePaper",
+      "authors": [
+        "Austin Erickson",
+        "Kangsoo Kim",
+        "Gerd Bruder",
+        "Gregory F Welch"
+      ],
+      "normalizedAuthors": [
+        "Austin Erickson",
+        "Kangsoo Kim",
+        "Gerd Bruder",
+        "Gregory F. Welch"
+      ],
+      "teamId": "ucf_sreal",
+      "doi": null,
+      "pdfFile": "pdfs/GYULURQT.pdf",
+      "downloadFilename": "Erickson等-2020-A_review_of_visual_perception_research_in.pdf",
+      "pdfSizeMB": 0.29,
+      "pdfSha256": "270cfa07108305ff6f9c6e69ad96acf74f58f434b63a290c1836d5af72074ca9",
+      "pageCount": 9,
+      "categoryId": "1",
+      "primaryTag": "1.2",
+      "secondaryTags": [
+        "1.1",
+        "3.1"
+      ],
+      "archetype": "review",
+      "priority": "P0",
+      "rqMapping": [
+        "RQ1",
+        "RQ2",
+        "RQ3",
+        "RQ4"
+      ],
+      "relatedVersions": [
+        {
+          "key": "8MTLEVVW",
+          "relation": "thesis_full",
+          "note": "Erickson 2023 博士论文综述前作"
+        }
+      ]
+    },
+    {
+      "zoteroKey": "7NVIH7K6",
+      "title": "Impact of backgrounds on virtual image quality in AR glasses",
+      "titleZh": "真实背景对增强现实眼镜虚像质量的影响研究",
+      "year": 2026,
+      "venue": "Instrument Systems GmbH (Technical White Paper)",
+      "itemType": "report",
+      "authors": [
+        "Dr Sascha Reinhardt"
+      ],
+      "normalizedAuthors": [
+        "Sascha Reinhardt"
+      ],
+      "teamId": "other_teams",
+      "doi": null,
+      "pdfFile": "pdfs/7NVIH7K6.pdf",
+      "downloadFilename": "Reinhardt-2026-Impact_of_backgrounds_on_virtual_image_quality.pdf",
+      "pdfSizeMB": 1.3,
+      "pdfSha256": "fa074e94f8b86e651b88e27ef46e8e52e9627512d2dfc338ee14f8ccd569fced",
+      "pageCount": 12,
+      "categoryId": "1",
+      "primaryTag": "1.3",
+      "secondaryTags": [
+        "1.1",
+        "2.1"
+      ],
+      "archetype": "model_standard",
+      "priority": "P1",
+      "rqMapping": [
+        "RQ1",
+        "RQ3"
+      ],
+      "relatedVersions": []
+    },
+    {
+      "zoteroKey": "GFC6TZFX",
+      "title": "Contrast measurement method for optical see-through augmented reality head-mounted displays",
+      "titleZh": "光学透视增强现实头显的对比度标准测量方法",
+      "year": 2024,
+      "venue": "U.S. Food and Drug Administration (CDRH/OSEL RST)",
+      "itemType": "standard",
+      "authors": [
+        "U.S. Food and Drug Administration"
+      ],
+      "normalizedAuthors": [
+        "U.S. Food and Drug Administration"
+      ],
+      "teamId": "fda_osel",
+      "doi": null,
+      "pdfFile": "pdfs/GFC6TZFX.pdf",
+      "downloadFilename": "FDA-2024-Contrast_measurement_method_for_optical_see.pdf",
+      "pdfSizeMB": 0.69,
+      "pdfSha256": "0fefe3b950a1be9c01777cd2dcc5cf94bd7b75aad4e9655de614461fe1dc680c",
+      "pageCount": 6,
+      "categoryId": "1",
+      "primaryTag": "1.3",
+      "secondaryTags": [
+        "1.2"
+      ],
+      "archetype": "model_standard",
+      "priority": "P0",
+      "rqMapping": [
+        "RQ1"
+      ],
+      "relatedVersions": [
+        {
+          "key": "UIRXGRQ2",
+          "relation": "same_lab_series",
+          "note": "同属 FDA CDRH/OSEL 光学评测体系"
+        }
+      ]
+    },
+    {
+      "zoteroKey": "UIRXGRQ2",
+      "title": "Spatially dependent veiling glare degrades image quality in medical extended reality",
+      "titleZh": "空间相关性幕状眩光对医疗扩展现实成像质量的退化影响",
+      "year": 2024,
+      "venue": "Virtual Reality",
+      "itemType": "journalArticle",
+      "authors": [
+        "Chumin Zhao",
+        "Ryan Beams",
+        "Eshan Dahal",
+        "Aldo Badano"
+      ],
+      "normalizedAuthors": [
+        "Chumin Zhao",
+        "Ryan Beams",
+        "Eshan Dahal",
+        "Aldo Badano"
+      ],
+      "teamId": "fda_osel",
+      "doi": "10.1007/s10055-023-00893-x",
+      "pdfFile": "pdfs/UIRXGRQ2.pdf",
+      "downloadFilename": "Zhao等-2024-Spatially_dependent_veiling_glare_degrades_image.pdf",
+      "pdfSizeMB": 6.54,
+      "pdfSha256": "db54bec67b292d7420b7fab9f9ef18134db4d9358cc493eaf71cf23d25fa7f86",
+      "pageCount": 15,
+      "categoryId": "1",
+      "primaryTag": "1.3",
+      "secondaryTags": [
+        "1.2"
+      ],
+      "archetype": "empirical",
+      "priority": "P1",
+      "rqMapping": [
+        "RQ1"
+      ],
+      "relatedVersions": [
+        {
+          "key": "GFC6TZFX",
+          "relation": "same_lab_series",
+          "note": "同属 FDA CDRH/OSEL 光学评测体系"
+        }
+      ]
+    },
+    {
+      "zoteroKey": "6XP4XTHU",
+      "title": "Effects of ambient illumination, character color perceptual brightness, and postures on the reading performance of Chinese characters on optical see-through head-mounted displays",
+      "titleZh": "环境照度、字符感知亮度与体姿对光学透视头显汉字阅读绩效的影响",
+      "year": 2026,
+      "venue": "Displays",
+      "itemType": "journalArticle",
+      "authors": [
+        "Yun-Chia Chuang",
+        "Chih-Yu Hsiao",
+        "Chien-Chi Chang"
+      ],
+      "normalizedAuthors": [
+        "Yun-Chia Chuang",
+        "Chih-Yu Hsiao",
+        "Chien-Chi Chang"
+      ],
+      "teamId": "other_teams",
+      "doi": "10.1016/j.displa.2026.103399",
+      "pdfFile": "pdfs/6XP4XTHU.pdf",
+      "downloadFilename": "Chuang等-2026-Effects_of_ambient_illumination_character_color.pdf",
+      "pdfSizeMB": 3.01,
+      "pdfSha256": "850a759c966fbbbb12e63bf149e733dd97a9829624568110ce342410ef063634",
+      "pageCount": 13,
+      "categoryId": "2",
+      "primaryTag": "2.1",
+      "secondaryTags": [
+        "3.1",
+        "3.2"
+      ],
+      "archetype": "empirical",
+      "priority": "P0",
+      "rqMapping": [
+        "RQ1",
+        "RQ2",
+        "RQ3"
+      ],
+      "relatedVersions": []
+    },
+    {
+      "zoteroKey": "UXZAS2R5",
+      "title": "Impact of spatial lighting on color discrimination in optical see-through augmented reality: The role of CCT and illuminance",
+      "titleZh": "空间光照对光学透视增强现实辨色能力的影响：相关色温与照度的作用",
+      "year": 2026,
+      "venue": "Building and Environment",
+      "itemType": "journalArticle",
+      "authors": [
+        "Zheng Huang",
+        "Ruiqi Jiang",
+        "Qiuyan Yang",
+        "Yunpeng Shi",
+        "Mingdao Zhang",
+        "Qiang Liu"
+      ],
+      "normalizedAuthors": [
+        "Zheng Huang",
+        "Ruiqi Jiang",
+        "Qiuyan Yang",
+        "Yunpeng Shi",
+        "Mingdao Zhang",
+        "Qiang Liu"
+      ],
+      "teamId": "other_teams",
+      "doi": "10.1016/j.buildenv.2026.114296",
+      "pdfFile": "pdfs/UXZAS2R5.pdf",
+      "downloadFilename": "Huang等-2026-Impact_of_spatial_lighting_on_color.pdf",
+      "pdfSizeMB": 10.02,
+      "pdfSha256": "b1ac531523cace60e83c8201d572922ce394c4ae8aaa0930bd51526f968b60d1",
+      "pageCount": 18,
+      "categoryId": "2",
+      "primaryTag": "2.1",
+      "secondaryTags": [
+        "1.1"
+      ],
+      "archetype": "empirical",
+      "priority": "P1",
+      "rqMapping": [
+        "RQ1",
+        "RQ3"
+      ],
+      "relatedVersions": []
+    },
+    {
+      "zoteroKey": "6I9DT59P",
+      "title": "Investigating users’ color perception in optical see-through augmented reality:The effect of ambient light on interface color",
+      "titleZh": "光学透视增强现实用户色彩感知研究：环境光对界面配色的影响",
+      "year": 2022,
+      "venue": "AHFE International",
+      "itemType": "conferencePaper",
+      "authors": [
+        "Yuan Cao",
+        "Xiaozhou Zhou"
+      ],
+      "normalizedAuthors": [
+        "Yuan Cao",
+        "Xiaozhou Zhou"
+      ],
+      "teamId": "other_teams",
+      "doi": "10.54941/ahfe100966",
+      "pdfFile": "pdfs/6I9DT59P.pdf",
+      "downloadFilename": "Cao等-2022-Investigating_users_color_perception_in_optical.pdf",
+      "pdfSizeMB": 1.47,
+      "pdfSha256": "226ba97b33ec81bb4b01bfb59ba4a26062d9df1726cdc372ed88684c372535e6",
+      "pageCount": 8,
+      "categoryId": "2",
+      "primaryTag": "2.1",
+      "secondaryTags": [
+        "1.1",
+        "3.2"
+      ],
+      "archetype": "empirical",
+      "priority": "P1",
+      "rqMapping": [
+        "RQ1",
+        "RQ2"
+      ],
+      "relatedVersions": []
+    },
+    {
+      "zoteroKey": "VJWRBAJG",
+      "title": "Exploring the limitations of environment lighting on optical see-through head-mounted displays",
+      "titleZh": "光学透视头显在环境光照条件下的显示性能极限探索",
+      "year": 2020,
+      "venue": "Symposium on Spatial User Interaction",
+      "itemType": "conferencePaper",
+      "authors": [
+        "Austin Erickson",
+        "Kangsoo Kim",
+        "Gerd Bruder",
+        "Gregory F. Welch"
+      ],
+      "normalizedAuthors": [
+        "Austin Erickson",
+        "Kangsoo Kim",
+        "Gerd Bruder",
+        "Gregory F. Welch"
+      ],
+      "teamId": "ucf_sreal",
+      "doi": "10.1145/3385959.3418445",
+      "pdfFile": "pdfs/VJWRBAJG.pdf",
+      "downloadFilename": "Erickson等-2020-Exploring_the_limitations_of_environment.pdf",
+      "pdfSizeMB": 0.53,
+      "pdfSha256": "b97304e2c95d7911881d25e815ab89cd484062e549b792c3da8ff44f6d2e1b0c",
+      "pageCount": 8,
+      "categoryId": "2",
+      "primaryTag": "2.1",
+      "secondaryTags": [
+        "1.2",
+        "3.3"
+      ],
+      "archetype": "empirical",
+      "priority": "P0",
+      "rqMapping": [
+        "RQ1",
+        "RQ3",
+        "RQ4"
+      ],
+      "relatedVersions": [
+        {
+          "key": "8MTLEVVW",
+          "relation": "thesis_full",
+          "note": "纳入 Erickson 2023 博士论文"
+        }
+      ]
+    },
+    {
+      "zoteroKey": "XZ5I75ZH",
+      "title": "The effects of natural scene statistics on text readability in additive displays",
+      "titleZh": "自然场景统计特征对加光显示文本可读性的影响",
+      "year": 2018,
+      "venue": "Proceedings of the Human Factors and Ergonomics Society Annual Meeting",
+      "itemType": "journalArticle",
+      "authors": [
+        "Daryn R. Blanc-Goldhammer",
+        "Kevin J. MacKenzie"
+      ],
+      "normalizedAuthors": [
+        "Daryn R. Blanc-Goldhammer",
+        "Kevin J. MacKenzie"
+      ],
+      "teamId": "other_teams",
+      "doi": "10.1177/1541931218621294",
+      "pdfFile": "pdfs/XZ5I75ZH.pdf",
+      "downloadFilename": "Blanc-Goldhammer等-2018-The_effects_of_natural_scene_statistics_on.pdf",
+      "pdfSizeMB": 5.27,
+      "pdfSha256": "3247f53645ccdc0a03f1c846a0712f1d1f99098339bcc0eebd6b224847c8e2eb",
+      "pageCount": 5,
+      "categoryId": "2",
+      "primaryTag": "2.2",
+      "secondaryTags": [
+        "1.2"
+      ],
+      "archetype": "empirical",
+      "priority": "P0",
+      "rqMapping": [
+        "RQ1",
+        "RQ3"
+      ],
+      "relatedVersions": []
+    },
+    {
+      "zoteroKey": "L5UTPIML",
+      "title": "Predicting text legibility over textured digital backgrounds for a monocular optical see-through display",
+      "titleZh": "单目光学透视显示在纹理数字背景下的文本可读性预测模型",
+      "year": 2017,
+      "venue": "Presence: Teleoperators and Virtual Environments",
+      "itemType": "journalArticle",
+      "authors": [
+        "Vito Modesto Manghisi",
+        "Michele Gattullo",
+        "Michele Fiorentino",
+        "Antonio Emmanuele Uva",
+        "Francescomaria Marino",
+        "Vitoantonio Bevilacqua",
+        "Giuseppe Monno"
+      ],
+      "normalizedAuthors": [
+        "Vito Modesto Manghisi",
+        "Michele Gattullo",
+        "Michele Fiorentino",
+        "Antonio E. Uva",
+        "Francescomaria Marino",
+        "Vitoantonio Bevilacqua",
+        "Giuseppe Monno"
+      ],
+      "teamId": "bari_poliba",
+      "doi": "10.1162/pres_a_00285",
+      "pdfFile": "pdfs/L5UTPIML.pdf",
+      "downloadFilename": "Manghisi等-2017-Predicting_text_legibility_over_textured_digital.pdf",
+      "pdfSizeMB": 0.67,
+      "pdfSha256": "d5264418ce875de2f9ae5f455a9188d4475818c05a28166918ddd9c287b6ace6",
+      "pageCount": 15,
+      "categoryId": "2",
+      "primaryTag": "2.2",
+      "secondaryTags": [
+        "3.1"
+      ],
+      "archetype": "model_standard",
+      "priority": "P0",
+      "rqMapping": [
+        "RQ1",
+        "RQ3"
+      ],
+      "relatedVersions": []
+    },
+    {
+      "zoteroKey": "ITNBHH9A",
+      "title": "Measuring visual clutter",
+      "titleZh": "视觉杂乱度的定量度量方法",
+      "year": 2007,
+      "venue": "Journal of Vision",
+      "itemType": "journalArticle",
+      "authors": [
+        "Ruth Rosenholtz",
+        "Yuanzhen Li",
+        "Lisa Nakano"
+      ],
+      "normalizedAuthors": [
+        "Ruth Rosenholtz",
+        "Yuanzhen Li",
+        "Lisa Nakano"
+      ],
+      "teamId": "other_teams",
+      "doi": "10.1167/7.2.17",
+      "pdfFile": "pdfs/ITNBHH9A.pdf",
+      "downloadFilename": "Rosenholtz等-2007-Measuring_visual_clutter.pdf",
+      "pdfSizeMB": 1.2,
+      "pdfSha256": "bcdfa15022899774aa3955df21362f4a912500cce25e64d542019f9ca4d43e2a",
+      "pageCount": 22,
+      "categoryId": "2",
+      "primaryTag": "2.2",
+      "secondaryTags": [
+        "5.2"
+      ],
+      "archetype": "model_standard",
+      "priority": "P1",
+      "rqMapping": [
+        "RQ1",
+        "RQ3"
+      ],
+      "relatedVersions": []
+    },
+    {
+      "zoteroKey": "8QRGBQFN",
+      "title": "Depth cue integration under stereopsis-occlusion conflicts in augmented reality: Impacts on visual comfort and performance",
+      "titleZh": "增强现实立体视差-遮挡冲突下的深度线索整合：对视觉舒适度与任务绩效的影响",
+      "year": 2026,
+      "venue": "Virtual Reality",
+      "itemType": "journalArticle",
+      "authors": [
+        "Annabel Wing-Yan Fan",
+        "Domenic Au",
+        "Daniel P. Spiegel"
+      ],
+      "normalizedAuthors": [
+        "Annabel Wing-Yan Fan",
+        "Domenic Au",
+        "Daniel P. Spiegel"
+      ],
+      "teamId": "meta_cambridge",
+      "doi": "10.1007/s10055-026-01377-4",
+      "pdfFile": "pdfs/8QRGBQFN.pdf",
+      "downloadFilename": "Fan等-2026-Depth_cue_integration_under_stereopsis_occlusion.pdf",
+      "pdfSizeMB": 3.48,
+      "pdfSha256": "2167b89b799165b3987082624091e5dedcbd8a04f68f97aae21c606aa29c57c2",
+      "pageCount": 12,
+      "categoryId": "2",
+      "primaryTag": "2.3",
+      "secondaryTags": [
+        "5.1"
+      ],
+      "archetype": "empirical",
+      "priority": "P2",
+      "rqMapping": [
+        "extension"
+      ],
+      "relatedVersions": [
+        {
+          "key": "LAKILJYE",
+          "relation": "predecessor",
+          "note": "沿用 Spiegel & Erkelens 2025 的 4-AFC STOC 范式并扩展舒适度与贝叶斯建模"
+        }
+      ]
+    },
+    {
+      "zoteroKey": "SXJ46XH3",
+      "title": "How opacity and background affect surface contact perception in optical see-through AR",
+      "titleZh": "不透明度与背景对光学透视增强现实表面接触感知的影响",
+      "year": 2026,
+      "venue": "IEEE Transactions on Visualization and Computer Graphics",
+      "itemType": "journalArticle",
+      "authors": [
+        "Min Ni",
+        "Hsiang-Ting Chen",
+        "Gilles Coppin",
+        "Étienne Peillard"
+      ],
+      "normalizedAuthors": [
+        "Min Ni",
+        "Hsiang-Ting Chen",
+        "Gilles Coppin",
+        "Étienne Peillard"
+      ],
+      "teamId": "other_teams",
+      "doi": "10.1109/TVCG.2026.3747433",
+      "pdfFile": "pdfs/SXJ46XH3.pdf",
+      "downloadFilename": "Ni等-2026-How_opacity_and_background_affect_surface.pdf",
+      "pdfSizeMB": 4.04,
+      "pdfSha256": "c08026d45ea9068dcd8706fead9adb8cb6f7c4ab2b108c85ee912d6e3b19d09a",
+      "pageCount": 11,
+      "categoryId": "2",
+      "primaryTag": "2.3",
+      "secondaryTags": [
+        "4.1",
+        "2.2"
+      ],
+      "archetype": "empirical",
+      "priority": "P1",
+      "rqMapping": [
+        "RQ2",
+        "RQ3"
+      ],
+      "relatedVersions": []
+    },
+    {
+      "zoteroKey": "LAKILJYE",
+      "title": "Stereopsis–occlusion conflicts impair visual performance in augmented reality",
+      "titleZh": "立体视差与遮挡冲突对增强现实视觉绩效的损害机制",
+      "year": 2025,
+      "venue": "Journal of the Society for Information Display",
+      "itemType": "journalArticle",
+      "authors": [
+        "Daniel P. Spiegel",
+        "Ian M. Erkelens"
+      ],
+      "normalizedAuthors": [
+        "Daniel P. Spiegel",
+        "Ian M. Erkelens"
+      ],
+      "teamId": "meta_cambridge",
+      "doi": "10.1002/jsid.2095",
+      "pdfFile": "pdfs/LAKILJYE.pdf",
+      "downloadFilename": "Spiegel等-2025-Stereopsis_occlusion_conflicts_impair_visual.pdf",
+      "pdfSizeMB": 1.93,
+      "pdfSha256": "55a87ad0b25fc8134525303ef705771a877fb89b788176274bd9957ce9078ddc",
+      "pageCount": 11,
+      "categoryId": "2",
+      "primaryTag": "2.3",
+      "secondaryTags": [
+        "5.1"
+      ],
+      "archetype": "empirical",
+      "priority": "P2",
+      "rqMapping": [
+        "extension"
+      ],
+      "relatedVersions": [
+        {
+          "key": "8QRGBQFN",
+          "relation": "follow_up",
+          "note": "Meta 同组 2026 后续工作：进一步结合贝叶斯深度线索模型与主观视觉舒适度"
+        }
+      ]
+    },
+    {
+      "zoteroKey": "PXJYZ65X",
+      "title": "Glanceable, legible typography over complex backgrounds",
+      "titleZh": "复杂背景下的扫视易读字体排印研究",
+      "year": 2020,
+      "venue": "Ergonomics",
+      "itemType": "journalArticle",
+      "authors": [
+        "Ben D. Sawyer",
+        "Benjamin Wolfe",
+        "Jonathan Dobres",
+        "Nadine Chahine",
+        "Bruce Mehler",
+        "Bryan Reimer"
+      ],
+      "normalizedAuthors": [
+        "Ben D. Sawyer",
+        "Benjamin Wolfe",
+        "Jonathan Dobres",
+        "Nadine Chahine",
+        "Bruce Mehler",
+        "Bryan Reimer"
+      ],
+      "teamId": "other_teams",
+      "doi": "10.1080/00140139.2020.1758348",
+      "pdfFile": "pdfs/PXJYZ65X.pdf",
+      "downloadFilename": "Sawyer等-2020-Glanceable_legible_typography_over_complex.pdf",
+      "pdfSizeMB": 4.62,
+      "pdfSha256": "53bf1a633e7994482b63b919f20e29573f8afd046ed384f467e3e9a2bfb079da",
+      "pageCount": 21,
+      "categoryId": "3",
+      "primaryTag": "3.1",
+      "secondaryTags": [
+        "2.2"
+      ],
+      "archetype": "empirical",
+      "priority": "P0",
+      "rqMapping": [
+        "RQ1",
+        "RQ2",
+        "RQ3"
+      ],
+      "relatedVersions": []
+    },
+    {
+      "zoteroKey": "5BRXRMP7",
+      "title": "Legibility in industrial AR: Text style, color coding, and illuminance",
+      "titleZh": "工业增强现实中的文本可读性：文字样式、色彩编码与照度效应",
+      "year": 2015,
+      "venue": "IEEE Computer Graphics and Applications",
+      "itemType": "journalArticle",
+      "authors": [
+        "Michele Gattullo",
+        "Antonio E. Uva",
+        "Michele Fiorentino",
+        "Joseph L. Gabbard"
+      ],
+      "normalizedAuthors": [
+        "Michele Gattullo",
+        "Antonio E. Uva",
+        "Michele Fiorentino",
+        "Joseph L. Gabbard"
+      ],
+      "teamId": "bari_poliba",
+      "doi": "10.1109/MCG.2015.36",
+      "pdfFile": "pdfs/5BRXRMP7.pdf",
+      "downloadFilename": "Gattullo等-2015-Legibility_in_industrial_AR_Text_style_color.pdf",
+      "pdfSizeMB": 1.04,
+      "pdfSha256": "14897ef699aa9d58fabd2a53bbbef8d057c588ee45f5483d024541a289a75cbd",
+      "pageCount": 9,
+      "categoryId": "3",
+      "primaryTag": "3.1",
+      "secondaryTags": [
+        "3.2",
+        "2.1"
+      ],
+      "archetype": "empirical",
+      "priority": "P1",
+      "rqMapping": [
+        "RQ2",
+        "RQ3"
+      ],
+      "relatedVersions": [
+        {
+          "key": "BV74UBEH",
+          "relation": "same_lab_series",
+          "note": "巴里理工 × Gabbard 联合扩展工业照明与色码评估"
+        }
+      ]
+    },
+    {
+      "zoteroKey": "BV74UBEH",
+      "title": "Text readability in head-worn displays: Color and style optimization in video versus optical see-through devices",
+      "titleZh": "头戴显示器的文本可读性：视频透视与光学透视设备的色彩及样式优化",
+      "year": 2014,
+      "venue": "IEEE Transactions on Visualization and Computer Graphics",
+      "itemType": "journalArticle",
+      "authors": [
+        "Saverio Debernardis",
+        "Michele Fiorentino",
+        "Michele Gattullo",
+        "Giuseppe Monno",
+        "Antonio Emmanuele Uva"
+      ],
+      "normalizedAuthors": [
+        "Saverio Debernardis",
+        "Michele Fiorentino",
+        "Michele Gattullo",
+        "Giuseppe Monno",
+        "Antonio E. Uva"
+      ],
+      "teamId": "bari_poliba",
+      "doi": "10.1109/TVCG.2013.86",
+      "pdfFile": "pdfs/BV74UBEH.pdf",
+      "downloadFilename": "Debernardis等-2014-Text_readability_in_head_worn_displays_Color.pdf",
+      "pdfSizeMB": 2.14,
+      "pdfSha256": "0941823a6792790be7219d73919eaabb8051992de8a5785c28a44e14e7785165",
+      "pageCount": 15,
+      "categoryId": "3",
+      "primaryTag": "3.1",
+      "secondaryTags": [
+        "3.2",
+        "2.2"
+      ],
+      "archetype": "empirical",
+      "priority": "P0",
+      "rqMapping": [
+        "RQ1",
+        "RQ2",
+        "RQ3"
+      ],
+      "relatedVersions": [
+        {
+          "key": "ACA7GFFG",
+          "relation": "same_lab_series",
+          "note": "巴里理工工业 AR 文本可读性系列三部曲之二"
+        },
+        {
+          "key": "MBIXQ8DB",
+          "relation": "same_lab_series",
+          "note": "后续聚焦描边与对比极性"
+        },
+        {
+          "key": "5BRXRMP7",
+          "relation": "same_lab_series"
+        }
+      ]
+    },
+    {
+      "zoteroKey": "ACA7GFFG",
+      "title": "Augmented reality text style readability with see-through head-mounted displays in industrial context",
+      "titleZh": "工业场景下光学透视头显的增强现实文本样式可读性评估",
+      "year": 2013,
+      "venue": "Presence: Teleoperators and Virtual Environments",
+      "itemType": "journalArticle",
+      "authors": [
+        "Michele Fiorentino",
+        "Saverio Debernardis",
+        "Antonio E. Uva",
+        "Giuseppe Monno"
+      ],
+      "normalizedAuthors": [
+        "Michele Fiorentino",
+        "Saverio Debernardis",
+        "Antonio E. Uva",
+        "Giuseppe Monno"
+      ],
+      "teamId": "bari_poliba",
+      "doi": "10.1162/PRES_a_00146",
+      "pdfFile": "pdfs/ACA7GFFG.pdf",
+      "downloadFilename": "Fiorentino等-2013-Augmented_reality_text_style_readability_with.pdf",
+      "pdfSizeMB": 0.87,
+      "pdfSha256": "7a1a6c4ff7b096d3f37bfdfe3d9b5d86d4605887aab42ac10e544cc668c10f1d",
+      "pageCount": 21,
+      "categoryId": "3",
+      "primaryTag": "3.1",
+      "secondaryTags": [
+        "3.2"
+      ],
+      "archetype": "empirical",
+      "priority": "P0",
+      "rqMapping": [
+        "RQ1",
+        "RQ2",
+        "RQ3"
+      ],
+      "relatedVersions": [
+        {
+          "key": "BV74UBEH",
+          "relation": "same_lab_series",
+          "note": "巴里理工工业 AR 文本可读性系列三部曲之一"
+        }
+      ]
+    },
+    {
+      "zoteroKey": "HRSHW3P7",
+      "title": "Active text drawing styles for outdoor augmented reality: A user-based study and design implications",
+      "titleZh": "户外增强现实中的动态文本绘制样式：用户实证研究与设计启示",
+      "year": 2007,
+      "venue": "2007 IEEE Virtual Reality Conference",
+      "itemType": "conferencePaper",
+      "authors": [
+        "Joseph L. Gabbard",
+        "J. Edward Swan",
+        "Deborah Hix",
+        "Si-Jung Kim",
+        "Greg Fitch"
+      ],
+      "normalizedAuthors": [
+        "Joseph L. Gabbard",
+        "J. Edward Swan",
+        "Deborah Hix",
+        "Si-Jung Kim",
+        "Greg Fitch"
+      ],
+      "teamId": "vt_gabbard_swan",
+      "doi": "10.1109/VR.2007.352461",
+      "pdfFile": "pdfs/HRSHW3P7.pdf",
+      "downloadFilename": "Gabbard等-2007-Active_text_drawing_styles_for_outdoor_augmented.pdf",
+      "pdfSizeMB": 1.2,
+      "pdfSha256": "0107b42f1802b40f788702e76acd9d614dc44a85b65366821da91b9696e068bf",
+      "pageCount": 8,
+      "categoryId": "3",
+      "primaryTag": "3.1",
+      "secondaryTags": [
+        "2.2",
+        "4.2"
+      ],
+      "archetype": "empirical",
+      "priority": "P0",
+      "rqMapping": [
+        "RQ2",
+        "RQ3"
+      ],
+      "relatedVersions": [
+        {
+          "key": "RRNVIWZ8",
+          "relation": "predecessor",
+          "note": "在 2006 静态样式研究基础上引入动态背景感知文本绘制样式"
+        }
+      ]
+    },
+    {
+      "zoteroKey": "RRNVIWZ8",
+      "title": "The effects of text drawing styles, background textures, and natural lighting on text legibility in outdoor augmented reality",
+      "titleZh": "文本绘制样式、背景纹理与自然光照对户外增强现实文本可读性的影响",
+      "year": 2006,
+      "venue": "Presence: Teleoperators and Virtual Environments",
+      "itemType": "journalArticle",
+      "authors": [
+        "Joseph L. Gabbard",
+        "J. Edward Swan",
+        "Deborah Hix"
+      ],
+      "normalizedAuthors": [
+        "Joseph L. Gabbard",
+        "J. Edward Swan",
+        "Deborah Hix"
+      ],
+      "teamId": "vt_gabbard_swan",
+      "doi": "10.1162/pres.2006.15.1.16",
+      "pdfFile": "pdfs/RRNVIWZ8.pdf",
+      "downloadFilename": "Gabbard等-2006-The_effects_of_text_drawing_styles_background.pdf",
+      "pdfSizeMB": 1.96,
+      "pdfSha256": "d901b0ec0cd8db0396225d59eec582b415c004f73b1a645d710fefb77415dc8b",
+      "pageCount": 17,
+      "categoryId": "3",
+      "primaryTag": "3.1",
+      "secondaryTags": [
+        "2.2"
+      ],
+      "archetype": "empirical",
+      "priority": "P0",
+      "rqMapping": [
+        "RQ1",
+        "RQ2",
+        "RQ3"
+      ],
+      "relatedVersions": [
+        {
+          "key": "HRSHW3P7",
+          "relation": "follow_up",
+          "note": "Gabbard 组 2007 年进一步提出随背景动态切换的 Active Text Drawing Styles"
+        }
+      ]
+    },
+    {
+      "zoteroKey": "87M4QSWD",
+      "title": "The effects of viewing conditions on the interpretability of colour-coded visualizations in optical-see-through augmented reality",
+      "titleZh": "观看条件对光学透视增强现实色码可视化可解译性的影响",
+      "year": 2026,
+      "venue": "Proceedings of the ACM on Human-Computer Interaction",
+      "itemType": "journalArticle",
+      "authors": [
+        "Charles-Olivier Dufresne-Camaro",
+        "Yumiko Sakamoto",
+        "Pourang Irani"
+      ],
+      "normalizedAuthors": [
+        "Charles-Olivier Dufresne-Camaro",
+        "Yumiko Sakamoto",
+        "Pourang Irani"
+      ],
+      "teamId": "manitoba_ubc_irani",
+      "doi": "10.1145/3859322",
+      "pdfFile": "pdfs/87M4QSWD.pdf",
+      "downloadFilename": "Dufresne-Camaro等-2026-The_effects_of_viewing_conditions_on_the.pdf",
+      "pdfSizeMB": 7.41,
+      "pdfSha256": "3c6c40b0d69efd4a1b00effd8ef2ca9facee4c2767bbb2e818d896a0b9f69332",
+      "pageCount": 25,
+      "categoryId": "3",
+      "primaryTag": "3.2",
+      "secondaryTags": [
+        "1.1",
+        "2.2"
+      ],
+      "archetype": "empirical",
+      "priority": "P0",
+      "rqMapping": [
+        "RQ1",
+        "RQ2",
+        "RQ3"
+      ],
+      "relatedVersions": []
+    },
+    {
+      "zoteroKey": "SHRBKJ6G",
+      "title": "Utility of color symbology in optical see-through head-mounted displays",
+      "titleZh": "光学透视头显中彩色符号编码的效用评估",
+      "year": 2026,
+      "venue": "IS&T International Symposium on Electronic Imaging (HVEI 2026)",
+      "itemType": "conferencePaper",
+      "authors": [
+        "Austin Erickson",
+        "Eric Seemiller",
+        "Marc Winterbottom"
+      ],
+      "normalizedAuthors": [
+        "Austin Erickson",
+        "Eric Seemiller",
+        "Marc Winterbottom"
+      ],
+      "teamId": "ucf_sreal",
+      "doi": "10.2352/ei.2026.38.10.hvei-219",
+      "pdfFile": "pdfs/SHRBKJ6G.pdf",
+      "downloadFilename": "Erickson等-2026-Utility_of_color_symbology_in_optical_see.pdf",
+      "pdfSizeMB": 4.75,
+      "pdfSha256": "8a0884077739be8c01830bfd8dc5acdaa90b47f1aa002d7a944b2c46da285bdc",
+      "pageCount": 7,
+      "categoryId": "3",
+      "primaryTag": "3.2",
+      "secondaryTags": [
+        "1.1"
+      ],
+      "archetype": "empirical",
+      "priority": "P1",
+      "rqMapping": [
+        "RQ2"
+      ],
+      "relatedVersions": []
+    },
+    {
+      "zoteroKey": "NN5AYY2M",
+      "title": "From simple to polychromatic: An empirical study on optimal color schemes for optical see-through head-mounted displays",
+      "titleZh": "从单一绿色到多彩配色：光学透视头显最优色彩方案的实证研究",
+      "year": 2025,
+      "venue": "IEEE Transactions on Visualization and Computer Graphics",
+      "itemType": "journalArticle",
+      "authors": [
+        "Yue Gu",
+        "Runze Cai",
+        "Ashwin Ram",
+        "Yuxuan Li",
+        "Haimo Zhang",
+        "Shengdong Zhao"
+      ],
+      "normalizedAuthors": [
+        "Yue Gu",
+        "Runze Cai",
+        "Ashwin Ram",
+        "Yuxuan Li",
+        "Haimo Zhang",
+        "Shengdong Zhao"
+      ],
+      "teamId": "nus_cityu_zhao",
+      "doi": "10.1109/TVCG.2025.3590876",
+      "pdfFile": "pdfs/NN5AYY2M.pdf",
+      "downloadFilename": "Gu等-2025-From_simple_to_polychromatic_An_empirical_study.pdf",
+      "pdfSizeMB": 4.33,
+      "pdfSha256": "a7a9aa93bec5b50261118fd060068b03e48f8c5ada668215a95a6a2713572f96",
+      "pageCount": 11,
+      "categoryId": "3",
+      "primaryTag": "3.2",
+      "secondaryTags": [
+        "2.2",
+        "4.1"
+      ],
+      "archetype": "empirical",
+      "priority": "P0",
+      "rqMapping": [
+        "RQ2",
+        "RQ3",
+        "RQ4"
+      ],
+      "relatedVersions": []
+    },
+    {
+      "zoteroKey": "IW86II7D",
+      "title": "Effects of button colour and background on augmented reality interfaces",
+      "titleZh": "按钮颜色与背景对增强现实界面交互表现的影响",
+      "year": 2024,
+      "venue": "Behaviour & Information Technology",
+      "itemType": "journalArticle",
+      "authors": [
+        "Putra A. R. Yamin",
+        "Jaehyun Park",
+        "Hyun K. Kim",
+        "Muhammad Hussain"
+      ],
+      "normalizedAuthors": [
+        "Putra A. R. Yamin",
+        "Jaehyun Park",
+        "Hyun K. Kim",
+        "Muhammad Hussain"
+      ],
+      "teamId": "incheon_park_hussain",
+      "doi": "10.1080/0144929x.2023.2183060",
+      "pdfFile": "pdfs/IW86II7D.pdf",
+      "downloadFilename": "Yamin等-2024-Effects_of_button_colour_and_background_on.pdf",
+      "pdfSizeMB": 2.52,
+      "pdfSha256": "9b84a8c538d662e91424232b4b457d05686150abd0ba8464baa42622cb27ed4e",
+      "pageCount": 15,
+      "categoryId": "3",
+      "primaryTag": "3.2",
+      "secondaryTags": [
+        "4.1"
+      ],
+      "archetype": "empirical",
+      "priority": "P1",
+      "rqMapping": [
+        "RQ2",
+        "RQ3"
+      ],
+      "relatedVersions": [
+        {
+          "key": "AAP4URN9",
+          "relation": "same_lab_series",
+          "note": "仁川国立大学同组关于 AR 颜色透明度与界面按钮配色的连续研究"
+        }
+      ]
+    },
+    {
+      "zoteroKey": "AAP4URN9",
+      "title": "The importance of color transparency levels in augmented reality interfaces",
+      "titleZh": "色彩透明度等级在增强现实界面中的重要性研究",
+      "year": 2023,
+      "venue": "ICIC Express Letters, Part B: Applications",
+      "itemType": "journalArticle",
+      "authors": [
+        "Muhammad Hussain",
+        "Jaehyun Park",
+        "Hyun K. Kim"
+      ],
+      "normalizedAuthors": [
+        "Muhammad Hussain",
+        "Jaehyun Park",
+        "Hyun K. Kim"
+      ],
+      "teamId": "incheon_park_hussain",
+      "doi": "10.24507/icicelb.14.03.265",
+      "pdfFile": "pdfs/AAP4URN9.pdf",
+      "downloadFilename": "Hussain等-2023-The_importance_of_color_transparency_levels_in.pdf",
+      "pdfSizeMB": 0.43,
+      "pdfSha256": "ec7954edc0b41d6213d811976ed6f35616e6ba952b1227e6efde1dc9e055d934",
+      "pageCount": 6,
+      "categoryId": "3",
+      "primaryTag": "3.2",
+      "secondaryTags": [
+        "4.1"
+      ],
+      "archetype": "empirical",
+      "priority": "P1",
+      "rqMapping": [
+        "RQ2"
+      ],
+      "relatedVersions": [
+        {
+          "key": "IW86II7D",
+          "relation": "same_lab_series",
+          "note": "同组 2024 扩展至按钮颜色与背景交互"
+        }
+      ]
+    },
+    {
+      "zoteroKey": "RKQUQVI3",
+      "title": "The influence of label design on search performance and noticeability in wide field of view augmented reality displays",
+      "titleZh": "大视场增强现实显示中标签设计对视觉搜索绩效与显著性的影响",
+      "year": 2019,
+      "venue": "IEEE Transactions on Visualization and Computer Graphics",
+      "itemType": "journalArticle",
+      "authors": [
+        "Ernst Kruijff",
+        "Jason Orlosky",
+        "Naohiro Kishishita",
+        "Christina Trepkowski",
+        "Kiyoshi Kiyokawa"
+      ],
+      "normalizedAuthors": [
+        "Ernst Kruijff",
+        "Jason Orlosky",
+        "Naohiro Kishishita",
+        "Christina Trepkowski",
+        "Kiyoshi Kiyokawa"
+      ],
+      "teamId": "naist_kiyokawa",
+      "doi": "10.1109/TVCG.2018.2854737",
+      "pdfFile": "pdfs/RKQUQVI3.pdf",
+      "downloadFilename": "Kruijff等-2019-The_influence_of_label_design_on_search.pdf",
+      "pdfSizeMB": 6.8,
+      "pdfSha256": "399f9eba34b6cfa232b32bd14816fb648ef85155f073739b9eff026b28c44b7e",
+      "pageCount": 16,
+      "categoryId": "3",
+      "primaryTag": "3.2",
+      "secondaryTags": [
+        "3.1",
+        "2.2"
+      ],
+      "archetype": "empirical",
+      "priority": "P0",
+      "rqMapping": [
+        "RQ1",
+        "RQ2",
+        "RQ3"
+      ],
+      "relatedVersions": []
+    },
+    {
+      "zoteroKey": "PFXTY23Z",
+      "title": "Interaction between dimming technology and dark mode user interfaces in optical see-through head-mounted displays on legibility thresholds and visual fatigue",
+      "titleZh": "光学透视头显中分区电致调光与暗黑模式界面的交互效应：对可读性阈值与视疲劳的影响",
+      "year": 2026,
+      "venue": "SSRN Preprint (Submitted to Computers & Graphics)",
+      "itemType": "preprint",
+      "authors": [
+        "Zubin Choudhary",
+        "Austin Erickson",
+        "John Benjamin",
+        "Gerd Bruder",
+        "Gregory  F. Welch"
+      ],
+      "normalizedAuthors": [
+        "Zubin Datta Choudhary",
+        "Austin Erickson",
+        "John Benjamin",
+        "Gerd Bruder",
+        "Gregory F. Welch"
+      ],
+      "teamId": "ucf_sreal",
+      "doi": "10.2139/ssrn.6194588",
+      "pdfFile": "pdfs/PFXTY23Z.pdf",
+      "downloadFilename": "Choudhary等-2026-Interaction_between_dimming_technology_and_dark.pdf",
+      "pdfSizeMB": 1.58,
+      "pdfSha256": "4bf76cd631c298b6035d67c0ffaed29a2066ae09ee94525c501b10dbd955f02b",
+      "pageCount": 12,
+      "categoryId": "3",
+      "primaryTag": "3.3",
+      "secondaryTags": [
+        "2.1"
+      ],
+      "archetype": "empirical",
+      "priority": "P0",
+      "rqMapping": [
+        "RQ2",
+        "RQ3",
+        "RQ4"
+      ],
+      "relatedVersions": [
+        {
+          "key": "ANQ9NXAN",
+          "relation": "predecessor",
+          "note": "暗黑模式三部曲第一部（SUI 2019）"
+        },
+        {
+          "key": "CXVKJHEF",
+          "relation": "predecessor",
+          "note": "暗黑模式三部曲第二部（ACM TAP 2021）"
+        }
+      ]
+    },
+    {
+      "zoteroKey": "CXVKJHEF",
+      "title": "An extended analysis on the benefits of dark mode user interfaces in optical see-through head-mounted displays",
+      "titleZh": "光学透视头显暗黑模式界面优势的扩展分析",
+      "year": 2021,
+      "venue": "ACM Transactions on Applied Perception",
+      "itemType": "journalArticle",
+      "authors": [
+        "Austin Erickson",
+        "Kangsoo Kim",
+        "Alexis Lambert",
+        "Gerd Bruder",
+        "Michael P. Browne",
+        "Gregory F. Welch"
+      ],
+      "normalizedAuthors": [
+        "Austin Erickson",
+        "Kangsoo Kim",
+        "Alexis Lambert",
+        "Gerd Bruder",
+        "Michael P. Browne",
+        "Gregory F. Welch"
+      ],
+      "teamId": "ucf_sreal",
+      "doi": "10.1145/3456874",
+      "pdfFile": "pdfs/CXVKJHEF.pdf",
+      "downloadFilename": "Erickson等-2021-An_extended_analysis_on_the_benefits_of.pdf",
+      "pdfSizeMB": 3.88,
+      "pdfSha256": "c7bb582c95b671d856d235f1278cd08451b416a146bc83022dbc321945c9d277",
+      "pageCount": 22,
+      "categoryId": "3",
+      "primaryTag": "3.3",
+      "secondaryTags": [
+        "2.1",
+        "1.2"
+      ],
+      "archetype": "empirical",
+      "priority": "P0",
+      "rqMapping": [
+        "RQ1",
+        "RQ2",
+        "RQ3"
+      ],
+      "relatedVersions": [
+        {
+          "key": "ANQ9NXAN",
+          "relation": "conference_origin",
+          "note": "SUI 2019 会议版（用户已批注 91 条）的完整期刊扩展版"
+        },
+        {
+          "key": "8MTLEVVW",
+          "relation": "thesis_full",
+          "note": "纳入 Erickson 2023 博士论文"
+        },
+        {
+          "key": "PFXTY23Z",
+          "relation": "follow_up",
+          "note": "2026 加入分区调光的续作"
+        }
+      ]
+    },
+    {
+      "zoteroKey": "ANQ9NXAN",
+      "title": "Effects of dark mode on visual fatigue and acuity in optical see-through head-mounted displays",
+      "titleZh": "光学透视头显中暗黑模式对视疲劳与视敏度的影响",
+      "year": 2019,
+      "venue": "Symposium on Spatial User Interaction",
+      "itemType": "conferencePaper",
+      "authors": [
+        "Kangsoo Kim",
+        "Austin Erickson",
+        "Alexis Lambert",
+        "Gerd Bruder",
+        "Greg Welch"
+      ],
+      "normalizedAuthors": [
+        "Kangsoo Kim",
+        "Austin Erickson",
+        "Alexis Lambert",
+        "Gerd Bruder",
+        "Gregory F. Welch"
+      ],
+      "teamId": "ucf_sreal",
+      "doi": "10.1145/3357251.3357584",
+      "pdfFile": "pdfs/ANQ9NXAN.pdf",
+      "downloadFilename": "Kim等-2019-Effects_of_dark_mode_on_visual_fatigue.pdf",
+      "pdfSizeMB": 8.15,
+      "pdfSha256": "2d2ef3635ea7d99d68725626dc065484f672715afe410a53c03a469014e4f211",
+      "pageCount": 9,
+      "categoryId": "3",
+      "primaryTag": "3.3",
+      "secondaryTags": [
+        "1.2"
+      ],
+      "archetype": "empirical",
+      "priority": "P0",
+      "rqMapping": [
+        "RQ1",
+        "RQ2",
+        "RQ3"
+      ],
+      "relatedVersions": [
+        {
+          "key": "CXVKJHEF",
+          "relation": "journal_extension",
+          "note": "ACM TAP 2021 完整期刊扩展版"
+        },
+        {
+          "key": "PFXTY23Z",
+          "relation": "follow_up",
+          "note": "2026 加入分区电致调光的最新延续研究"
+        }
+      ]
+    },
+    {
+      "zoteroKey": "MBIXQ8DB",
+      "title": "Effect of text outline and contrast polarity on AR text readability in industrial lighting",
+      "titleZh": "工业光照下文本描边与对比极性对增强现实文字可读性的影响",
+      "year": 2015,
+      "venue": "IEEE Transactions on Visualization and Computer Graphics",
+      "itemType": "journalArticle",
+      "authors": [
+        "M. Gattullo",
+        "A. E. Uva",
+        "M. Fiorentino",
+        "G. Monno"
+      ],
+      "normalizedAuthors": [
+        "Michele Gattullo",
+        "Antonio E. Uva",
+        "Michele Fiorentino",
+        "Giuseppe Monno"
+      ],
+      "teamId": "bari_poliba",
+      "doi": "10.1109/TVCG.2014.2385056",
+      "pdfFile": "pdfs/MBIXQ8DB.pdf",
+      "downloadFilename": "Gattullo等-2015-Effect_of_text_outline_and_contrast_polarity.pdf",
+      "pdfSizeMB": 0.97,
+      "pdfSha256": "6640eaea38a385a98673960f4844e87390d123941f414697ba758191385ec3bb",
+      "pageCount": 14,
+      "categoryId": "3",
+      "primaryTag": "3.3",
+      "secondaryTags": [
+        "3.1",
+        "2.1"
+      ],
+      "archetype": "empirical",
+      "priority": "P0",
+      "rqMapping": [
+        "RQ1",
+        "RQ2",
+        "RQ3",
+        "RQ4"
+      ],
+      "relatedVersions": [
+        {
+          "key": "BV74UBEH",
+          "relation": "same_lab_series",
+          "note": "巴里理工工业照明下 OST vs VST 文本极性与描边对比"
+        }
+      ]
+    },
+    {
+      "zoteroKey": "2HNS9LQA",
+      "title": "Designing adaptive transparency user interface for pedestrian safety in mobile AR",
+      "titleZh": "面向移动增强现实行人安全的自适应透明界面设计",
+      "year": 2026,
+      "venue": "Human Systems Engineering and Design (IHSED 2026), AHFE International",
+      "itemType": "conferencePaper",
+      "authors": [
+        "Qiuli Jin",
+        "Zihan Ma",
+        "Zhikai Zhao",
+        "Shuping Xiong"
+      ],
+      "normalizedAuthors": [
+        "Qiuli Jin",
+        "Zihan Ma",
+        "Zhikai Zhao",
+        "Shuping Xiong"
+      ],
+      "teamId": "other_teams",
+      "doi": "10.54941/ahfe1008143",
+      "pdfFile": "pdfs/2HNS9LQA.pdf",
+      "downloadFilename": "Jin等-2026-Designing_adaptive_transparency_user_interface.pdf",
+      "pdfSizeMB": 0.61,
+      "pdfSha256": "c0cbe111094eecde15536ca5a84dd1c466a0ddb9e7a99cf18fa01a64065c8a28",
+      "pageCount": 10,
+      "categoryId": "4",
+      "primaryTag": "4.1",
+      "secondaryTags": [
+        "5.1",
+        "4.3"
+      ],
+      "archetype": "algorithm_system",
+      "priority": "P1",
+      "rqMapping": [
+        "RQ2",
+        "RQ3",
+        "RQ4"
+      ],
+      "relatedVersions": []
+    },
+    {
+      "zoteroKey": "JD65695G",
+      "title": "Effects of driving background complexity and interface opacity on visual cognition in AR‐HUD systems",
+      "titleZh": "车载 AR-HUD 系统中驾驶背景复杂度与界面不透明度对视觉认知的影响",
+      "year": 2025,
+      "venue": "Journal of the Society for Information Display",
+      "itemType": "journalArticle",
+      "authors": [
+        "Jing Li",
+        "Chuchu Wang",
+        "Mo Chen"
+      ],
+      "normalizedAuthors": [
+        "Jing Li",
+        "Chuchu Wang",
+        "Mo Chen"
+      ],
+      "teamId": "other_teams",
+      "doi": "10.1002/jsid.2096",
+      "pdfFile": "pdfs/JD65695G.pdf",
+      "downloadFilename": "Li等-2025-Effects_of_driving_background_complexity_and.pdf",
+      "pdfSizeMB": 2.7,
+      "pdfSha256": "fae1ac81899ddae611f74b486350aa471e6f425c9a819c1ec1afd7f9cc958f8a",
+      "pageCount": 18,
+      "categoryId": "4",
+      "primaryTag": "4.1",
+      "secondaryTags": [
+        "2.2",
+        "5.1"
+      ],
+      "archetype": "empirical",
+      "priority": "P0",
+      "rqMapping": [
+        "RQ2",
+        "RQ3",
+        "RQ4"
+      ],
+      "relatedVersions": []
+    },
+    {
+      "zoteroKey": "628IGHX8",
+      "title": "Adjusting transparency toward optimizing face appearance in optical see-through augmented reality",
+      "titleZh": "光学透视增强现实中面向人物面部外观优化的透明度调节研究",
+      "year": 2024,
+      "venue": "Journal of Perceptual Imaging",
+      "itemType": "journalArticle",
+      "authors": [
+        "Sofie R. Herbeck",
+        "Michael J. Murdoch",
+        "Christopher A. Thorstenson"
+      ],
+      "normalizedAuthors": [
+        "Sofie R. Herbeck",
+        "Michael J. Murdoch",
+        "Christopher A. Thorstenson"
+      ],
+      "teamId": "rit_murdoch",
+      "doi": "10.2352/j.percept.imaging.2024.7.000404",
+      "pdfFile": "pdfs/628IGHX8.pdf",
+      "downloadFilename": "Herbeck等-2024-Adjusting_transparency_toward_optimizing_face.pdf",
+      "pdfSizeMB": 1.56,
+      "pdfSha256": "f6614ac9df3eecd8f0db9f86112f4328a9e41f9c504f51f7414f06342d9699f2",
+      "pageCount": 12,
+      "categoryId": "4",
+      "primaryTag": "4.1",
+      "secondaryTags": [
+        "1.1"
+      ],
+      "archetype": "empirical",
+      "priority": "P0",
+      "rqMapping": [
+        "RQ2",
+        "RQ3",
+        "RQ4"
+      ],
+      "relatedVersions": []
+    },
+    {
+      "zoteroKey": "CH4RX4QL",
+      "title": "Opacity in car augmented reality head-up displays: Users’ preferences, visual attention, and situation awareness",
+      "titleZh": "车载增强现实抬头显示中的界面不透明度：用户偏好、视觉注意与情境意识",
+      "year": 2024,
+      "venue": "Carleton University (M.Sc. Thesis)",
+      "itemType": "thesis",
+      "authors": [
+        "Juan Camilo Lopez"
+      ],
+      "normalizedAuthors": [
+        "Juan Camilo Lopez"
+      ],
+      "teamId": "other_teams",
+      "doi": "10.22215/etd/2024-16344",
+      "pdfFile": "pdfs/CH4RX4QL.pdf",
+      "downloadFilename": "Lopez-2024-Opacity_in_car_augmented_reality_head_up.pdf",
+      "pdfSizeMB": 10.99,
+      "pdfSha256": "67592c1158ec6a43dd6f38fbab3e9a8bc8339049126fdff6544aaddcebdcacf0",
+      "pageCount": 113,
+      "categoryId": "4",
+      "primaryTag": "4.1",
+      "secondaryTags": [
+        "5.1"
+      ],
+      "archetype": "empirical",
+      "priority": "P1",
+      "rqMapping": [
+        "RQ2",
+        "RQ4"
+      ],
+      "relatedVersions": []
+    },
+    {
+      "zoteroKey": "GSMNGBJ4",
+      "title": "AROMA : Augmented reality optimized tone mapping",
+      "titleZh": "AROMA：面向光学透视增强现实的感知优化色调映射算法",
+      "year": 2026,
+      "venue": "ACM Transactions on Graphics",
+      "itemType": "journalArticle",
+      "authors": [
+        "Alexandre Chapiro",
+        "Krzysztof Wolski",
+        "Edgar Velázquez-Armendáriz",
+        "Jon McElvain",
+        "Ajit Ninan",
+        "Rafał K. Mantiuk"
+      ],
+      "normalizedAuthors": [
+        "Alexandre Chapiro",
+        "Krzysztof Wolski",
+        "Edgar Velázquez-Armendáriz",
+        "Jon McElvain",
+        "Ajit Ninan",
+        "Rafał K. Mantiuk"
+      ],
+      "teamId": "meta_cambridge",
+      "doi": "10.1145/3842539",
+      "pdfFile": "pdfs/GSMNGBJ4.pdf",
+      "downloadFilename": "Chapiro等-2026-AROMA_Augmented_reality_optimized_tone_mapping.pdf",
+      "pdfSizeMB": 27.42,
+      "pdfSha256": "1188f32ca53d31aaa6d69f69eeab277a61478357f13aa1450809276d27762c98",
+      "pageCount": 14,
+      "categoryId": "4",
+      "primaryTag": "4.2",
+      "secondaryTags": [
+        "1.2"
+      ],
+      "archetype": "algorithm_system",
+      "priority": "P0",
+      "rqMapping": [
+        "RQ2",
+        "RQ3",
+        "RQ4"
+      ],
+      "relatedVersions": []
+    },
+    {
+      "zoteroKey": "Z2ZEH6M7",
+      "title": "Color contrast enhanced rendering for optical see-through head-mounted displays",
+      "titleZh": "面向光学透视头显的色彩对比度增强渲染算法",
+      "year": 2022,
+      "venue": "IEEE Transactions on Visualization and Computer Graphics",
+      "itemType": "journalArticle",
+      "authors": [
+        "Yunjin Zhang",
+        "Rui Wang",
+        "Yifan Peng",
+        "Wei Hua",
+        "Hujun Bao"
+      ],
+      "normalizedAuthors": [
+        "Yunjin Zhang",
+        "Rui Wang",
+        "Yifan Peng",
+        "Wei Hua",
+        "Hujun Bao"
+      ],
+      "teamId": "other_teams",
+      "doi": "10.1109/tvcg.2021.3091686",
+      "pdfFile": "pdfs/Z2ZEH6M7.pdf",
+      "downloadFilename": "Zhang等-2022-Color_contrast_enhanced_rendering_for_optical.pdf",
+      "pdfSizeMB": 13.97,
+      "pdfSha256": "9c81ab5b6ddf0d458e3826b9e6567c3515dbf7ab466f04b6da91a528ddbcf82d",
+      "pageCount": 13,
+      "categoryId": "4",
+      "primaryTag": "4.2",
+      "secondaryTags": [
+        "1.1",
+        "1.2"
+      ],
+      "archetype": "algorithm_system",
+      "priority": "P1",
+      "rqMapping": [
+        "RQ2",
+        "RQ3"
+      ],
+      "relatedVersions": []
+    },
+    {
+      "zoteroKey": "72LKBTBU",
+      "title": "SmartColor: Real-time color and contrast correction for optical see-through head-mounted displays",
+      "titleZh": "SmartColor：面向光学透视头显的实时色彩与对比度校正",
+      "year": 2015,
+      "venue": "IEEE Transactions on Visualization and Computer Graphics",
+      "itemType": "journalArticle",
+      "authors": [
+        "Juan David Hincapié-Ramos",
+        "Levko Ivanchuk",
+        "Srikanth K. Sridharan",
+        "Pourang P. Irani"
+      ],
+      "normalizedAuthors": [
+        "Juan David Hincapié-Ramos",
+        "Levko Ivanchuk",
+        "Srikanth K. Sridharan",
+        "Pourang Irani"
+      ],
+      "teamId": "manitoba_ubc_irani",
+      "doi": "10.1109/TVCG.2015.2450745",
+      "pdfFile": "pdfs/72LKBTBU.pdf",
+      "downloadFilename": "Hincapie-Ramos等-2015-SmartColor_Real_time_color_and_contrast.pdf",
+      "pdfSizeMB": 2.4,
+      "pdfSha256": "f3294dbab6bffbbe9bcb18192f330a420176fc17068a082c4df091ed82a65e18",
+      "pageCount": 13,
+      "categoryId": "4",
+      "primaryTag": "4.2",
+      "secondaryTags": [
+        "1.1",
+        "1.2"
+      ],
+      "archetype": "algorithm_system",
+      "priority": "P0",
+      "rqMapping": [
+        "RQ2",
+        "RQ3"
+      ],
+      "relatedVersions": [
+        {
+          "key": "NETA6P85",
+          "relation": "conference_origin",
+          "note": "ISMAR 2014 SmartColor 会议原版"
+        }
+      ]
+    },
+    {
+      "zoteroKey": "NETA6P85",
+      "title": "SmartColor: Real-time color correction and contrast for optical see-through head-mounted displays",
+      "titleZh": "SmartColor：光学透视头显的实时色彩校正与对比度增强",
+      "year": 2014,
+      "venue": "2014 IEEE International Symposium on Mixed and Augmented Reality (ISMAR)",
+      "itemType": "conferencePaper",
+      "authors": [
+        "Juan David Hincapie-Ramos",
+        "Levko Ivanchuk",
+        "Srikanth Kirshnamachari Sridharan",
+        "Pourang Irani"
+      ],
+      "normalizedAuthors": [
+        "Juan David Hincapié-Ramos",
+        "Levko Ivanchuk",
+        "Srikanth K. Sridharan",
+        "Pourang Irani"
+      ],
+      "teamId": "manitoba_ubc_irani",
+      "doi": "10.1109/ISMAR.2014.6948426",
+      "pdfFile": "pdfs/NETA6P85.pdf",
+      "downloadFilename": "Hincapie-Ramos等-2014-SmartColor_Real_time_color_correction_and.pdf",
+      "pdfSizeMB": 1.58,
+      "pdfSha256": "66fda6ad976856e01edc059c1fcebd6dd9bf469d44afdf6e126b463b31d8396f",
+      "pageCount": 8,
+      "categoryId": "4",
+      "primaryTag": "4.2",
+      "secondaryTags": [
+        "1.1"
+      ],
+      "archetype": "algorithm_system",
+      "priority": "P1",
+      "rqMapping": [
+        "RQ2",
+        "RQ3"
+      ],
+      "relatedVersions": [
+        {
+          "key": "72LKBTBU",
+          "relation": "journal_extension",
+          "note": "IEEE TVCG 2015 SmartColor 完整期刊扩展版"
+        },
+        {
+          "key": "9EZYHP4V",
+          "relation": "same_lab_series"
+        }
+      ]
+    },
+    {
+      "zoteroKey": "9EZYHP4V",
+      "title": "Color correction for optical see-through displays using display color profiles",
+      "titleZh": "基于显示色彩配置文件的光学透视显示色彩校正方法",
+      "year": 2013,
+      "venue": "Proceedings of the 19th ACM Symposium on Virtual Reality Software and Technology",
+      "itemType": "conferencePaper",
+      "authors": [
+        "Srikanth Kirshnamachari Sridharan",
+        "Juan David Hincapié-Ramos",
+        "David R. Flatla",
+        "Pourang Irani"
+      ],
+      "normalizedAuthors": [
+        "Srikanth K. Sridharan",
+        "Juan David Hincapié-Ramos",
+        "David R. Flatla",
+        "Pourang Irani"
+      ],
+      "teamId": "manitoba_ubc_irani",
+      "doi": "10.1145/2503713.2503716",
+      "pdfFile": "pdfs/9EZYHP4V.pdf",
+      "downloadFilename": "Sridharan等-2013-Color_correction_for_optical_see_through.pdf",
+      "pdfSizeMB": 7.19,
+      "pdfSha256": "9e29b8fc945045b6344625ee98197395d5826eb1f63d12f9a673d78466e2f39d",
+      "pageCount": 10,
+      "categoryId": "4",
+      "primaryTag": "4.2",
+      "secondaryTags": [
+        "1.1"
+      ],
+      "archetype": "algorithm_system",
+      "priority": "P1",
+      "rqMapping": [
+        "RQ2",
+        "RQ3"
+      ],
+      "relatedVersions": [
+        {
+          "key": "NETA6P85",
+          "relation": "same_lab_series",
+          "note": "Irani 组 SmartColor 系列前序工作（VRST 2013）"
+        }
+      ]
+    },
+    {
+      "zoteroKey": "2XDBKZGF",
+      "title": "Perception-driven soft-edge occlusion for optical see-through head-mounted displays",
+      "titleZh": "面向光学透视头显的感知驱动软边缘遮挡技术",
+      "year": 2025,
+      "venue": "IEEE Transactions on Visualization and Computer Graphics",
+      "itemType": "journalArticle",
+      "authors": [
+        "Xiaodan Hu",
+        "Yan Zhang",
+        "Alexander Plopski",
+        "Yuta Itoh",
+        "Monica Perusquía-Hernández",
+        "Naoya Isoyama",
+        "Hideaki Uchiyama",
+        "Kiyoshi Kiyokawa"
+      ],
+      "normalizedAuthors": [
+        "Xiaodan Hu",
+        "Yan Zhang",
+        "Alexander Plopski",
+        "Yuta Itoh",
+        "Monica Perusquía-Hernández",
+        "Naoya Isoyama",
+        "Hideaki Uchiyama",
+        "Kiyoshi Kiyokawa"
+      ],
+      "teamId": "naist_kiyokawa",
+      "doi": "10.1109/tvcg.2024.3444287",
+      "pdfFile": "pdfs/2XDBKZGF.pdf",
+      "downloadFilename": "Hu等-2025-Perception_driven_soft_edge_occlusion_for.pdf",
+      "pdfSizeMB": 5.17,
+      "pdfSha256": "a33b8f6008ae53dbbcaa3e254a15247ac2a0c7fc9d59745750cd3eaf97fa4251",
+      "pageCount": 16,
+      "categoryId": "4",
+      "primaryTag": "4.3",
+      "secondaryTags": [
+        "2.3",
+        "4.1"
+      ],
+      "archetype": "algorithm_system",
+      "priority": "P1",
+      "rqMapping": [
+        "RQ2",
+        "RQ4"
+      ],
+      "relatedVersions": []
+    },
+    {
+      "zoteroKey": "VQIWM8WA",
+      "title": "Eye-perspective view management for optical see-through head-mounted displays",
+      "titleZh": "面向光学透视头显的眼视角视图管理方法",
+      "year": 2023,
+      "venue": "Proceedings of the 2023 CHI Conference on Human Factors in Computing Systems",
+      "itemType": "conferencePaper",
+      "authors": [
+        "Gerlinde Emsenhuber",
+        "Tobias Langlotz",
+        "Denis Kalkofen",
+        "Jonathan Sutton",
+        "Markus Tatzgern"
+      ],
+      "normalizedAuthors": [
+        "Gerlinde Emsenhuber",
+        "Tobias Langlotz",
+        "Denis Kalkofen",
+        "Jonathan Sutton",
+        "Markus Tatzgern"
+      ],
+      "teamId": "other_teams",
+      "doi": "10.1145/3544548.3581059",
+      "pdfFile": "pdfs/VQIWM8WA.pdf",
+      "downloadFilename": "Emsenhuber等-2023-Eye_perspective_view_management_for_optical_see.pdf",
+      "pdfSizeMB": 14.77,
+      "pdfSha256": "fb5fac4f4dbdad069ba783f07ca28f78c4a81fa9445840b33ee340c6d9f9b436",
+      "pageCount": 16,
+      "categoryId": "4",
+      "primaryTag": "4.3",
+      "secondaryTags": [
+        "2.2",
+        "5.1"
+      ],
+      "archetype": "algorithm_system",
+      "priority": "P1",
+      "rqMapping": [
+        "RQ3",
+        "RQ4"
+      ],
+      "relatedVersions": []
+    },
+    {
+      "zoteroKey": "UJJBWVM8",
+      "title": "Elucidating the effects of augmented reality head-worn display factors on performance, trust, and behavior",
+      "titleZh": "解析增强现实头戴显示因素对任务绩效、信任度与行为的影响",
+      "year": 2026,
+      "venue": "IEEE Transactions on Visualization and Computer Graphics",
+      "itemType": "journalArticle",
+      "authors": [
+        "Zubin Datta Choudhary",
+        "Matt Gottsacker",
+        "Hiroshi Furuya",
+        "Austin Erickson",
+        "Ryan Schubert",
+        "Gerd Bruder",
+        "Michael P Browne",
+        "Greg Welch"
+      ],
+      "normalizedAuthors": [
+        "Zubin Datta Choudhary",
+        "Matt Gottsacker",
+        "Hiroshi Furuya",
+        "Austin Erickson",
+        "Ryan Schubert",
+        "Gerd Bruder",
+        "Michael P. Browne",
+        "Gregory F. Welch"
+      ],
+      "teamId": "ucf_sreal",
+      "doi": "10.1109/TVCG.2026.3703957",
+      "pdfFile": "pdfs/UJJBWVM8.pdf",
+      "downloadFilename": "Choudhary等-2026-Elucidating_the_effects_of_augmented_reality.pdf",
+      "pdfSizeMB": 12.14,
+      "pdfSha256": "bc4837ca45596c996abee7781911d2f5d361ba7651dbb0c1b6b26f241b8a7006",
+      "pageCount": 15,
+      "categoryId": "5",
+      "primaryTag": "5.1",
+      "secondaryTags": [
+        "1.2"
+      ],
+      "archetype": "empirical",
+      "priority": "P0",
+      "rqMapping": [
+        "RQ1",
+        "RQ4"
+      ],
+      "relatedVersions": []
+    },
+    {
+      "zoteroKey": "GRZRMTI3",
+      "title": "Clutter costs in head-mounted displays: A study examining trade-offs between overlay and adjacent presentation of information",
+      "titleZh": "头戴显示器中的视觉杂乱代价：信息叠加与相邻呈现的权衡研究",
+      "year": 2025,
+      "venue": "Cognitive Research: Principles and Implications",
+      "itemType": "journalArticle",
+      "authors": [
+        "Amelia C. Warden",
+        "Christopher D. Wickens",
+        "Daniel Rehberg",
+        "Benjamin A. Clegg",
+        "Francisco R. Ortega"
+      ],
+      "normalizedAuthors": [
+        "Amelia C. Warden",
+        "Christopher D. Wickens",
+        "Daniel Rehberg",
+        "Benjamin A. Clegg",
+        "Francisco R. Ortega"
+      ],
+      "teamId": "other_teams",
+      "doi": "10.1186/s41235-025-00650-5",
+      "pdfFile": "pdfs/GRZRMTI3.pdf",
+      "downloadFilename": "Warden等-2025-Clutter_costs_in_head_mounted_displays_A.pdf",
+      "pdfSizeMB": 2.55,
+      "pdfSha256": "59eeec7dde084360943a8eb031cd9314eaca1ec2c9c184e0cb6cbc457acbe5e0",
+      "pageCount": 18,
+      "categoryId": "5",
+      "primaryTag": "5.1",
+      "secondaryTags": [
+        "2.2",
+        "4.3"
+      ],
+      "archetype": "empirical",
+      "priority": "P0",
+      "rqMapping": [
+        "RQ3",
+        "RQ4"
+      ],
+      "relatedVersions": []
+    },
+    {
+      "zoteroKey": "9HKLVEP6",
+      "title": "The effect of dynamic effects and color transparency of AR-HUD navigation graphics on driving behavior regarding inattentional blindness",
+      "titleZh": "AR-HUD 导航图形动效与色彩透明度对驾驶非注意盲视行为的影响",
+      "year": 2024,
+      "venue": "International Journal of Human–Computer Interaction",
+      "itemType": "journalArticle",
+      "authors": [
+        "Guanhua Hou",
+        "Qi Dong",
+        "Huiwen Wang"
+      ],
+      "normalizedAuthors": [
+        "Guanhua Hou",
+        "Qi Dong",
+        "Huiwen Wang"
+      ],
+      "teamId": "other_teams",
+      "doi": "10.1080/10447318.2024.2400376",
+      "pdfFile": "pdfs/9HKLVEP6.pdf",
+      "downloadFilename": "Hou等-2024-The_effect_of_dynamic_effects_and_color.pdf",
+      "pdfSizeMB": 2.17,
+      "pdfSha256": "cd12812b58fa32ecafe53bfddf86ed0ab0f2d702e6555afe16c609f8f9723431",
+      "pageCount": 13,
+      "categoryId": "5",
+      "primaryTag": "5.1",
+      "secondaryTags": [
+        "4.1",
+        "3.2"
+      ],
+      "archetype": "empirical",
+      "priority": "P0",
+      "rqMapping": [
+        "RQ2",
+        "RQ4"
+      ],
+      "relatedVersions": []
+    },
+    {
+      "zoteroKey": "4SZVA987",
+      "title": "Awareness of the real-world environment when using augmented reality head-mounted display",
+      "titleZh": "佩戴增强现实头显时的真实环境态势感知研究",
+      "year": 2020,
+      "venue": "Applied Ergonomics",
+      "itemType": "journalArticle",
+      "authors": [
+        "Susanna Aromaa",
+        "Antti Väätänen",
+        "Iina Aaltonen",
+        "Vladimir Goriachev",
+        "Kaj Helin",
+        "Jaakko Karjalainen"
+      ],
+      "normalizedAuthors": [
+        "Susanna Aromaa",
+        "Antti Väätänen",
+        "Iina Aaltonen",
+        "Vladimir Goriachev",
+        "Kaj Helin",
+        "Jaakko Karjalainen"
+      ],
+      "teamId": "other_teams",
+      "doi": "10.1016/j.apergo.2020.103145",
+      "pdfFile": "pdfs/4SZVA987.pdf",
+      "downloadFilename": "Aromaa等-2020-Awareness_of_the_real_world_environment_when.pdf",
+      "pdfSizeMB": 1.26,
+      "pdfSha256": "1643a24eb0a8e73b906c166ce23dc668c6172e1e867442d15b68a0a2a6e08a26",
+      "pageCount": 11,
+      "categoryId": "5",
+      "primaryTag": "5.1",
+      "secondaryTags": [
+        "3.1"
+      ],
+      "archetype": "empirical",
+      "priority": "P1",
+      "rqMapping": [
+        "RQ4"
+      ],
+      "relatedVersions": []
+    },
+    {
+      "zoteroKey": "E7ZLS26Q",
+      "title": "Reading speed, image quality ratings, and comfort ratings in augmented reality",
+      "titleZh": "增强现实中的阅读速度、图像质量评分与舒适度评分（Read-AR 基准数据集）",
+      "year": 2026,
+      "venue": "arXiv (cs.HC)",
+      "itemType": "preprint",
+      "authors": [
+        "Minjung Kim",
+        "Saeideh Ghahghaei Nezamabadi",
+        "Trisha Lian",
+        "Anand Singh"
+      ],
+      "normalizedAuthors": [
+        "Minjung Kim",
+        "Saeideh Ghahghaei Nezamabadi",
+        "Trisha Lian",
+        "Anand Singh"
+      ],
+      "teamId": "meta_cambridge",
+      "doi": "10.48550/arXiv.2604.27203",
+      "pdfFile": "pdfs/E7ZLS26Q.pdf",
+      "downloadFilename": "Kim等-2026-Reading_speed_image_quality_ratings_and_comfort.pdf",
+      "pdfSizeMB": 1.79,
+      "pdfSha256": "bc1f27f32234e89cc559594a26505ada33a20900e16b68cd2121d1ddc7b1e223",
+      "pageCount": 24,
+      "categoryId": "5",
+      "primaryTag": "5.2",
+      "secondaryTags": [
+        "3.1",
+        "1.2"
+      ],
+      "archetype": "dataset_tool",
+      "priority": "P0",
+      "rqMapping": [
+        "RQ1",
+        "RQ2",
+        "RQ3"
+      ],
+      "relatedVersions": []
+    },
+    {
+      "zoteroKey": "9MANNVYS",
+      "title": "SimulataR: Rapid assisted reality prototyping using design-blended videos",
+      "titleZh": "SimulataR：基于设计融合视频的辅助现实快速原型工具",
+      "year": 2025,
+      "venue": "arXiv (cs.HC)",
+      "itemType": "preprint",
+      "authors": [
+        "Ashwin Ram",
+        "Yue Gu",
+        "Bowen Wang",
+        "Sneha Jaikumar",
+        "Youqi Wu",
+        "Benjamin Tan Kuan Wei",
+        "Qingyang Xu",
+        "Haiming Liu",
+        "Shengdong Zhao"
+      ],
+      "normalizedAuthors": [
+        "Ashwin Ram",
+        "Yue Gu",
+        "Bowen Wang",
+        "Sneha Jaikumar",
+        "Youqi Wu",
+        "Benjamin Tan Kuan Wei",
+        "Qingyang Xu",
+        "Haiming Liu",
+        "Shengdong Zhao"
+      ],
+      "teamId": "nus_cityu_zhao",
+      "doi": "10.48550/arXiv.2501.16515",
+      "pdfFile": "pdfs/9MANNVYS.pdf",
+      "downloadFilename": "Ram等-2025-SimulataR_Rapid_assisted_reality_prototyping.pdf",
+      "pdfSizeMB": 3.78,
+      "pdfSha256": "ed3626a107d16ac77b4f3ea5d3ff1ff742d3ae3c1d9d8c61ba378404b68bde6f",
+      "pageCount": 9,
+      "categoryId": "5",
+      "primaryTag": "5.2",
+      "secondaryTags": [
+        "2.2"
+      ],
+      "archetype": "dataset_tool",
+      "priority": "P1",
+      "rqMapping": [
+        "RQ1",
+        "RQ3"
+      ],
+      "relatedVersions": []
+    },
+    {
+      "zoteroKey": "J8KYULK9",
+      "title": "AR-DAVID: Augmented reality display artifact video dataset",
+      "titleZh": "AR-DAVID：增强现实显示伪影视频基准数据集",
+      "year": 2024,
+      "venue": "ACM Transactions on Graphics",
+      "itemType": "journalArticle",
+      "authors": [
+        "Alexandre Chapiro",
+        "Dongyeon Kim",
+        "Yuta Asano",
+        "Rafał K. Mantiuk"
+      ],
+      "normalizedAuthors": [
+        "Alexandre Chapiro",
+        "Dongyeon Kim",
+        "Yuta Asano",
+        "Rafał K. Mantiuk"
+      ],
+      "teamId": "meta_cambridge",
+      "doi": "10.1145/3687969",
+      "pdfFile": "pdfs/J8KYULK9.pdf",
+      "downloadFilename": "Chapiro等-2024-AR_DAVID_Augmented_reality_display_artifact.pdf",
+      "pdfSizeMB": 1.89,
+      "pdfSha256": "f7db8fbf8269dafcb39c5d92591a10d87c56c807cf6473b9a45bf9e612721e11",
+      "pageCount": 11,
+      "categoryId": "5",
+      "primaryTag": "5.2",
+      "secondaryTags": [
+        "1.2",
+        "1.3"
+      ],
+      "archetype": "dataset_tool",
+      "priority": "P1",
+      "rqMapping": [
+        "RQ1"
+      ],
+      "relatedVersions": []
+    },
+    {
+      "zoteroKey": "YMIJFU6U",
+      "title": "Legibility and readability in augmented reality",
+      "titleZh": "增强现实中的文本易辨性与可读性",
+      "year": 2021,
+      "venue": "2021 13th International Conference on Quality of Multimedia Experience (QoMEX)",
+      "itemType": "conferencePaper",
+      "authors": [
+        "Julia Falk",
+        "Siri Eksvard",
+        "Bo Schenkman",
+        "Borje Andren",
+        "Kjell Brunnstrom"
+      ],
+      "normalizedAuthors": [
+        "Julia Falk",
+        "Siri Eksvard",
+        "Bo Schenkman",
+        "Borje Andren",
+        "Kjell Brunnstrom"
+      ],
+      "teamId": "other_teams",
+      "doi": "10.1109/QoMEX51781.2021.9465455",
+      "pdfFile": "pdfs/YMIJFU6U.pdf",
+      "downloadFilename": "Falk等-2021-Legibility_and_readability_in_augmented_reality.pdf",
+      "pdfSizeMB": 9.09,
+      "pdfSha256": "26560e663d503eea7149cf45006714d234c2a225ad7fee554c24e1b055cc325a",
+      "pageCount": 6,
+      "categoryId": "5",
+      "primaryTag": "5.2",
+      "secondaryTags": [
+        "3.1"
+      ],
+      "archetype": "dataset_tool",
+      "priority": "P1",
+      "rqMapping": [
+        "RQ1"
+      ],
+      "relatedVersions": []
+    }
+  ]
+}

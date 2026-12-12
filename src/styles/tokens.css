@@ -1,0 +1,107 @@
+:root {
+  --bg-canvas: #faf9f6;
+  --bg-sheet: #ffffff;
+  --bg-recessed: #f3f1ec;
+  --ink-primary: #171a1f;
+  --ink-secondary: #444b55;
+  --ink-tertiary: #545e69;
+  --ink-muted: #5c636c;
+  --brand: #0f4c5c;
+  --brand-fg: #ffffff;
+  --cat-1: #426c83;
+  --cat-2: #826844;
+  --cat-3: #6e6089;
+  --cat-4: #4d7464;
+  --cat-5: #8a5968;
+  --mark-threshold: #e6eee5;
+  --mark-boundary: #f5e7d9;
+  --graph-stroke: #777c84;
+  --glass-bg: rgba(252, 250, 246, 0.94);
+  --glass-rim: rgba(23, 26, 31, 0.14);
+  --glass-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 2px 6px rgba(23, 26, 31, 0.08),
+    0 14px 32px -8px rgba(23, 26, 31, 0.17);
+  --glass-filter: blur(18px) saturate(85%);
+  --halo-alpha: 0.08;
+  --link-alpha: 0.18;
+  --bg-hover: #efece5;
+  --bg-active: #e6e2d8;
+  --border-subtle: rgba(23, 26, 31, 0.06);
+  --border-default: rgba(23, 26, 31, 0.11);
+  --border-strong: rgba(23, 26, 31, 0.2);
+  --brand-hover: #0b3a47;
+  --brand-surface: rgba(15, 76, 92, 0.07);
+  --brand-surface-strong: rgba(15, 76, 92, 0.12);
+  --brand-border: rgba(15, 76, 92, 0.28);
+  --sem-boundary: #ae421c;
+  --backdrop-scrim: rgba(23, 26, 31, 0.36);
+  --font-sans:
+    'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Segoe UI', system-ui,
+    -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --header-h: 66px;
+  --max-width: 1240px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --dur-fast: 140ms;
+  --dur-med: 220ms;
+}
+
+:root[data-theme='dark'] {
+  --bg-canvas: #111418;
+  --bg-sheet: #171b21;
+  --bg-recessed: #1e242c;
+  --ink-primary: #eceff4;
+  --ink-secondary: #c9d1da;
+  --ink-tertiary: #b0b9c6;
+  --ink-muted: #a0aaba;
+  --brand: #4eb2c7;
+  --brand-fg: #0b1417;
+  --cat-1: #8fb5ca;
+  --cat-2: #c4ae85;
+  --cat-3: #b5a5cc;
+  --cat-4: #93b6a3;
+  --cat-5: #c8a0ab;
+  --mark-threshold: #283a34;
+  --mark-boundary: #3d332a;
+  --graph-stroke: #8390a1;
+  --glass-bg: rgba(28, 33, 40, 0.94);
+  --glass-rim: rgba(236, 239, 244, 0.16);
+  --glass-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.13), 0 2px 8px rgba(0, 0, 0, 0.24),
+    0 16px 36px -8px rgba(0, 0, 0, 0.52);
+  --glass-filter: blur(20px) saturate(80%);
+  --halo-alpha: 0.12;
+  --link-alpha: 0.24;
+  color-scheme: dark;
+  --bg-hover: #252c36;
+  --bg-active: #2c3542;
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-default: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --brand-hover: #67c2d5;
+  --brand-surface: rgba(78, 178, 199, 0.13);
+  --brand-surface-strong: rgba(78, 178, 199, 0.2);
+  --brand-border: rgba(78, 178, 199, 0.38);
+  --sem-boundary: #ef8a65;
+  --backdrop-scrim: rgba(0, 0, 0, 0.58);
+}
+
+.domain-1 {
+  --domain: var(--cat-1);
+}
+.domain-2 {
+  --domain: var(--cat-2);
+}
+.domain-3 {
+  --domain: var(--cat-3);
+}
+.domain-4 {
+  --domain: var(--cat-4);
+}
+.domain-5 {
+  --domain: var(--cat-5);
+}

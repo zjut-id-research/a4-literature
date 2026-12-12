@@ -1,0 +1,346 @@
+{
+  "zoteroKey": "E7ZLS26Q",
+  "title": "Reading speed, image quality ratings, and comfort ratings in augmented reality",
+  "year": 2026,
+  "venue": "arXiv (cs.HC)",
+  "itemType": "preprint",
+  "authors": [
+    "Minjung Kim",
+    "Saeideh Ghahghaei Nezamabadi",
+    "Trisha Lian",
+    "Anand Singh"
+  ],
+  "normalizedAuthors": [
+    "Minjung Kim",
+    "Saeideh Ghahghaei Nezamabadi",
+    "Trisha Lian",
+    "Anand Singh"
+  ],
+  "teamId": "meta_cambridge",
+  "doi": "10.48550/arXiv.2604.27203",
+  "pdfFile": "pdfs/E7ZLS26Q.pdf",
+  "downloadFilename": "Kim等-2026-Reading_speed_image_quality_ratings_and_comfort.pdf",
+  "pdfSizeMB": 1.79,
+  "pdfSha256": "bc1f27f32234e89cc559594a26505ada33a20900e16b68cd2121d1ddc7b1e223",
+  "pageCount": 24,
+  "categoryId": "5",
+  "primaryTag": "5.2",
+  "secondaryTags": [
+    "3.1",
+    "1.2"
+  ],
+  "archetype": "dataset_tool",
+  "priority": "P0",
+  "rqMapping": [
+    "RQ1",
+    "RQ2",
+    "RQ3"
+  ],
+  "relatedVersions": [],
+  "titleZh": "增强现实中的阅读速度、图像质量评分与舒适度评分（Read-AR 基准数据集）",
+  "facets": {
+    "deviceType": [
+      "haploscope_bench"
+    ],
+    "stimulusType": [
+      "short_text_reading"
+    ],
+    "backgroundType": [
+      "uniform_solid",
+      "textured_cluttered",
+      "real_indoor_outdoor"
+    ],
+    "lightingCondition": [
+      "multi_level_controlled"
+    ],
+    "motionState": "static",
+    "compensationMechanism": [
+      "none_diagnostic_only"
+    ]
+  },
+  "verificationStatus": "full_text_verified",
+  "oneLineTakeaway": "Meta 团队发布大规模开源 AR 阅读评测基准数据集 Read-AR（108 名被试、84 组受控光学/分辨率/字号/加光对比度/背景杂乱度条件，含 11,600 条阅读速度、5,800 条图像质量评分、5,800 条舒适度评分与 2,175 条开放反馈），建立了一套把客观阅读速度与主观视觉质量、阅读舒适度并行测量的标准化 AR 头显架构评测范式（注：本 arXiv 预印本为数据集说明论文，正文未发表条件间统计结果）。",
+  "quickBullets": [
+    "大规模开源阅读基准：采集 108 名被试、84 组受控条件，开源 11,600 条阅读速度、5,800 条图像质量评分、5,800 条舒适度评分与 2,175 条开放反馈。",
+    "五维光学精密标定：借三屏分束 AR 立体镜与可移漫射片，将 ISO 12233 MTF（66.0→6.2 cpd）、角分辨率（87→21.75 ppd）与加光对比度（∞:1/5:1/3:1）精确解耦。",
+    "三类指标缺一不可：阅读速度达阈值后易饱和，须与图像质量、舒适度并行测量；注：本 arXiv 预印本为数据集发布文，正文未发表条件间统计结果。"
+  ],
+  "keyMetrics": [
+    {
+      "label": "开源数据规模",
+      "value": "N=108 / 84 条件 / 11,600 阅读",
+      "tone": "accent"
+    },
+    {
+      "label": "光学清晰度标定",
+      "value": "MTF 66.0→6.2 cpd（5 档）",
+      "tone": "neutral"
+    },
+    {
+      "label": "预印本结果边界",
+      "value": "纯数据集发布，正文无统计图",
+      "tone": "warn"
+    }
+  ],
+  "researchQuestionBrief": "在评估不同 AR 头显光学与显示架构的文本呈现品质时，如何在一套高度受控、可复现的光学仿真平台上，同步采集客观阅读速度、主观图像质量评分与阅读舒适度评分，构建跨字号、角分辨率、光学模糊、加光对比度与背景杂乱度的公开基准数据集？",
+  "experimentOverviewBrief": "研究在改装 Wheatstone 三屏分束 AR 立体镜（左右 4K Eizo 模拟 0.85 m 虚像，中央 4K DynaScan 模拟 1.52 m 真实背景，配合 75R/25T 分束镜与 5 档位置可调全息漫射片）上，由 108 名视力与立体视正常的英语流利被试通过 EasyEyes 默读《绿山墙的安妮》长篇语料（每试次 4 页 × 约 100 词 + 词识别防略读检验），覆盖 84 组五维参数组合，同步记录阅读速度、1–6 分图像质量与舒适度双措辞评分及产品推荐开放作答。",
+  "mechanismExplanation": "文本由极细的高空间频率笔画构成，对 AR 系统的角分辨率（ppd）、光学调制传递函数（MTF 模糊）、背景加光对比度压缩（C_add = (L_max+L_bg)/(L_min+L_bg)）以及高频背景纹理掩蔽极为敏感。论文在视觉科学框架下明确指出“三类指标不可互相替代”的底层机制：阅读速度主要反映字符是否突破临界字号（传统高质量印刷基准约 0.2° x-height）与基本辨识门槛，一旦达到可读平台期，阅读速度往往趋于饱和而对画质劣化不敏感；相比之下，图像质量评分（美观度与视觉品质偏好）与阅读舒适度评分能够捕捉到“虽然还能读得一样快，但已明显发糊、发灰、费眼或令人不愿推荐”的整体主观知觉退化与潜在视觉压力，因此必须与阅读速度并行采集才能全面评估 AR 显示架构优劣。",
+  "mechanismSections": [
+    {
+      "title": "细笔画文本对光学与加光退化的高敏感性",
+      "body": "文本由极细的高空间频率笔画构成，对 AR 系统的角分辨率（ppd）、光学调制传递函数（MTF 模糊）、背景加光对比度压缩（C_add = (L_max+L_bg)/(L_min+L_bg)）以及高频背景纹理掩蔽极为敏感。"
+    },
+    {
+      "title": "阅读速度饱和与三类指标解耦机制",
+      "body": "阅读速度主要反映字符是否突破临界字号（传统高质量印刷基准约 0.2° x-height）与基本辨识门槛，一旦达到可读平台期便趋于饱和而对画质劣化不敏感；相比之下，图像质量评分与阅读舒适度评分能够捕捉“虽然还能读得一样快，但已明显发糊、发灰、费眼或不愿推荐”的主观知觉退化，因此三类指标必须并行采集、互不替代。"
+    }
+  ],
+  "empiricalFindings": [
+    {
+      "headline": "开源基准覆盖108人84条件万条阅读",
+      "claim": "【公开基准数据集规模与结构】Read-AR 公开数据集共采集 11,600 条阅读速度测量、5,800 条图像质量评分、5,800 条舒适度评分及 2,175 条开放式文本反馈，横跨 84 组受控参数组合（平均每条件 M = 9.36、SD = 3.37 名被试，共 108 名观察者参与、排除 4 名行距配置错误者原始数据），已完整开源于 GitHub（data.csv 及 6 份标定映射表）。",
+      "sourceAnchor": "p.2 Abstract; p.3–4 Intro; p.8 Observers; p.12, p.16–17, Table 1 & Table 3",
+      "metricAndUnit": "11,600 阅读速度 / 5,800 图像质量评分 / 5,800 舒适度评分 / 2,175 开放反馈；84 条件；N = 108（排除 4 名错误配置者）；平均 1.82 次会话（SD = 1.30）",
+      "grade": "primary_empirical",
+      "researchDetail": "单次会话持续 1.5–2 小时，含 3–4 个条件、每条件 4 个试次、每试次 4 页共约 400 词（每页 M = 99.5 词，SD = 7.93，目标 36.5 字符/行 × 15.5 行/页）。采用 10 万词长篇小说《绿山墙的安妮》（Grade 5–8 / 970L）避免 MNREAD/IReST 等短语料反复重读引入熟悉度偏差。"
+    },
+    {
+      "headline": "五档MTF与三档加光对比精密标定",
+      "claim": "【光学模糊与加光对比度物理标定结果】通过调节 0.5° 全息漫射片与左右显示器间距，系统精确构建了 5 档跨数量级的光学质量梯度——ISO 12233 MTF 半高半宽（HWHM）从无漫射片（0.0 cm）的 66.0 cpd 依次降至 6.9 cm 的 15.1 cpd、9.4 cm 的 10.9 cpd、14.4 cm 的 7.2 cpd 及 16.9 cm 的 6.2 cpd；同时将白字（500 cd/m²）在 3 档背景中位亮度（<0.1 / 123.4 / 248.1 cd/m²）下精确映射为 ∞:1、5:1、3:1 三档加光对比度。",
+      "sourceAnchor": "p.9–10 Apparatus; p.13–16, Table 1–2, Fig.3–5",
+      "metricAndUnit": "光学 MTF HWHM：66.0 / 15.1 / 10.9 / 7.2 / 6.2 cpd；角分辨率：87.0 / 43.5 / 29.0 / 21.75 ppd；加光对比度：∞:1, 5:1, 3:1（L_max=500, L_min=1.25 cd/m²）",
+      "grade": "primary_empirical",
+      "researchDetail": "角分辨率严格通过原生 4096×2160（87.0 ppd）的整数倍降采样生成，杜绝非整数插值伪影；全部三块屏幕均透过 75R/25T 分束镜用分光光度计标定至 D65 同色异谱白点，并关闭背景屏局部调光（Local Dimming）保证物理加光可控。注意 Fig.4 标明极小字号（0.1°）配低分辨率（21.75/29.00 ppd）及 0.2° 配 21.75 ppd 标注为 no data。"
+    },
+    {
+      "headline": "阅读速度易饱和，须与画质舒适度并行测",
+      "claim": "【三类因变量的设计逻辑与分歧边界】论文在方法论综述与实验协议中阐明：即便文字仍可辨识且客观阅读速度已达最优水平，主观图像质量评分与舒适度评分仍能捕捉整体视觉品质与阅读体验退化；协议对质量与舒适度各采用 2 组微调措辞（1–6 分量表）并辅以“是否愿向朋友推荐该产品及原因”开放问答，以区分“读得清”与“看得爽/愿意用”。",
+      "sourceAnchor": "p.3, p.5–6 Background; p.11–12 Procedure",
+      "metricAndUnit": "客观指标：EasyEyes 阅读速度 + 4 页后多选词识别校验；主观指标：1–6 分 Likert（2 项质量问法 + 2 项舒适度问法）+ 3 项开放问答",
+      "grade": "theoretical_review",
+      "researchDetail": "诚实核验边界：本 arXiv v1 预印本定位为数据集发布文档，正文未给出不同字号/分辨率/MTF/加光对比度/杂乱度条件下的阅读速度 WPM 均值、图像质量与舒适度得分差异或相关性检验结果；如需定量分析三类指标的实际分歧幅度，必须直接下载 GitHub 上的 data.csv 进行二次统计分析。"
+    }
+  ],
+  "applicableBoundaries": [
+    {
+      "dimension": "other",
+      "detail": "本文为未经同行评议的 arXiv 预印本（arXiv:2604.27203v1，2026-04-29，作者隶属 Meta），且正文仅作为 Read-AR 数据集与装置说明文档，未发表任何条件间统计分析或定量结论曲线，不能直接引用正文得出某参数阈值结论，须以开源 data.csv 实测分析为准。",
+      "sourceAnchor": "p.1 Author Note; p.16–17 The Dataset"
+    },
+    {
+      "dimension": "device_optics",
+      "detail": "采用桌面固定式三屏 Wheatstone 分束立体镜（75R/25T 分束、虚像 0.85 m / 1.18 D、背景 1.52 m / 0.66 D，无波导彩虹纹或头显重量），且虚像焦距（0.85 m）比多数消费级 OST 眼镜（1.5–4 m）更近，同时与背景屏存在固定 0.52 D 调节差。",
+      "sourceAnchor": "p.9–10, Fig.3"
+    },
+    {
+      "dimension": "stimulus_color_luminance",
+      "detail": "仅测试纯白文字（500 cd/m²，Optimistic Text Regular，极暗底 1.25 cd/m²）的单一负极性无遮罩呈现，未测试彩色字、白色/半透明遮罩或正极性 UI；且纯色背景仅在 ∞:1 暗背景条件下测试，5:1 与 3:1 仅配低/中杂乱度家居图。",
+      "sourceAnchor": "p.11 Stimuli; p.15–16, Table 2"
+    },
+    {
+      "dimension": "ambient_illuminance",
+      "detail": "最高背景中位亮度为 248.1 cd/m²（对应 3:1 加光对比度），未覆盖户外晴天强日照（正文 p.3 指出户外可达 10,000 cd/m²），亦未测试高杂乱度背景（如密集电脑文字文档）或真实室外实景。",
+      "sourceAnchor": "p.3 Intro; p.15–16, Table 2, Fig.6"
+    },
+    {
+      "dimension": "task_duration_cognitive",
+      "detail": "任务为静态长篇英文小说默读（每试次约 400 词、单次会话 1.5–2 小时），不同于智能眼镜高频发生的单行短通知扫视（Glanceable Reading）或步行/驾车双任务场景；被试虽自述英语流利但未做标准化语言能力测试。",
+      "sourceAnchor": "p.8–9 Observers; p.10–12 Corpus & Procedure"
+    }
+  ],
+  "enterpriseImplications": [
+    {
+      "content": "智能眼镜文本显示验收与设计规范评测切忌只盯“正确率”或“阅读速度”单一客观指标：必须同时采集“客观阅读速度（+防略读理解校验）”、“主观图像质量评分”与“阅读舒适度/产品推荐意愿”三套维度，才能提前暴露“读得出来但看着费劲、不愿长期佩戴”的体验断层。",
+      "sourceType": "paper_explicit",
+      "sourceAnchor": "p.3, p.5–6, p.11–12",
+      "a4Relevance": "高度契合 A4 RQ1/RQ2 的多维因变量架构（正确率 + 阅读用时 + 辨认困难/主观偏好/现实干扰评分），并提示可进一步分离“图像清晰美观”与“视觉舒适”两项评分。"
+    },
+    {
+      "content": "在制定跨机型通用的字号与清晰度规范时，应统一采用视角 x-height（以 0.2° 为高质量印刷最大阅读速度基准）、角分辨率（ppd）、ISO 12233 光学 MTF（cpd）与加光对比度 C_add 四项硬件无关物理量，避免仅用像素字号或标称屏幕对比度沟通需求。",
+      "sourceType": "paper_explicit",
+      "sourceAnchor": "p.4, p.10, p.12–16, Table 1–2, Fig.4–5",
+      "a4Relevance": "为 A4 实验报告把单款测试眼镜的像素字号、亮度与遮罩设置换算为可跨硬件迁移的视角角分与加光对比度规范提供标准模板。"
+    },
+    {
+      "content": "A4 团队可直接下载 Read-AR 开源数据（github.com/facebookresearch/ar-reading-dataset）作为外部大样本参照基线，先在无遮罩白字、3:1–5:1 加光对比度及低/中杂乱度子集上定量测算阅读速度与舒适度的分离拐点，再与 A4 自测的强杂乱白屏文档、户外水泥地及字色×遮罩补偿数据形成互补。",
+      "sourceType": "careful_extrapolation",
+      "sourceAnchor": "p.15–17（基于 Read-AR 开源子集与 A4 Pilot 1 条件对照的审慎推演）",
+      "a4Relevance": "可直接补充 A4 预实验（N=5）在白字无遮罩基线（RQ1）与低对比度舒适度拐点上的大样本（N=108）外部参照。"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig3_ar_stereoscope",
+      "tier": "A_original_crop",
+      "src": "./figures/E7ZLS26Q/fig3_ar_stereoscope.png",
+      "caption": "Read-AR 改装 Wheatstone 三屏分束 AR 立体镜光路示意图",
+      "sourceAnchor": "Figure 3, p.9",
+      "oneLineRead": "左右两块 4K Eizo 屏幕（0.85 m）经可移动全息漫射片与 75R/25T 分束镜，将 75% 虚拟文字光与中央 1.52 m 4K DynaScan 屏幕的 25% 背景光物理加性合成。",
+      "boundaryNote": "截取自原文 p.9 Figure 3（~324 DPI）；原图标注 Diagram not to scale（非按比例绘制），属于桌面固定式光学仿真台架而非穿戴式头显。"
+    },
+    {
+      "id": "fig5_diffuser_mtf",
+      "tier": "A_original_crop",
+      "src": "./figures/E7ZLS26Q/fig5_diffuser_mtf.png",
+      "caption": "5 档全息漫射片间距对应的 ISO 12233 光学调制传递函数（MTF）标定曲线与 HWHM 截止频率",
+      "sourceAnchor": "Figure 5, p.15",
+      "oneLineRead": "随漫射片远离显示器（0.0 cm → 16.9 cm），光学系统半高半宽（HWHM）从 66.0 cpd 陡降至 6.2 cpd，系统模拟从超清晰到重度光学模糊的 5 档 AR 光学模组质量。",
+      "boundaryNote": "截取自原文 p.15 Figure 5（~288 DPI）；纵轴为归一化 MTF（0.0–1.0），横轴为空间频率（cpd），按 ISO 12233 标定拟合。"
+    },
+    {
+      "id": "formula_additive_contrast",
+      "tier": "C_formula_card",
+      "src": null,
+      "caption": "Read-AR 加光对比度（Additive Contrast）定义公式",
+      "sourceAnchor": "p.14–16, Table 2",
+      "oneLineRead": "把真实背景的中位适应亮度 L_bg 同时加入显示最大亮度 L_max 与最小亮度 L_min，将复杂背景光照统一量化为 AR 有效加光对比度 C_add。",
+      "boundaryNote": "实验中固定 L_max = 500 cd/m²、L_min = 1.25 cd/m²，对复杂家居背景图像取中位亮度作为 L_bg（5:1 对应 123.4 cd/m²，3:1 对应 248.1 cd/m²）。",
+      "formulaLatex": "C_{\\text{add}} = \\frac{L_{\\max} + L_{\\text{bg}}}{L_{\\min} + L_{\\text{bg}}}",
+      "formulaVariables": [
+        {
+          "symbol": "C_add",
+          "meaning": "AR 加光对比度（传统屏幕对比度在加光光学透视下的对应量）",
+          "unit": "比值 (如 5:1, 3:1)"
+        },
+        {
+          "symbol": "L_max",
+          "meaning": "AR 虚拟显示最大（白色文字）入眼亮度（本研究固定 500 cd/m²）",
+          "unit": "cd/m² (nit)"
+        },
+        {
+          "symbol": "L_min",
+          "meaning": "AR 虚拟显示最小（近黑底）入眼亮度（本研究固定 1.25 cd/m²）",
+          "unit": "cd/m² (nit)"
+        },
+        {
+          "symbol": "L_bg",
+          "meaning": "经分束镜透射后的背景适应亮度（复杂图像取中位数：<0.1 / 123.4 / 248.1 cd/m²）",
+          "unit": "cd/m² (nit)"
+        }
+      ]
+    }
+  ],
+  "compareEligible": true,
+  "nonEmpiricalCompareCard": null,
+  "experiments": [
+    {
+      "expId": "exp1",
+      "expLabel": "Exp 1: Read-AR 84 条件大规模 AR 阅读速度、图像质量与舒适度基准采集",
+      "summary": "在改装 Wheatstone AR 立体镜上由 108 名观察者完成 84 组字号 × 分辨率 × 光学模糊 × 加光对比度 × 背景杂乱度长篇默读测试，构建含 11,600 条阅读速度与 11,600 条主观测评的公开基准数据集（正文未报告条件间统计结果）。",
+      "core10": {
+        "deviceAndOptics": {
+          "status": "reported",
+          "value": "改装 Wheatstone AR 立体镜：左右 2 台 Eizo CG3145（4096×2160，87.0 ppd）+ 中央 1 台 DynaScan DS752LT5（3840×2160，87.7 ppd）+ 2 片 75R/25T 平板分束镜 + 2 片 0.5° 全息漫射片（Edmund Optics）",
+          "sourceAnchor": "p.9–10, Fig.3"
+        },
+        "sampleSizeAndDemographics": {
+          "status": "reported",
+          "value": "N = 108 名参与者（含 5 名 Meta 员工；数据集另排除 4 名因行距配置错误的观察者原始数据）；年龄、性别与族裔分布见 Fig.2（基于 2019–2025 招募池）；经 Bailey-Lovie 视力表与 Randot 立体视测试确认正常或矫正正常，自述英语流利",
+          "sourceAnchor": "p.8–9, Fig.2"
+        },
+        "experimentalDesign": {
+          "status": "reported",
+          "value": "不完全多因素重复测量设计：共 84 组五维参数组合，每组条件由 M = 9.36（SD = 3.37）名被试测试；每人每次会话测 3–4 条件（每条件 4 试次），50 人返场参加多轮（平均 M = 1.82、SD = 1.30 次会话）",
+          "sourceAnchor": "p.11–12, Table 1"
+        },
+        "independentVariables": {
+          "status": "reported",
+          "value": "字号 x-height（0.1°, 0.172°, 0.2°, 0.3°）× 渲染分辨率（21.75, 29.0, 43.5, 87 ppd）× 光学模糊漫射片距离（0.0, 6.9, 9.4, 14.4, 16.9 cm）× 加光对比度（∞:1, 5:1, 3:1）× 背景纹理杂乱度（无纹理纯黑 / 低杂乱客厅 / 中杂乱厨房），精选 84 组合",
+          "sourceAnchor": "p.12–16, Table 1–2, Fig.4–6"
+        },
+        "dependentVariables": {
+          "status": "reported",
+          "value": "客观阅读速度（EasyEyes 精确计时）+ 4 页后多选词识别校验；主观图像质量评分（1–6 分 Likert，2 种措辞）与阅读舒适度评分（1–6 分 Likert，2 种措辞）；3 项开放式体验与产品推荐意愿作答",
+          "sourceAnchor": "p.3–4, p.10–12"
+        },
+        "stimulusSpec": {
+          "status": "reported",
+          "value": "英文小说《绿山墙的安妮》（Grade 5–8 / 970L，约 10 万词），EasyEyes 呈现 Optimistic Text Regular 白色文字（500 cd/m²）于近黑底（1.25 cd/m²），字体尺寸 = 1.85 × x-height；每试次 4 页、每页约 100 词（M = 99.5, SD = 7.93；36.5 字符/行 × 15.5 行/页）",
+          "sourceAnchor": "p.10–13, Fig.4"
+        },
+        "backgroundCondition": {
+          "status": "reported",
+          "value": "3 类静态背景（显示于中央 DynaScan 屏）：无纹理纯暗背景（仅用于 ∞:1）、低杂乱度家居客厅照片（木桌/木椅/木纹地板）、中杂乱度家居厨房照片（岛台/炖锅/六边形墙砖/明亮花园窗）",
+          "sourceAnchor": "p.15–16, Fig.6"
+        },
+        "ambientIlluminance": {
+          "status": "reported",
+          "value": "以背景中位入眼亮度控制加光对比度：<0.1 cd/m²（∞:1）、123.4 cd/m²（5:1）、248.1 cd/m²（3:1）；未报告实验室环境照度 lux",
+          "sourceAnchor": "p.14–16, Table 2"
+        },
+        "taskAndMotionState": {
+          "status": "reported",
+          "value": "纯静止（立体镜固定位）；长篇自然默读任务 + 试次末词识别防略读检测 + 主观 1–6 分量表评分与开放式作答",
+          "sourceAnchor": "p.9, p.11–12"
+        },
+        "keyQuantitativeResult": {
+          "status": "reported",
+          "value": "完成 11,600 条阅读速度、5,800 条图像质量评分、5,800 条舒适度评分与 2,175 条开放反馈采集并开源，且完成 5 档 ISO 12233 MTF 标定（HWHM 66.0→6.2 cpd）；注：本 arXiv 预印本正文未报告各条件阅读速度均值或评分统计差异结果",
+          "sourceAnchor": "p.2–4, p.15–17, Fig.5, Table 3"
+        }
+      },
+      "deep12": {
+        "displayPeakLuminanceAndCalibration": {
+          "status": "reported",
+          "value": "虚像白字 500 cd/m²、近黑底 1.25 cd/m²；分束镜 75R/25T（75% 虚像 + 25% 背景）；全部 3 屏透过分束镜用分光光度计标定至 D65 同色异谱白点，关闭中央背景屏局部调光",
+          "sourceAnchor": "p.10–11, p.14, Table 2"
+        },
+        "virtualFocalDistance": {
+          "status": "reported",
+          "value": "虚像左右屏光学距离 0.85 m（1.18 D），中央背景屏距离 1.52 m（0.66 D）",
+          "sourceAnchor": "p.9, Fig.3"
+        },
+        "colorSpaceAndContrastFormula": {
+          "status": "reported",
+          "value": "D65 白点无彩色文字；加光对比度 C_add = (L_max + L_bg) / (L_min + L_bg)，复杂背景取中位亮度 L_bg；光学清晰度采用 ISO 12233 MTF 及 HWHM（cpd）",
+          "sourceAnchor": "p.10, p.14–16, Fig.5, Table 2"
+        },
+        "alphaBlendingOrMaskSpec": {
+          "status": "not_applicable",
+          "value": null,
+          "sourceAnchor": "p.11（全条件均为纯白字直接物理加光叠加，无文本遮罩、底板或描边参数）"
+        },
+        "viewingAngleAndEccentricity": {
+          "status": "reported",
+          "value": "左右虚像屏视场 47.1°×24.8°，中央背景屏视场 43.8°×25.5°；所有字号下文本区完全落于中央背景屏视野之内（中心注视，未操纵离心率）",
+          "sourceAnchor": "p.9, p.11"
+        },
+        "exposureDurationAndPacing": {
+          "status": "reported",
+          "value": "自定节奏自然默读；每试次 4 页（约 400 词），每条件 4 试次，单次会话 3–4 条件、持续 1.5–2 小时",
+          "sourceAnchor": "p.11–12"
+        },
+        "controlVariablesAndRandomization": {
+          "status": "reported",
+          "value": "整数倍像素降采样防插值伪影；10 万词长语料避免跨条件重复读同段落；每试次末置入多选词识别检验防止略读；IRB 编号 Advara Pro00073970；条件呈现的随机化/拉丁方平衡顺序正文未详述",
+          "sourceAnchor": "p.7, p.10–13"
+        },
+        "realWorldInterferenceMetric": {
+          "status": "not_reported",
+          "value": null,
+          "sourceAnchor": "p.11–12（协议未采集对背景真实物体观察干扰度或背景目标检测任务指标）"
+        },
+        "visualFatigueAndComfortMetric": {
+          "status": "reported",
+          "value": "采用 1–6 分 Likert 舒适度评分（双问法：“阅读体验有多舒适？”与“多喜欢该阅读体验的舒适度？”）+ 开放式体验与推荐度反馈；未采用 SSQ 或 NASA-TLX",
+          "sourceAnchor": "p.11–12"
+        },
+        "statisticalMethodAndEffectSize": {
+          "status": "not_reported",
+          "value": null,
+          "sourceAnchor": "p.16–17（本 arXiv 预印本为数据集说明论文，正文未报告推断统计检验、p 值或效应量）"
+        },
+        "ecologicalValidityAndLimitations": {
+          "status": "reported",
+          "value": "arXiv 预印本尚未同行评议且未发布结果分析；采用固定式光学立体镜与居家静态照片（最高背景 248.1 cd/m²，未涉户外强光、穿戴头动、波导色散与彩色/遮罩 UI）；英语流利度仅靠自述未实测",
+          "sourceAnchor": "p.1, p.8–9, p.15–17"
+        },
+        "a4DirectBenchmarkMapping": {
+          "status": "reported",
+          "value": "与 A4 Pilot 1 直接呼应：Read-AR 覆盖 3:1/5:1 低加光对比度下“白字无遮罩”基线（对应 A4 RQ1 默认显示），并将阅读速度、图像质量与舒适度解耦并行测量，为 A4 正式实验完善主观因变量体系及二次挖掘大样本基线提供直接支撑",
+          "sourceAnchor": "p.11–16（映射至 A4 RQ1–RQ3 与 Pilot 1 对照）"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,353 @@
+{
+  "zoteroKey": "PFXTY23Z",
+  "title": "Interaction between dimming technology and dark mode user interfaces in optical see-through head-mounted displays on legibility thresholds and visual fatigue",
+  "titleZh": "光学透视头显中分区电致调光与暗黑模式界面的交互效应：对可读性阈值与视疲劳的影响",
+  "year": 2026,
+  "venue": "SSRN Preprint (Submitted to Computers & Graphics)",
+  "itemType": "preprint",
+  "authors": [
+    "Zubin Choudhary",
+    "Austin Erickson",
+    "John Benjamin",
+    "Gerd Bruder",
+    "Gregory  F. Welch"
+  ],
+  "normalizedAuthors": [
+    "Zubin Datta Choudhary",
+    "Austin Erickson",
+    "John Benjamin",
+    "Gerd Bruder",
+    "Gregory F. Welch"
+  ],
+  "teamId": "ucf_sreal",
+  "doi": "10.2139/ssrn.6194588",
+  "pdfFile": "pdfs/PFXTY23Z.pdf",
+  "downloadFilename": "Choudhary等-2026-Interaction_between_dimming_technology_and_dark.pdf",
+  "pdfSizeMB": 1.58,
+  "pdfSha256": "4bf76cd631c298b6035d67c0ffaed29a2066ae09ee94525c501b10dbd955f02b",
+  "pageCount": 12,
+  "categoryId": "3",
+  "primaryTag": "3.3",
+  "secondaryTags": [
+    "2.1"
+  ],
+  "archetype": "empirical",
+  "priority": "P0",
+  "rqMapping": [
+    "RQ2",
+    "RQ3",
+    "RQ4"
+  ],
+  "relatedVersions": [
+    {
+      "key": "ANQ9NXAN",
+      "relation": "predecessor",
+      "note": "暗黑模式三部曲第一部（SUI 2019）"
+    },
+    {
+      "key": "CXVKJHEF",
+      "relation": "predecessor",
+      "note": "暗黑模式三部曲第二部（ACM TAP 2021）"
+    }
+  ],
+  "facets": {
+    "deviceType": [
+      "ost_hmd"
+    ],
+    "stimulusType": [
+      "short_text_reading"
+    ],
+    "backgroundType": [
+      "uniform_solid"
+    ],
+    "lightingCondition": [
+      "dark_dim",
+      "bright_outdoor",
+      "multi_level_controlled"
+    ],
+    "motionState": "static",
+    "compensationMechanism": [
+      "contrast_polarity_dark_mode",
+      "optical_dimming_occlusion"
+    ]
+  },
+  "verificationStatus": "full_text_verified",
+  "oneLineTakeaway": "硬件分区电致调光（Segmented Dimming）并非对所有界面都“百利无害”：在 Magic Leap 2 上，开启分区调光显著提升暗黑模式的客观可读性（p = 0.014），却反而显著恶化浅色模式的客观可读性（p = 0.038）；同时用户主观体验（UEQ-S）即便在清晰度下降时仍偏爱开调光，而视疲劳（CISS）主要由暗室强屏刺眼（3 lx > 3200 lx）驱动。",
+  "quickBullets": [
+    "分区调光具极性双面性：在 Magic Leap 2 上开启分区调光显著改善暗黑模式客观可读性（p = 0.014），却显著恶化浅色模式可读性（p = 0.038）。",
+    "主客观体验明显脱钩：即便浅色模式开调光导致清晰度下降，用户主观体验（UEQ-S）仍显著上升（diff = +0.368），且 logMAR 与 CISS 视疲劳无相关（r_rm = 0.05）。",
+    "暗室满亮才是视疲劳主因：2000 nits 固定满亮度下，3 lx 暗室引发的 CISS 视疲劳显著高于 3200 lx 高亮背景（diff = 2.18, p = 0.011）。"
+  ],
+  "keyMetrics": [
+    {
+      "label": "调光×极性交互",
+      "value": "F=8.11, p=0.011, ηp²=0.32",
+      "tone": "accent"
+    },
+    {
+      "label": "极性分化效应",
+      "value": "暗黑 p=0.014↑ / 浅色 p=0.038↓",
+      "tone": "warn"
+    },
+    {
+      "label": "暗室眩光疲劳",
+      "value": "3 lx > 3200 lx（+2.18 CISS）",
+      "tone": "neutral"
+    }
+  ],
+  "researchQuestionBrief": "既有纯加光光学透视研究一致支持暗黑模式（黑底白字）优于浅色模式（白底黑字），但新一代头显引入可局部减光的分区电致调光后，画面更接近传统不透明屏幕；本研究验证分区调光、对比极性（暗黑 vs 浅色）与环境照度（3 lx vs 3200 lx）三者如何交互影响客观可读性阈值、主观视疲劳与用户体验。",
+  "experimentOverviewBrief": "采用 2（分区调光开/关）× 2（暗黑/浅色模式）× 2（3 lx 暗背景 / 3200 lx 高亮背景）被试内全因子设计，18 名视力 ≥20/20 的被试佩戴最大亮度（2000 nits）的 Magic Leap 2，面向巨幅高亮度 LED 背景墙，先后完成短文朗读与 3×3 兰道尔特 C（Landolt C）2-down/1-up 阶梯法客观视敏度阈值测定（logMAR），并填写修订版 CISS 视疲劳问卷与 UEQ-S 用户体验量表。",
+  "mechanismExplanation": "本研究揭示了软硬件调光协同背后三层关键光学与视知觉机制：第一，为何“分区调光 + 浅色模式”反而让精细字标更难认？一方面，浅色模式大面积高亮度白底会抬高局部平均视野亮度，诱导视网膜明适应并压缩对微小暗缺口（Landolt C 开口）的亮度差敏感度；另一方面（硬件光学因素，作者明确注明尚待成像色度计实证），光波导内部杂散光散射会在高亮白底周围引发辉光（Bloom）、光晕（Halo）与幕状眩光，而分区电致调光只能削减外部透射环境光、完全无法消除镜片内部白底自身漏进暗笔画的杂散光，导致浅色模式下的暗字“黑位被抬高”，对比度净受损。第二，为何 3200 lx 高亮背景并未如预期显著拉低可读性？因为 Magic Leap 2 镜片自带高衰减光学滤光（光学透光率约 10%，将 3200 lx 压低至入眼 320 lx，开调光后更降至 80 lx），配合 2000 nits 峰值发光维持了足够反差。第三，为何 3 lx 暗室反而比 3200 lx 更诱发视疲劳？在固定 2000 nits 满亮度下，极暗背景与高亮虚拟界面形成强烈眩光反差，造成主观不适；而开调光虽提升画面“稳定不透明感”从而拉高主观好感（UEQ-S），却掩盖了浅色模式下客观分辨力受损的事实。",
+  "mechanismSections": [
+    {
+      "title": "浅色模式叠加调光为何反而更模糊",
+      "body": "一方面，浅色模式大面积高亮度白底会抬高局部平均视野亮度，诱导视网膜明适应并压缩对微小暗缺口（Landolt C 开口）的亮度差敏感度；另一方面（作者明确注明尚待成像色度计实证），光波导内部杂散光散射会在高亮白底周围引发辉光（Bloom）、光晕（Halo）与幕状眩光，而分区电致调光只能削减外部透射环境光、无法消除镜片内部白底漏入暗笔画的杂散光，导致暗字“黑位被抬高”，对比度净受损。"
+    },
+    {
+      "title": "高固有衰减镜片如何缓冲 3200 lx 高亮背景",
+      "body": "3200 lx 高亮背景并未如预期显著拉低可读性，是因为 Magic Leap 2 镜片自带高衰减光学滤光（光学透光率约 10%，将 3200 lx 压低至入眼 320 lx，开启分区调光后更降至 80 lx），配合 2000 nits 峰值发光仍维持了足够反差。"
+    },
+    {
+      "title": "暗室眩光疲劳与主客观体验背离",
+      "body": "在固定 2000 nits 满亮度下，3 lx 极暗背景与高亮虚拟界面形成强烈眩光反差，因而比 3200 lx 更诱发主观视疲劳；而开启调光虽提升画面“稳定不透明感”从而拉高主观体验好感（UEQ-S），却掩盖了浅色模式下客观分辨力受损的事实。"
+    }
+  ],
+  "empiricalFindings": [
+    {
+      "headline": "调光助益暗黑模式，却反伤浅色可读性",
+      "claim": "分区电致调光与 UI 对比极性对客观可读性阈值（logMAR）存在显著大效应交互：开启分区调光显著改善暗黑模式的客观可读性，却显著恶化浅色模式的客观可读性；开启调光时暗黑模式显著优于浅色模式。",
+      "sourceAnchor": "Sec. 4.1, p.6; Fig.5(a), p.7; Table 2, p.8",
+      "metricAndUnit": "Landolt C 70.7% 正确率阶梯阈值（logMAR，越低越好）：交互项 F(1,17) = 8.11 (Table 2: 8.12), p = 0.011, ηp² = 0.32；暗黑模式开 vs 关调光 p = 0.014（显著改善）；浅色模式开 vs 关调光 p = 0.038（显著恶化）；开调光时暗黑 vs 浅色 p = 0.010",
+      "grade": "primary_empirical",
+      "researchDetail": "三因素 RM-ANOVA 亦检验了各简单主效应：对比极性呈边缘趋势偏好暗黑模式（F(1,17)=3.50, p=0.079, ηp²=0.17）；分区调光简单主效应不显著（F(1,17)=0.85 [Table 2: 0.84], p=0.370, ηp²=0.05 [Table 2: 0.04]）；背景照度（3 lx vs 3200 lx）主效应不显著（F(1,17)=0.17 [Table 2: 0.16], p=0.688 [Table 2: 0.67], ηp²=0.01），三阶交互亦不显著（p=0.61）。"
+    },
+    {
+      "headline": "视疲劳由暗室满亮驱动，极性调光无影响",
+      "claim": "主观视疲劳（CISS）不受对比极性或分区调光显著影响，而主要由背景照度驱动：与原假设相反，极暗环境（3 lx）比高亮环境（3200 lx）引发显著更高的视疲劳。",
+      "sourceAnchor": "Sec. 4.2, p.6; Fig.5(b), p.7; Table 2, p.8",
+      "metricAndUnit": "修订版 14 项 CISS 视疲劳得分（越低越舒适）：背景照度主效应 F(1,17) = 8.32 (Table 2: 8.08), p = 0.011 (Table 2: 0.01), ηp² = 0.33 (Table 2: 0.32)；3 lx 显著高于 3200 lx（diff = 2.18, p = 0.011）",
+      "grade": "primary_empirical",
+      "researchDetail": "对比极性（正文 F(1,17)=2.09, p=0.286, ηp²=0.11；Table 2 报 F=1.20, p=0.28, ηp²=0.06）与分区调光（F(1,17)=2.29, p=0.149 [Table 2: 0.14], ηp²=0.12 [Table 2: 0.11]）均无显著主效应，所有交互项不显著。该结果源于 Magic Leap 2 固定运行在 2000 nits 最大亮度，在 3 lx 暗室下造成显著亮度失配与眩光不适。"
+    },
+    {
+      "headline": "开启分区调光全面拉高用户主观体验评分",
+      "claim": "开启分区电致调光全面显著提升了用户的整体、实用与享乐体验评分（UEQ-S），且高亮环境（3200 lx）下的实用体验评分显著高于暗环境（3 lx）。",
+      "sourceAnchor": "Sec. 4.3, p.7; Fig.5(c), p.7; Table 2, p.8",
+      "metricAndUnit": "UEQ-S（-3 至 +3 分）：调光主效应——整体 UX diff = +0.368 (p = 0.036, ηp² = 0.23)，实用质量 diff = +0.33 (p = 0.033, ηp² = 0.24)，享乐质量 p = 0.047 (ηp² = 0.21)；照度对实用质量主效应 3200 lx 高于 3 lx（diff = +0.392, p = 0.002, ηp² = 0.45）",
+      "grade": "primary_empirical",
+      "researchDetail": "三项 UEQ-S 维度中对比极性主效应及所有交互项均不显著（p > 0.05），说明调光带来的“虚像更实、背景更稳”主观好感具有跨极性、跨照度的一致性。"
+    },
+    {
+      "headline": "客观视敏度与主观体验及视疲劳明显脱钩",
+      "claim": "客观可读性与主观体验/视疲劳存在明显脱钩：logMAR 视敏度阈值与 CISS 视疲劳评分之间无显著相关，且即便在客观可读性下降的“浅色模式 + 分区调光”条件下，用户主观 UX 评分依然升高。",
+      "sourceAnchor": "Sec. 4.4, p.7; Sec. 5.2, p.9",
+      "metricAndUnit": "重复测量相关 rmcorr：r_rm(219) = 0.05, p = 0.484, 95% CI [-0.09, 0.18]",
+      "grade": "primary_empirical",
+      "researchDetail": "该零相关结合“浅色+调光”下的主客观背离说明：浅色模式开调光导致的可读性退化并未立刻引发眼部酸胀感，却真实拉低了极限分辨率，提示企业评估 AR 界面必须同时测客观绩效与主观体验，不能只看用户满意度。"
+    },
+    {
+      "headline": "ML2固有衰减高，开调光入眼再降4倍",
+      "claim": "光学测光证实 Magic Leap 2 镜片本身具有极强固有光衰减（将 3200 lx 压至入眼 320 lx），开启分区调光后进一步衰减 4 倍至 80 lx（3 lx 下由 1 lx 降至 <0.01 lx）。",
+      "sourceAnchor": "Sec. 3.3, p.4, Table 1; Sec. 5.1, p.9",
+      "metricAndUnit": "左眼透过 HMD 渲染纯黑时的入眼照度（Konica Minolta CS-100, 2 m）：3200 lx OFF = 320 lx, ON = 80 lx；3 lx OFF = 1 lx, ON < 0.01 lx",
+      "grade": "primary_empirical",
+      "researchDetail": "该实测数据解释了为何 3200 lx 外部高亮墙在 Magic Leap 2 上未导致显著视敏度崩塌，同时说明本结论高度绑定于高固有衰减镜片，不能直接等同于 80% 透光率的轻量化波导眼镜。"
+    }
+  ],
+  "applicableBoundaries": [
+    {
+      "dimension": "other",
+      "detail": "【预印本状态边界】本文为 2026 年 2 月 6 日上传至 SSRN、投稿 Computers & Graphics 的预印本，尚未经过同行评审；稿件内存在少量文本/表格细节不一致（如实验分组描述、1.8 m vs 2 m 视距表述及个别 F 值小数差异），引用关键数值时应以最终同行评审发表版复核。",
+      "sourceAnchor": "p.1 页脚; Sec. 3.1, p.3; Sec. 3.3–3.4.2, pp.4–6; Table 2, p.8"
+    },
+    {
+      "dimension": "device_optics",
+      "detail": "测试设备 Magic Leap 2 具有极低的本底透光率（约 10%，类似深色墨镜）与 2000 nits 固定满亮度，且分区调光存在约 3° 边缘滚降（Roll-off）与光晕（Halo）限制；对高透光率（75%–85%）轻量化光波导眼镜或未来像素级遮挡设备不可直接照搬“3200 lx 不影响可读性”的结论。",
+      "sourceAnchor": "Sec. 3.3, p.4, Table 1; Sec. 3.4.2, p.5; Sec. 5.1, p.9"
+    },
+    {
+      "dimension": "ambient_illuminance",
+      "detail": "最高模拟照度为室内高亮度 LED 墙的 3200 lx（且经镜片衰减后仅 320 lx / 80 lx），尚未达到真实户外晴天直射光（10,000–100,000 lx）的照度区间；同时头显全程锁定 2000 nits 最大亮度而未开启自动亮度调节，放大了 3 lx 暗室的眩光疲劳。",
+      "sourceAnchor": "Sec. 3.3, pp.3–4; Sec. 5.1–5.3, p.9"
+    },
+    {
+      "dimension": "background_feature",
+      "detail": "背景为纯色均匀发光 LED 墙（仅操纵亮度 3 lx vs 3200 lx），不含真实世界的彩色表面、高频纹理杂乱度、密集字符干扰或动态背景变化，因此未考察视觉掩蔽与背景色偏对调光交互的影响。",
+      "sourceAnchor": "Sec. 3.3, pp.3–4; Sec. 5.3, p.9"
+    },
+    {
+      "dimension": "user_population",
+      "detail": "样本量 N = 18 且性别高度失衡（15 男 3 女），均为高校社区正常/矫正至 20/20 视力人群，未纳入老花/低视力群体；此外实验仅在静态坐姿、约 1 小时内完成，未验证长时间移动佩戴的累积视疲劳。",
+      "sourceAnchor": "Sec. 3.2, p.3; Sec. 3.4.1, p.5; Sec. 5.3, p.9"
+    }
+  ],
+  "enterpriseImplications": [
+    {
+      "content": "将分区电致调光作为“条件性增强策略”而非全局默认开关：在智能眼镜具备分区调光能力时，应强制将其与 OST 暗黑模式（黑底浅字）绑定启用以最大化可读性与体验，严禁将分区调光直接叠加在浅色白底面板（Light Mode）上，以免因明适应压缩与内部散射反而降低细字清晰度。",
+      "sourceType": "paper_explicit",
+      "sourceAnchor": "Sec. 5.1, p.9",
+      "a4Relevance": "直击 A4 RQ2/RQ4 软硬协同边界：证明“亮底遮罩/白底面板 + 硬件调光”存在负向交互，验证暗黑模式与调光的黄金组合。"
+    },
+    {
+      "content": "在夜间或极暗室内环境（如 ≤10 lx）中，降低视疲劳的首要手段是随环境照度自动下调微显示器入眼亮度，而非切换暗黑/浅色极性或依赖调光镜片——固定高亮度输出在暗环境中会诱发显著眩光与眼部不适。",
+      "sourceType": "paper_explicit",
+      "sourceAnchor": "Sec. 5.2, p.9",
+      "a4Relevance": "补齐 A4 暗光/室内场景的亮度自适应规范，提醒不能仅用一套高亮度参数通吃室内外。"
+    },
+    {
+      "content": "产品评测体系必须并行采集“客观可读性绩效（如字标阈值/错误率）”与“主观体验/疲劳量表”：用户可能因调光带来的“画面更实”观感给出高满意分，却浑然不知自己的细小文字辨识阈值已客观退化。",
+      "sourceType": "paper_explicit",
+      "sourceAnchor": "Sec. 5.2, p.9",
+      "a4Relevance": "直接验证 A4 实验范式同时测量客观正确率/用时与主观辨认困难/偏好/干扰感的必要性。"
+    },
+    {
+      "content": "对 A4 所关注的“无硬件调光轻量化光波导眼镜 + 软件白色半透明遮罩”方案具有反向警示意义：在大面积叠加高亮度软件白底（类浅色模式）时，波导内部杂散光/幕状眩光与明适应同样可能侵蚀深色细字边缘，因此软件遮罩不透明度与亮度应严控上限，避免为了隔绝背景而把底板打得过亮。",
+      "sourceType": "careful_extrapolation",
+      "sourceAnchor": "Sec. 5.1, pp.8–9",
+      "a4Relevance": "将硬件调光×浅色模式的波导散射机理审慎外推至 A4 RQ2/RQ4 的软件白遮罩上限分析。"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig5_results_legibility_fatigue_ux",
+      "tier": "A_original_crop",
+      "src": "./figures/PFXTY23Z/fig5_results_legibility_fatigue_ux.png",
+      "caption": "Fig. 5：分区调光（黄=开、蓝=关）× 对比极性（暗黑/浅色）× 背景照度（3 lx / 3200 lx）对 (a) 客观可读性阈值 logMAR、(b) 视疲劳 CISS 与 (c) 用户体验 UEQ-S 的核心结果",
+      "sourceAnchor": "Fig.5, p.7",
+      "oneLineRead": "左图清晰呈现“交叉交互”：开调光（黄）使暗黑模式 logMAR 显著下降（更清晰），却使浅色模式 logMAR 显著上升（变模糊）；而右三图显示开调光全面抬高 UEQ-S 主观好感，中图显示 3 lx 暗室视疲劳高于 3200 lx。",
+      "boundaryNote": "原文高分辨原图截取（288 DPI），保留 SSRN 预印本原始水印以如实提示尚未同行评审状态；误差棒为标准误（SE），logMAR 与 CISS 越低越好，UEQ-S 越高越好。"
+    },
+    {
+      "id": "fig1_experimental_design",
+      "tier": "A_original_crop",
+      "src": "./figures/PFXTY23Z/fig1_experimental_design.png",
+      "caption": "Fig. 1：2×2×2 全因子实验条件示意图——(a) 浅色/暗黑模式与无调光/分区调光的 4 种组合，(b) 3200 lx 与 3 lx 两档背景照度",
+      "sourceAnchor": "Fig.1, p.4",
+      "oneLineRead": "直观对比无调光与分区电致调光在浅色白底面板与暗黑透明文字上的视觉叠加差异，以及强亮背景对虚拟文字的冲淡效应。",
+      "boundaryNote": "原文高分辨原图截取（288 DPI），保留 SSRN 预印本原始水印；图示为 Magic Leap 2 面板级分区调光示意，背景为纯色均匀 LED 墙而非复杂自然纹理。"
+    }
+  ],
+  "compareEligible": true,
+  "experiments": [
+    {
+      "expId": "exp1",
+      "expLabel": "Exp 1: 分区电致调光 × 暗黑/浅色模式 × 照度全因子实验（Magic Leap 2, N=18）",
+      "summary": "18 名被试佩戴最大亮度的 Magic Leap 2，在 3 lx 与 3200 lx 均匀 LED 背景墙前完成 2×2×2 全因子条件下的短文朗读、3×3 Landolt C 阶梯法视敏度阈值测定及 CISS/UEQ-S 问卷评估。",
+      "core10": {
+        "deviceAndOptics": {
+          "status": "reported",
+          "value": "Magic Leap 2（光波导 OST-HMD，支持分区电致调光；单眼 1440×1760 px，对角视场角 70°，峰值亮度 2000 nits，Unity 6.2 渲染）+ Christie Digital MicroTiles 巨幅 LED 背景墙（3.6 m × 2.76 m，4800×3960 px）+ 蓝牙数字小键盘",
+          "sourceAnchor": "Sec. 3.3, pp.3–4, Fig.2"
+        },
+        "sampleSizeAndDemographics": {
+          "status": "reported",
+          "value": "N = 18（15 男 3 女，年龄 18–43 岁，M = 25.85, SD = 8.01；高校社区成员；全部经 Snellen 视力表验证达 20/20 正常或矫正视力，无视觉/色觉/前庭障碍）",
+          "sourceAnchor": "Sec. 3.2, p.3"
+        },
+        "experimentalDesign": {
+          "status": "reported",
+          "value": "2 × 2 × 2 被试内全因子设计，每个条件重复 2 次，每人共完成 16 个试次",
+          "sourceAnchor": "Sec. 3.1, p.3"
+        },
+        "independentVariables": {
+          "status": "reported",
+          "value": "分区调光模式（2：Segmented Dimming 开 / No Dimming 关）× UI 对比极性（2：Dark Mode 黑底白字 / Light Mode 白底黑字）× 背景照度（2：3 lx / 3200 lx）",
+          "sourceAnchor": "Sec. 3.1, p.3, Fig.1 p.4"
+        },
+        "dependentVariables": {
+          "status": "reported",
+          "value": "客观 UI 可读性阈值（Landolt C 70.7% 阶梯阈值，logMAR）、主观视疲劳（14 项修订版 CISS）、主观用户体验（8 项 UEQ-S：Overall / Pragmatic / Hedonic）",
+          "sourceAnchor": "Sec. 3.4.2 & 3.5, pp.5–6"
+        },
+        "stimulusSpec": {
+          "status": "reported",
+          "value": "① 熟悉与偏好诱导：PTE Academic 朗读短文段落；② 客观阈值刺激：固定 0.3 m × 0.3 m 面板上的 3×3 Landolt C 视标阵列（开口宽 = 字符尺寸 1/5，4 方向 0°/90°/180°/270°），世界锁定（world-fixed）对齐于眼高",
+          "sourceAnchor": "Sec. 3.3, p.4; Sec. 3.4, pp.5–6, Fig.3"
+        },
+        "backgroundCondition": {
+          "status": "reported",
+          "value": "均匀纯色大面积 LED 屏幕（纯黑 3 lx 与最大亮度纯白 3200 lx，无空间纹理与色度变化）",
+          "sourceAnchor": "Sec. 3.3, pp.3–4; Sec. 5.3, p.9"
+        },
+        "ambientIlluminance": {
+          "status": "reported",
+          "value": "外部 LED 墙照度 3 lx（暗）与 3200 lx（亮，模拟室外高照度）；经 Magic Leap 2 镜片入眼实测照度：3200 lx 关调光 = 320 lx / 开调光 = 80 lx；3 lx 关调光 = 1 lx / 开调光 < 0.01 lx",
+          "sourceAnchor": "Sec. 3.3, pp.3–4, Table 1"
+        },
+        "taskAndMotionState": {
+          "status": "reported",
+          "value": "纯静止坐姿：每试次先朗读一段 AR 短文，再对 3×3 阵列中央的 Landolt C 开口方向做 4-AFC 小键盘按键作答（目标为世界锁定静止界面）",
+          "sourceAnchor": "Sec. 3.3–3.4, pp.4–6, Fig.2 & Fig.4"
+        },
+        "keyQuantitativeResult": {
+          "status": "reported",
+          "value": "logMAR 呈显著调光×极性交互（F(1,17)=8.11, p=0.011, ηp²=0.32）：暗黑模式开调光显著变清晰（p=0.014），浅色模式开调光反而显著变差（p=0.038），开调光时暗黑优于浅色（p=0.010）；CISS 视疲劳 3 lx 显著高于 3200 lx（diff=2.18, p=0.011, ηp²=0.33）；UEQ-S 开调光在整体/实用/享乐三项均显著提升（p=0.036/0.033/0.047）；logMAR 与 CISS 无相关（r_rm=0.05, p=0.484）",
+          "sourceAnchor": "Sec. 4.1–4.4, pp.6–7; Table 2, p.8; Fig.5, p.7"
+        }
+      },
+      "deep12": {
+        "displayPeakLuminanceAndCalibration": {
+          "status": "reported",
+          "value": "Magic Leap 2 峰值亮度 2000 nits，全部条件固定为最大亮度；用 Konica Minolta CS-100 色度亮度计在 2 m 处测得外部照度及透过 HMD 渲染黑屏时的入眼照度（本底透光率约 10%，开分区调光后约 2.5%）",
+          "sourceAnchor": "Sec. 3.3, pp.3–4, Table 1"
+        },
+        "virtualFocalDistance": {
+          "status": "reported",
+          "value": "Magic Leap 2 虚像焦平面距离 1.8 m；Sec. 3.3 与 Fig.2 报告被试坐距 LED 墙 1.8 m 以匹配虚像焦距消除虚实景深差（注：Sec. 3.4.2 p.6 处将视标板登记距离写为 2 m，属预印本轻微笔误）",
+          "sourceAnchor": "Sec. 3.3, p.4, Fig.2; Sec. 3.4.2, p.6"
+        },
+        "colorSpaceAndContrastFormula": {
+          "status": "reported",
+          "value": "黑白无彩色刺激（Dark Mode 亮字黑底 / Light Mode 黑字白底）；理论框架引用 Erickson 等 (2022) 适配 OST 的迈克尔逊对比度公式 c = (Lb − Lf) / (Lb + Lf)，但 Table 1 实际仅列出透过镜片的入眼照度值而未列出计算后的对比度数值",
+          "sourceAnchor": "Sec. 2.1, p.2; Sec. 3.3, p.4, Table 1"
+        },
+        "alphaBlendingOrMaskSpec": {
+          "status": "reported",
+          "value": "采用 Magic Leap 2 面板级分区电致调光（Segmented Dimming）：整个 0.3 m × 0.3 m 固定尺寸 UI 背景面板同步启用恒定大小调光遮罩，即使 Landolt C 字号按阶梯缩小也不缩小调光区，以规避 ML2 调光层 3° 边缘滚降（3-degree roll-off）与光晕吞没小字标",
+          "sourceAnchor": "Sec. 3.4.2, p.5"
+        },
+        "viewingAngleAndEccentricity": {
+          "status": "reported",
+          "value": "固定面板物理尺寸 0.3 m × 0.3 m（于 1.8–2.0 m 处约 8.6°–9.5° 视角），位于中央眼高直视视野；Landolt C 视标自 1.0 logMAR（缺口 10 角分）起以 0.05 logMAR 步长自适应缩放",
+          "sourceAnchor": "Sec. 3.3, p.4; Sec. 3.4.2, pp.5–6"
+        },
+        "exposureDurationAndPacing": {
+          "status": "reported",
+          "value": "2-down/1-up 阶梯法（连对 2 次缩 0.05 logMAR、错 1 次增 0.05 logMAR），达到 3 次反转（inversions）即终止该试次，以第 3 次反转值作为阈值；全程含同意书、视力检查、16 试次与问卷共约 1 小时/人",
+          "sourceAnchor": "Sec. 3.4.1 & 3.4.2, pp.5–6"
+        },
+        "controlVariablesAndRandomization": {
+          "status": "reported",
+          "value": "按背景照度分组随机化区组顺序，各照度组内的调光×极性顺序亦随机化；全程固定最大显示亮度、单焦距对齐（1.8 m）、固定面板/调光区尺寸与 20/20 视力准入（注：Sec. 3.1 误写为“3 组每组 4 条件”）",
+          "sourceAnchor": "Sec. 3.1–3.4, pp.3–6"
+        },
+        "realWorldInterferenceMetric": {
+          "status": "not_applicable",
+          "value": null,
+          "sourceAnchor": "背景为纯色无信息 LED 墙，未设置现实目标辨认或现实观察干扰感评测"
+        },
+        "visualFatigueAndComfortMetric": {
+          "status": "reported",
+          "value": "采用修订版 14 项集合不足症状问卷（CISS）量化眼部视疲劳，并结合 8 项 UEQ-S 量化主观实用/享乐/整体用户体验",
+          "sourceAnchor": "Sec. 3.5, p.6"
+        },
+        "statisticalMethodAndEffectSize": {
+          "status": "reported",
+          "value": "RStudio 2024.12.0 中行三因素重复测量方差分析（3-way RM-ANOVA）+ Shapiro-Wilk/QQ 正态检验 + Mauchly 球形度/Greenhouse-Geisser 校正 + Bonferroni 校正 Tukey 事后检验 + 偏 η²（ηp²）效应量 + 重复测量相关 rmcorr（含 95% CI）",
+          "sourceAnchor": "Sec. 4 & 4.4, pp.6–7; Table 2, p.8"
+        },
+        "ecologicalValidityAndLimitations": {
+          "status": "reported",
+          "value": "SSRN 未评审预印本；样本性别失衡（15 男 3 女）；实验室纯色均匀 LED 背景缺乏真实户外复杂纹理/色度与 >10,000 lx 日照；头显锁定最大亮度未启自动调光；未做成像色度计测光以实锤波导散射机理",
+          "sourceAnchor": "Sec. 5.1 & 5.3, p.9; p.1 页脚"
+        },
+        "a4DirectBenchmarkMapping": {
+          "status": "reported",
+          "value": "直击 A4 RQ2/RQ4 软硬件边界：当 A4 探讨纯软件白遮罩在强光下的极限并展望硬件电致调光时，本文提供了最关键的警示——分区调光必须配暗黑模式（白字黑底）才能增效，若配亮白面板（类高不透明度白色遮罩+深色字）反而因明适应与内部散射伤及客观清晰度；同时其主客观脱钩机制对 A4 评测体系具有直接方法论指导",
+          "sourceAnchor": "Sec. 4–5, pp.6–9; 对照 A4 RQ2/RQ4"
+        }
+      }
+    }
+  ],
+  "nonEmpiricalCompareCard": null
+}

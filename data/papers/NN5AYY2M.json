@@ -1,0 +1,465 @@
+{
+  "zoteroKey": "NN5AYY2M",
+  "title": "From simple to polychromatic: An empirical study on optimal color schemes for optical see-through head-mounted displays",
+  "titleZh": "从单一绿色到多彩配色：光学透视头显最优色彩方案的实证研究",
+  "year": 2025,
+  "venue": "IEEE Transactions on Visualization and Computer Graphics",
+  "itemType": "journalArticle",
+  "authors": [
+    "Yue Gu",
+    "Runze Cai",
+    "Ashwin Ram",
+    "Yuxuan Li",
+    "Haimo Zhang",
+    "Shengdong Zhao"
+  ],
+  "normalizedAuthors": [
+    "Yue Gu",
+    "Runze Cai",
+    "Ashwin Ram",
+    "Yuxuan Li",
+    "Haimo Zhang",
+    "Shengdong Zhao"
+  ],
+  "teamId": "nus_cityu_zhao",
+  "doi": "10.1109/TVCG.2025.3590876",
+  "pdfFile": "pdfs/NN5AYY2M.pdf",
+  "downloadFilename": "Gu等-2025-From_simple_to_polychromatic_An_empirical_study.pdf",
+  "pdfSizeMB": 4.33,
+  "pdfSha256": "a7a9aa93bec5b50261118fd060068b03e48f8c5ada668215a95a6a2713572f96",
+  "pageCount": 11,
+  "categoryId": "3",
+  "primaryTag": "3.2",
+  "secondaryTags": [
+    "2.2",
+    "4.1"
+  ],
+  "archetype": "empirical",
+  "priority": "P0",
+  "rqMapping": [
+    "RQ2",
+    "RQ3",
+    "RQ4"
+  ],
+  "relatedVersions": [],
+  "facets": {
+    "deviceType": [
+      "ost_hmd"
+    ],
+    "stimulusType": [
+      "color_patches_charts",
+      "icons_symbology_ui"
+    ],
+    "backgroundType": [
+      "uniform_solid",
+      "real_indoor_outdoor"
+    ],
+    "lightingCondition": [
+      "indoor_office",
+      "bright_outdoor",
+      "multi_level_controlled"
+    ],
+    "motionState": "mixed",
+    "compensationMechanism": [
+      "text_color_chrominance"
+    ]
+  },
+  "verificationStatus": "full_text_verified",
+  "oneLineTakeaway": "光学透视智能眼镜不必局限于“单一绿色”：除绿（H135）外，黄绿（H75）与青色（H180）同样兼具高清晰度与高舒适度；HSB 亮度低于 60% 几乎不可见，90% 亮度是跨设备与室内外环境的最佳平衡点，而纯蓝（H240）与蓝紫（H270）在满饱和度下清晰度与舒适度垫底，需将饱和度降至 50%–80% 才可改善辨识。",
+  "quickBullets": [
+    "主色可安全扩展至三强：除传统绿（H135）外，黄绿（H75）与青色（H180）兼具高清晰度与高舒适度，且在 Xreal Air 与 HoloLens 2 间无显著差异（p > 0.05）。",
+    "亮度底线跨场景一致：HSB 亮度低于 60% 基本不可见，70%–90% 最舒适，90% 亮度是清晰度与舒适度的最佳平衡点。",
+    "短波蓝紫忌满饱和：纯蓝（H240）与蓝紫（H270）在 100% 饱和度下易刺眼重影、评分垫底（清晰度 1.53 / 2.20），需降至 50%–80% 饱和度以改善辨识。"
+  ],
+  "keyMetrics": [
+    {
+      "label": "最佳亮度平衡点",
+      "value": "90% HSB（<60% 不可见）",
+      "tone": "accent"
+    },
+    {
+      "label": "双优三主色相",
+      "value": "H135 / H180 / H75",
+      "tone": "neutral"
+    },
+    {
+      "label": "蓝紫降饱和区间",
+      "value": "50%–80%（满饱和垫底）",
+      "tone": "warn"
+    }
+  ],
+  "researchQuestionBrief": "传统光学透视（OST-HMD）设计指南大多只推荐“高饱和绿”，严重限制界面美学与语义表达；本研究系统探究在光波导与 Birdbath 两类主流眼镜、室内外不同照度与背景下，如何按色相（H）、饱和度（S）与亮度（B）划定兼具视觉清晰度与视觉舒适度的多色可用色域。",
+  "experimentOverviewBrief": "研究分三阶段推进：先访谈 8 名 AR 设计师定位配色痛点；随后以 30 名正常色觉被试在 Xreal Air（Birdbath 光学）与 HoloLens 2（光波导）上完成 216 个 HSB 彩色色块（12 色相 × 9 档饱和度 + 9 档亮度）在室内（250–300 lx）与户外（1500–2000 lx）受控白墙及真实自然背景下的清晰度/舒适度排序与 5 分评分；最后通过 12 名设计师的工作坊在导航、音乐、社交三类 AR 界面中验证色卡实用性。",
+  "mechanismExplanation": "光学透视设备基于加光混合成像，虚拟像素光与透过镜片的环境光直接叠加，黑光表现为透明、全谱白光偏亮，且环境光会冲淡色彩饱和度并诱发加光色偏。在视知觉层面，人眼视网膜三类视锥细胞的峰值敏感度差异显著：L 视锥约在 565 nm（黄绿）、M 视锥约在 535 nm（绿），而 S 型视锥细胞仅在约 420 nm（紫蓝）敏感且数量稀疏。因此位于 560–590 nm 中波段的黄至绿色（H30–H135）享有极高的明视觉光视效率，跨室内外光照表现最稳健；短波蓝紫端（H240、H270、H285）因视觉敏感度低与色差问题，在 100% 满饱和度下反而刺眼模糊、易产生边缘虚化甚至复视重影（Polyopia），适度降低饱和度（掺入白光提升整体亮度）才能拉高与背景的有效反差。同时，视觉清晰度与视觉舒适度是相关但独立的两维体验：极高饱和度或 100% 亮度虽能拉高辨识，却会引发眩光与视觉紧张；亮度跌破 60% 则被环境透射光淹没而趋于不可见。",
+  "mechanismSections": [
+    {
+      "title": "物理加光混合与环境冲淡效应",
+      "body": "光学透视设备基于加光混合成像，虚拟像素光与透过镜片的环境光直接叠加，黑光表现为透明、全谱白光偏亮；环境光持续抬高底层亮度，不仅冲淡色彩饱和度，还会诱发加光色偏。"
+    },
+    {
+      "title": "视锥光谱敏感度与蓝紫重影机理",
+      "body": "人眼视网膜三类视锥细胞的峰值敏感度差异显著：L 视锥约在 565 nm（黄绿）、M 视锥约在 535 nm（绿），而 S 型视锥细胞仅在约 420 nm（紫蓝）敏感且数量稀疏。因此位于 560–590 nm 中波段的黄至绿色（H30–H135）享有极高的明视觉光视效率，跨室内外光照表现最稳健；短波蓝紫端（H240、H270、H285）因视觉敏感度低与色差问题，在 100% 满饱和度下反而刺眼模糊、易产生边缘虚化甚至复视重影（Polyopia），需适度降低饱和度（掺入白光提升整体亮度）才能拉高与背景的有效反差。"
+    },
+    {
+      "title": "视觉清晰度与舒适度的双维分离",
+      "body": "视觉清晰度与视觉舒适度是相关但独立的两维体验：极高饱和度或 100% 亮度虽能拉高辨识，却会引发眩光与视觉紧张；亮度跌破 60% 则会被环境透射光淹没而趋于不可见，因此 90% 亮度成为跨场景的最优折中。"
+    }
+  ],
+  "empiricalFindings": [
+    {
+      "headline": "绿、黄绿、青为双优主色，蓝紫双项垫底",
+      "claim": "除传统绿色（H135）外，黄绿（H75）与青色（H180）在 5 分制综合评分中均获得高清晰度与高舒适度，构成最稳健的“双优”主色组；洋红（H315）与红紫（H345）清晰度尚可但舒适度偏低；浅青蓝（H195）舒适度较好但清晰度偏弱；纯蓝（H240）与蓝紫（H270）清晰度与舒适度双双垫底。",
+      "sourceAnchor": "Sec. V-C & V-D, pp.7–8, Fig.6 & Fig.7",
+      "metricAndUnit": "5 分 Likert 均分（1–5 分）：清晰度 H135=4.83、H180=4.60、H75=4.47、H345=3.63 vs H270=2.20、H240=1.53；舒适度 H135=4.67、H180=4.60、H75=4.23 vs H315=2.43、H345=2.33、H270=1.93、H240=1.50",
+      "grade": "primary_empirical",
+      "researchDetail": "MANOVA 显示色相对清晰度（p < 0.001）与舒适度（p < 0.001）均有显著主效应；Tukey HSD 66 组两两比较中清晰度 47 组显著、舒适度 50 组显著。最大均值差均出现在 H135 与 H240 之间（清晰度 diff = -3.3000, p < 0.001；舒适度 diff = -3.1667, p < 0.001），其次为 H135 与 H270（清晰度 diff = -2.6333, p < 0.001；舒适度 diff = -2.7333, p < 0.001）。H180 与 H75（diff = -0.1333, p > 0.05）及 H135 与 H180（±0.2333, p > 0.05）无显著差异。注：原文 p.7 文本误写“H240 和 H270 亦受青睐”，系明显笔误，已被同页评分与 Fig.6/7/8 证伪。"
+    },
+    {
+      "headline": "亮度低于60%不可见，90%为平衡点",
+      "claim": "HSB 亮度（Brightness）呈现跨色相、跨设备、跨室内外高度一致的普遍规律：亮度低于 60% 的色彩基本被感知为不可见；90%–100% 亮度清晰度最高，70%–90% 亮度最舒适，90% 亮度是清晰与舒适的最佳平衡点。",
+      "sourceAnchor": "Sec. V-B3, p.7, Fig.4 & Fig.8",
+      "metricAndUnit": "HSB Brightness 百分比（20%–100%，步长 10%）；阈值 <60% 不可见，最优平衡点 90%",
+      "grade": "primary_empirical",
+      "researchDetail": "排序任务采用修正博尔达计数（Modified Borda Count = Most + 0.5×Second − Least）。从 Fig.4 典型曲线可见，在 20%–60% 亮度区间得分接近 0 或为负（20% 处跌至 -60 左右），70% 起迅速爬升，清晰度峰值稳定落在 90%–100%，舒适度峰值集中于 70%–90%（多数色相为 80%–90%）。"
+    },
+    {
+      "headline": "中波黄绿宜高饱和，短波蓝紫须降饱和",
+      "claim": "最优饱和度高度依赖色相波段：H30–H195 整体偏好高饱和度（90%–100%），其中黄至绿中波段（H30、H45、H60、H75、H135，CIE xy 集中于 560–590 nm）跨室内外表现最稳健，80%–90% 饱和度即可保持高清晰度；而短波蓝紫红段（H240、H270、H285、H315）在 100% 高饱和度下反而最不清晰，需退回中等饱和度（50%–80%，综合建议 60%–70%）。",
+      "sourceAnchor": "Sec. V-B1 & V-B2, pp.6–7, Fig.4 & Fig.5",
+      "metricAndUnit": "HSB Saturation 百分比（20%–100%）：绿 H135 最优 80%–90%；蓝 H240 最优清晰 50%–60%（室内降饱和至 80%、户外降至 50% 可改善）；短波组室内 60%–70%、户外 50%–80%",
+      "grade": "primary_empirical",
+      "researchDetail": "针对蓝紫等短波色，10/30 名被试（P1–P4, P6, P9–P11, P13, P17）在访谈中指出 100% 饱和度过于刺眼，造成色块边缘发虚甚至出现复视重影（Polyopia）。此外，H30、H60、H75、H135、H180、H315、H345 在 30%–50% 中低饱和度（尤其户外）表现极差；作者还观察到中饱和“饱和度断点”（如 H30 在 50% 饱和度下既缺鲜艳度又缺峰值亮度而显得模糊不清）。"
+    },
+    {
+      "headline": "清晰与舒适独立分维，跨设备表现一致",
+      "claim": "视觉清晰度与视觉舒适度是相关但概念上可区分的两个维度，且各色相的综合清晰度/舒适度评分在室内（250–300 lx）与户外（1500–2000 lx）之间、以及 Xreal Air（Birdbath 光学）与 HoloLens 2（光波导）之间均无显著差异。",
+      "sourceAnchor": "Sec. V-C, p.7, Fig.4 & Fig.6",
+      "metricAndUnit": "PCA 双因子累计解释方差 83.55%（清晰度 54.37%、舒适度 45.63%），KMO = 0.863，Cronbach's α = 0.841；室内外及两设备间 p > 0.05",
+      "grade": "primary_empirical",
+      "researchDetail": "Bartlett 球形度检验 p < 0.001 支持主成分分析。尽管清晰度与舒适度存在相关性（α = 0.841），但两者在 Fig.4 中的最优饱和度与亮度峰值区间明显错位（例如 H60 清晰度饱和峰值 80%–100%，舒适度饱和峰值 50%–70%），证实 UI 选色不能把“最清晰”直接等同于“最舒适”。"
+    },
+    {
+      "headline": "色卡落地工作坊：主信息与警报精准分工",
+      "claim": "12 名设计师在工作坊中应用该色卡后，成功将高清晰低舒适的洋红（H315）策略性用于低电量警报，并利用扩展色域与亮度梯度区分导航路线、图标语义与社交界面信息层级，避免沿用传统 2D 白色底板导致的可见性失效。",
+      "sourceAnchor": "Sec. VI-C, pp.8–9, Fig.8",
+      "metricAndUnit": "定性工作坊验证（N = 12，社交/地图导航/音乐播放器 3 类 AR 应用，室内外实机体验修订）",
+      "grade": "secondary_empirical",
+      "researchDetail": "工作坊包含独立设计（30–45 min）、实机体验（10 min）、色卡培训（15 min）、修订（30–45 min）与汇报讨论（20 min）。无指南时设计师常沿用桌面白底与窄色盘，实机观看时对比度与语义丰富度受损；借助 Fig.8 指南后能按“主信息（双优色）vs 警示（高清低舒适色）vs 层级（亮度差）”精准分工。"
+    }
+  ],
+  "applicableBoundaries": [
+    {
+      "dimension": "ambient_illuminance",
+      "detail": "本实验的“户外”照度仅覆盖 1500–2000 lx（相当于多云或阴凉户外），未测试晴天正午直射阳光（10,000–100,000 lx）；因此在极端强光户外场景下，中饱和或彩色前景仍可能被严重冲淡，不能直接外推“室内外无差异（p > 0.05）”结论。",
+      "sourceAnchor": "Sec. IV-D2, p.5; Sec. VII, p.9"
+    },
+    {
+      "dimension": "stimulus_color_luminance",
+      "detail": "主实验测试对象为居中 9 宫格纯色块（评估单一前景色的感知清晰度与舒适度），主动排除了黑、白、灰等无彩色，也未测试细小笔画文本、文字与彩色/白色遮罩的复合配色组合；结论迁移至细字阅读或带底板 UI 时需结合亮度对比度重新验证。",
+      "sourceAnchor": "Sec. IV-D1 & IV-E, p.5; Sec. VII, p.9"
+    },
+    {
+      "dimension": "task_duration_cognitive",
+      "detail": "全部清晰度与舒适度结论均基于主观排序（Modified Borda Count）与 5 分主观评分，未采集客观视敏度（logMAR）、阅读速度或错误率等行为绩效指标，主观“觉得清晰”与客观短文本识读准确率可能存在偏差。",
+      "sourceAnchor": "Sec. IV-F, p.5; Sec. VII, p.9"
+    },
+    {
+      "dimension": "device_optics",
+      "detail": "虽然 Xreal Air（Birdbath 光学）与 HoloLens 2（光波导）在总体色相评分上无显著差异，但实验将刺激严格限制在中央视野以规避周边色散与视网膜离心率衰减；未报告两台设备的实测入眼峰值亮度与光学透光率，且未系统量化不同衍射光波导的彩虹纹或色散差异。",
+      "sourceAnchor": "Sec. IV-B3, p.4; Sec. IV-C, p.5; Sec. VII, p.9"
+    },
+    {
+      "dimension": "user_population",
+      "detail": "主实验样本为 30 名年轻正常色觉人群（平均 22.9 岁），排除了色盲/色弱及中老年用户，且未考察跨文化色彩偏好差异，面对全年龄段与无障碍产品场景需额外校验。",
+      "sourceAnchor": "Sec. IV-A, p.4; Sec. VII, p.9"
+    }
+  ],
+  "enterpriseImplications": [
+    {
+      "content": "将智能眼镜常规信息主色从单一绿色（H135）安全扩展至黄绿（H75）与青色（H180），并统一采用 90% 左右的 HSB 亮度作为默认清晰-舒适平衡基线，严禁使用亮度低于 60% 的暗淡前景色。",
+      "sourceType": "paper_explicit",
+      "sourceAnchor": "Sec. V-B3 & V-C, p.7, Fig.8",
+      "a4Relevance": "直接回应 A4 RQ2（字色选择）：为绿字之外的备选安全字色提供实证色卡，并解释为何暗色字在无调光 OST 眼镜上会失效。"
+    },
+    {
+      "content": "按“功能语义”拆分选色策略：常规持久信息选用“高清+高舒适”色（H75/H135/H180，高饱和区间（黄绿 H75/H135 约 80%–90%，青色 H180 依设备参考 Fig.8））；瞬时高优警报（如低电量、危险提醒）可刻意选用“高清+低舒适”的洋红/红紫（H315/H345）以制造注意警觉，但避免用于长时阅读文本。",
+      "sourceType": "paper_explicit",
+      "sourceAnchor": "Sec. V-C, p.7; Sec. VI-C, p.9",
+      "a4Relevance": "支撑 A4 区分日常短消息阅读与紧急提醒的配色规范，避免将高刺激红/紫用于常规通知引发视疲劳。"
+    },
+    {
+      "content": "若品牌或业务必须使用蓝色/蓝紫色（H240/H270），切忌直接输出 100% 满饱和纯蓝（易刺眼重影且清晰度垫底），应主动降低饱和度至 60%–70%（原文实测室内约 80%、户外约 50%），通过混入白光提高整体明度来改善辨识。",
+      "sourceType": "paper_explicit",
+      "sourceAnchor": "Sec. V-B1 & V-B2, pp.6–7, Fig.4 & Fig.8",
+      "a4Relevance": "直击 A4 Pilot 1 中“纯蓝字无遮罩最难读、加浅底板或提高亮度后改善”的核心痛点，为蓝字降饱和补偿提供直接依据。"
+    },
+    {
+      "content": "在设计强光户外（>10,000 lx）或密集文字背景上的短文本阅读界面时，不应仅凭本文色卡单靠前景色相解决识读，而应将“高亮度中波段色相（H75/H135/H180）+ 适度半透明底板/遮罩或硬件调光”联合验证，并补充客观识读准确率测试。",
+      "sourceType": "careful_extrapolation",
+      "sourceAnchor": "Sec. IV-D2, p.5; Sec. VII, p.9",
+      "a4Relevance": "衔接 A4 RQ3 与 RQ4：指明本文 1500–2000 lx 纯色块实验与 A4 晴天水泥地/密排文档短文本场景的边界差异。"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig8_color_guidelines",
+      "tier": "A_original_crop",
+      "src": "./figures/NN5AYY2M/fig8_color_guidelines.png",
+      "caption": "Fig. 8：面向 Xreal Air（Birdbath）与 HoloLens 2（光波导）的 OHMD 快速配色指南色卡（按混合/室内/户外分组，标明清晰区、舒适区与禁用色）",
+      "sourceAnchor": "Fig.8, p.9 (p.10245)",
+      "oneLineRead": "每行代表 1 个色相，正中为 B100/S100，向左降亮度（至 20%）、向右降饱和度（至 20%）；实线框为最清晰区间，虚线框为最舒适区间，短横线标记“避免使用”。",
+      "boundaryNote": "原文高分辨原图截取（288 DPI）；适用于室内 250–300 lx 与户外 1500–2000 lx 中央视野纯色块，未含晴天正午强直射光及细字文本叠加测试。"
+    },
+    {
+      "id": "fig4_clarity_comfort_curves",
+      "tier": "A_original_crop",
+      "src": "./figures/NN5AYY2M/fig4_clarity_comfort_curves.png",
+      "caption": "Fig. 4：4 个代表色相（H60、H75、H195、H240）在不同饱和度与亮度下的清晰度（实线）与舒适度（虚线）Borda 得分曲线",
+      "sourceAnchor": "Fig.4, p.6 (p.10242)",
+      "oneLineRead": "直观展现清晰度峰值（黄星）与舒适度峰值（灰菱）的错位，以及蓝光 H240 在 100% 饱和度断崖下跌、所有色相在亮度 <60% 归零的共性规律。",
+      "boundaryNote": "原文高分辨原图截取（288 DPI）；正文展示 12 色相中的 4 个典型色相，其余 8 个色相在原文在线附录 Fig.9 中提供。"
+    }
+  ],
+  "compareEligible": true,
+  "experiments": [
+    {
+      "expId": "exp1",
+      "expLabel": "Exp 1: 216 色块跨设备与室内外清晰度/舒适度实证评估（N=30）",
+      "summary": "30 名正常色觉被试佩戴 Xreal Air 与 HoloLens 2，在室内（250–300 lx）与户外（1500–2000 lx）受控/自然背景下对 12 色相 × 18 档饱和度/亮度共 216 个色块进行清晰度与舒适度排序及 5 分评分。",
+      "core10": {
+        "deviceAndOptics": {
+          "status": "reported",
+          "value": "Xreal Air（Birdbath 光学）与 Microsoft HoloLens 2（衍射光波导）；辅以 iPad 切图控制与 SpyderX Pro 校色的 Apple 14 英寸 Retina XDR 显示器（P3-1600 nits, 3024×1964, 关闭 True Tone）作色觉基线校准",
+          "sourceAnchor": "Sec. IV-C, p.5"
+        },
+        "sampleSizeAndDemographics": {
+          "status": "reported",
+          "value": "N = 30（12 女 18 男，年龄 M = 22.9, SD = 3.4 岁；17 名有 OHMD 使用经验，13 名新手；全部确认无色盲/色觉缺陷）",
+          "sourceAnchor": "Sec. IV-A, p.4"
+        },
+        "experimentalDesign": {
+          "status": "reported",
+          "value": "被试内重复测量设计（两台设备测试间隔 1 周，先测 Xreal Air、1 周后测 HoloLens 2）",
+          "sourceAnchor": "Sec. IV-D & IV-F, p.5"
+        },
+        "independentVariables": {
+          "status": "reported",
+          "value": "设备（2：Xreal Air / HoloLens 2）× 环境场景（4：室内白墙 / 室内自然办公 / 户外白背景 / 户外真实自然背景）× 色彩刺激（12 色相：30, 45, 60, 75, 135, 180, 195, 240, 270, 285, 315, 345 × [9 档饱和度 100%–20% + 9 档亮度 100%–20%]，共 216 色）",
+          "sourceAnchor": "Sec. IV-B2 & IV-D, pp.4–5"
+        },
+        "dependentVariables": {
+          "status": "reported",
+          "value": "主观视觉清晰度（含对比敏感度、边缘锐度、色相可辨性）与主观视觉舒适度（含疲劳、眩光、对焦轻松度）；通过 9 宫格排序计算修正 Borda 得分 + 12 色相 5 分 Likert 评分",
+          "sourceAnchor": "Sec. IV-E, IV-F, p.5; Sec. V-A, p.6"
+        },
+        "stimulusSpec": {
+          "status": "reported",
+          "value": "HSB（HSV）色彩模式下的中央 9 宫格纯色块（步长 10%，排除黑/白/灰无彩色）；评分任务中 12 色相固定于 S=100%、B=100%",
+          "sourceAnchor": "Sec. IV-B1, IV-B3, p.4; Sec. IV-D1, IV-E, IV-F, p.5"
+        },
+        "backgroundCondition": {
+          "status": "reported",
+          "value": "4 种真实背景：室内均匀白墙、室内自然办公环境、户外受控白色背景板、户外动态真实自然环境",
+          "sourceAnchor": "Sec. IV-D2, p.5, Fig.3"
+        },
+        "ambientIlluminance": {
+          "status": "reported",
+          "value": "室内标准办公室 250–300 lx；户外环境 1500–2000 lx（预实验选色在室内 350–500 lx 下完成）",
+          "sourceAnchor": "Sec. IV-B2, p.4; Sec. IV-D2, p.5"
+        },
+        "taskAndMotionState": {
+          "status": "reported",
+          "value": "静止坐姿观看中央 9 宫格色块并完成清晰/舒适排序与 5 分评分（户外自然背景包含动态环境元素，属动静混合背景）",
+          "sourceAnchor": "Sec. IV-D2 & IV-F, p.5, Fig.3"
+        },
+        "keyQuantitativeResult": {
+          "status": "reported",
+          "value": "亮度 <60% 几乎不可见，90% 为清晰-舒适最优平衡；双优色相 H135（清晰 4.83/舒适 4.67）、H180（4.60/4.60）、H75（4.47/4.23）；垫底色相 H240（1.53/1.50）、H270（2.20/1.93）；中波段 H30–H135 宜 80%–90% 饱和，短波 H240/270/285/315 宜 50%–80%（推荐 60%–70%）；设备间与室内外间色相总评分无显著差异（p > 0.05）",
+          "sourceAnchor": "Sec. V-B to V-D, pp.6–8, Fig.4–7"
+        }
+      },
+      "deep12": {
+        "displayPeakLuminanceAndCalibration": {
+          "status": "reported",
+          "value": "未报告两款 OHMD 的实测入眼峰值亮度与光学透光率；通过 SpyderX Pro 校色后的 Apple Retina XDR 1600 nit 屏进行 4 选 1 感知基线校准（干扰项 ±20 HSB 单位），所有被试 100% 匹配通过",
+          "sourceAnchor": "Sec. IV-B3, p.4; Sec. IV-C, p.5"
+        },
+        "virtualFocalDistance": {
+          "status": "not_reported",
+          "value": null,
+          "sourceAnchor": "原文未报告两台 OHMD 的虚像焦平面距离及人眼至真实背景墙的精确视距"
+        },
+        "colorSpaceAndContrastFormula": {
+          "status": "reported",
+          "value": "实验操纵采用 HSB（HSV）色彩空间（贴合 Figma/Unity/Adobe 设计流），机制分析时映射至 CIE xy 色度图（中波段集中于 560–590 nm）；未使用迈克尔逊/韦伯亮度对比度公式进行定量建模",
+          "sourceAnchor": "Sec. IV-B1, p.4; Sec. V-B1, p.6, Fig.5"
+        },
+        "alphaBlendingOrMaskSpec": {
+          "status": "not_applicable",
+          "value": null,
+          "sourceAnchor": "本实验评测单层纯色块本身，未设置文字底板遮罩、描边或 Alpha 透明度调节"
+        },
+        "viewingAngleAndEccentricity": {
+          "status": "reported",
+          "value": "预实验比较集中式、象限分隔与周边环形三种布局后，主实验全部采用中央视野集中式 9 宫格排布以最小化偏心失真与跨刺激干扰；未报告单个色块的精确视角角分数值",
+          "sourceAnchor": "Sec. IV-B3, p.4, Fig.2(b)"
+        },
+        "exposureDurationAndPacing": {
+          "status": "reported",
+          "value": "校准阶段每色看 5–10 s；排序任务每组色块后闭眼休息 30 s；评分任务每色相展示 5 s；单设备会话 2–2.5 h，两设备间隔 1 周，总计 4.5–5 h/人",
+          "sourceAnchor": "Sec. IV-B3, p.4; Sec. IV-F, p.5"
+        },
+        "controlVariablesAndRandomization": {
+          "status": "reported",
+          "value": "准备 3 套不同的 9 宫格空间打乱布局并随机分配给被试以抑制中心偏差；两台设备间隔 1 周减弱记忆/学习效应；严格筛选排除色觉缺陷；但设备顺序固定为先 Xreal 后 HoloLens 2",
+          "sourceAnchor": "Sec. IV-A, p.4; Sec. IV-D1 & IV-F, p.5"
+        },
+        "realWorldInterferenceMetric": {
+          "status": "not_applicable",
+          "value": null,
+          "sourceAnchor": "未设置现实目标辨认、情境意识或现实观察干扰感指标"
+        },
+        "visualFatigueAndComfortMetric": {
+          "status": "reported",
+          "value": "采用自定视觉舒适度排序（修正 Borda 计数）与 5 分 Likert 评分（指导语包含视觉疲劳、眩光与对焦困难感受），未采用 SSQ 或 CISS 标准化视疲劳量表",
+          "sourceAnchor": "Sec. IV-E & IV-F, p.5; Sec. V-A, p.6"
+        },
+        "statisticalMethodAndEffectSize": {
+          "status": "reported",
+          "value": "修正 Borda 计数 + 主成分因子分析（KMO = 0.863, Bartlett p < 0.001, 累计方差 83.55%, Cronbach α = 0.841）+ MANOVA（清晰度与舒适度均 p < 0.001）+ Tukey HSD 事后检验（66 对比较报告均值差与校正 p 值）；未报告偏 η² 等标准化效应量",
+          "sourceAnchor": "Sec. V-A, V-C & V-D, pp.6–8, Fig.7"
+        },
+        "ecologicalValidityAndLimitations": {
+          "status": "reported",
+          "value": "未测试晴天直射强光（户外仅 1500–2000 lx）、复杂多色文字/底板组合与移动步行状态；纯主观评分缺乏客观阅读绩效验证；样本限于年轻正常色觉人群；未量化不同光学模组的色散差异",
+          "sourceAnchor": "Sec. VII, p.9"
+        },
+        "a4DirectBenchmarkMapping": {
+          "status": "reported",
+          "value": "直接支撑 A4 RQ2/RQ3：高度印证 A4 Pilot 1 中“绿字稳健、纯蓝字无补偿最差”的规律，并提供降蓝饱和度（50%–80%）与保持高亮度（90%）的新优化方向；但本文未测细笔画短文本、白色遮罩叠加及正午强光水泥地，A4 正式实验恰好补齐这些关键缺口",
+          "sourceAnchor": "Sec. IV-D & V-B–V-C, pp.5–8; 对照 A4 Pilot 1 19 组合"
+        }
+      }
+    },
+    {
+      "expId": "exp2",
+      "expLabel": "Exp 2: 设计师色卡工作坊验证（N=12）",
+      "summary": "12 名设计背景参与者在社交、地图导航、音乐播放器三类 AR 界面中经历“无指南独立设计→实机体验→学习色卡→修订设计”五阶段流程，验证 Fig.8 色卡在实际工作流中的可用性。",
+      "core10": {
+        "deviceAndOptics": {
+          "status": "reported",
+          "value": "采用与主实验相同的 OHMD 实机（Xreal Air / HoloLens 2 语境）在室内外环境中检验桌面稿与实际佩戴显示差异",
+          "sourceAnchor": "Sec. VI-B, p.8"
+        },
+        "sampleSizeAndDemographics": {
+          "status": "reported",
+          "value": "N = 12（8 女 4 男，年龄 M = 26.5, SD = 1.71, 范围 24–29 岁；10 名设计类硕博生 + 2 名业界资深 UI/UX 设计师；9 人用过 OHMD，仅 2 人有 OHMD 设计经验，10 人精通 2D 设计工具）",
+          "sourceAnchor": "Sec. VI-A, p.8"
+        },
+        "experimentalDesign": {
+          "status": "reported",
+          "value": "五阶段定性设计工作坊（前后对照修订：独立设计 → 实机 Demo 体验 → 培训与指南导入 → 设计修订 → 展示讨论）",
+          "sourceAnchor": "Sec. VI-B, p.8"
+        },
+        "independentVariables": {
+          "status": "reported",
+          "value": "有无使用本文 Fig.8 OHMD 色彩设计指南（前后修订对比），覆盖 3 类典型 AR 多任务场景（社交媒体、地图导航、音乐播放器）",
+          "sourceAnchor": "Sec. VI-B, p.8"
+        },
+        "dependentVariables": {
+          "status": "reported",
+          "value": "设计师修订前后的界面配色方案、语义表达丰富度、信息层级清晰度以及定性反馈洞察（无量化打分检验）",
+          "sourceAnchor": "Sec. VI-B & VI-C, pp.8–9"
+        },
+        "stimulusSpec": {
+          "status": "reported",
+          "value": "社交媒体、地图导航与音乐播放器三类完整 AR 应用界面原型（含图标、路线、低电量警报、页面状态等）",
+          "sourceAnchor": "Sec. VI-B & VI-C, pp.8–9"
+        },
+        "backgroundCondition": {
+          "status": "reported",
+          "value": "室内与户外真实使用环境（用于实机检验原型可见度与语义效果）",
+          "sourceAnchor": "Sec. VI-B, p.8"
+        },
+        "ambientIlluminance": {
+          "status": "not_reported",
+          "value": null,
+          "sourceAnchor": "Sec. VI 未报告工作坊室内外体验阶段的实测照度值"
+        },
+        "taskAndMotionState": {
+          "status": "reported",
+          "value": "针对步行或休闲多任务 AR 应用进行 UI 设计与室内外实机评估（工作坊演示体验阶段，未报告受控步行测速）",
+          "sourceAnchor": "Sec. VI-B, p.8"
+        },
+        "keyQuantitativeResult": {
+          "status": "reported",
+          "value": "定性验证三大设计价值：① 利用高清低舒适的 H315 做低电量等醒目警报；② 扩展多色色盘提升地图地标与音乐风格语义区分；③ 借亮度与色差明确信息层级并消除桌面白底误区",
+          "sourceAnchor": "Sec. VI-C, pp.8–9"
+        }
+      },
+      "deep12": {
+        "displayPeakLuminanceAndCalibration": {
+          "status": "not_reported",
+          "value": null,
+          "sourceAnchor": "Sec. VI 工作坊未报告单独测光或校色参数"
+        },
+        "virtualFocalDistance": {
+          "status": "not_reported",
+          "value": null,
+          "sourceAnchor": "Sec. VI 未报告虚像焦距"
+        },
+        "colorSpaceAndContrastFormula": {
+          "status": "reported",
+          "value": "直接使用 Fig.8 的 HSB 结构化色卡网格指导配色与亮度梯度设计",
+          "sourceAnchor": "Sec. V-E, p.8; Sec. VI-B, p.8; Fig.8, p.9"
+        },
+        "alphaBlendingOrMaskSpec": {
+          "status": "not_reported",
+          "value": null,
+          "sourceAnchor": "工作坊提到无指南时设计师误用传统白底导致问题，但未系统规定或测量遮罩 Alpha 参数"
+        },
+        "viewingAngleAndEccentricity": {
+          "status": "not_reported",
+          "value": null,
+          "sourceAnchor": "工作坊未限定或测量界面元素视角与离心率"
+        },
+        "exposureDurationAndPacing": {
+          "status": "reported",
+          "value": "独立设计 30–45 min + Demo 体验 10 min + 培训 15 min + 修订 30–45 min + 展示讨论 20 min（总计约 105–135 min）",
+          "sourceAnchor": "Sec. VI-B, p.8"
+        },
+        "controlVariablesAndRandomization": {
+          "status": "not_applicable",
+          "value": null,
+          "sourceAnchor": "定性单组前后修订工作坊，未设随机对照组"
+        },
+        "realWorldInterferenceMetric": {
+          "status": "not_reported",
+          "value": null,
+          "sourceAnchor": "仅提及高饱和 H315 低电量提示未打断主任务（主观报告），无量化现实干扰指标"
+        },
+        "visualFatigueAndComfortMetric": {
+          "status": "not_reported",
+          "value": null,
+          "sourceAnchor": "工作坊未采集量化视疲劳或舒适度量表"
+        },
+        "statisticalMethodAndEffectSize": {
+          "status": "not_applicable",
+          "value": null,
+          "sourceAnchor": "纯定性案例与设计师访谈归纳，无推断统计检验"
+        },
+        "ecologicalValidityAndLimitations": {
+          "status": "reported",
+          "value": "样本仅 12 名年轻设计师（多为高校硕博生），为单组前后对比且缺乏独立终端用户的客观绩效盲测；但提供了从桌面 UI 迁移到智能眼镜的真实工程痛点洞察",
+          "sourceAnchor": "Sec. VI-A, p.8; Sec. VII, p.9"
+        },
+        "a4DirectBenchmarkMapping": {
+          "status": "reported",
+          "value": "为 A4 输出《企业智能眼镜视觉设计规范》提供落地范式：说明企业级规范应按“色卡 + 清晰/舒适/禁用边界 + 警报与主信息语义分工”呈现，才能被一线设计师真正用起来",
+          "sourceAnchor": "Sec. VI-C, pp.8–9, Fig.8"
+        }
+      }
+    }
+  ],
+  "nonEmpiricalCompareCard": null
+}

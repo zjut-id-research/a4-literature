@@ -1,0 +1,168 @@
+import { useEffect, useRef, useState } from 'react';
+import { ArrowDown, ArrowRight, ArrowUp, Check, Info, Plus, X } from 'lucide-react';
+import { papersByKey } from '../dataLoader';
+import { quickTakeaways } from '../editorial';
+import { buildHashUrl, useApp } from '../state/AppContext';
+import { CategoryBadge } from './Badges';
+import { FigurePreview } from './FigurePreview';
+import { HighlightedText } from './HighlightedText';
+import { Lightbox } from './Lightbox';
+import { PdfDownloadButton } from './PdfDownloadButton';
+
+export function QuickPeekDrawer() {
+  const { route, quickPeekKey, quickPeekKeys, setQuickPeekKey, compareKeys, toggleCompareKey } = useApp();
+  const dialog = useRef<HTMLDialogElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
+  const scrollBody = useRef<HTMLDivElement>(null);
+  const [lightbox, setLightbox] = useState<number | null>(null);
+  const paper = quickPeekKey ? papersByKey.get(quickPeekKey) : undefined;
+  const opened = Boolean(paper);
+
+  useEffect(() => {
+    const element = dialog.current;
+    if (!opened || !element) return;
+    element.showModal();
+    closeButton.current?.focus({ preventScroll: true });
+    return () => element.close();
+  }, [opened]);
+
+  useEffect(() => {
+    setLightbox(null);
+    scrollBody.current?.scrollTo(0, 0);
+  }, [quickPeekKey]);
+
+  if (!paper) return null;
+
+  const current = quickPeekKeys.indexOf(paper.zoteroKey);
+  const previous = current > 0 ? quickPeekKeys[current - 1] : null;
+  const next = current >= 0 ? quickPeekKeys[current + 1] : null;
+  const figureIndex = paper.figures.findIndex((figure) => Boolean(figure.src));
+  const previewIndex = figureIndex >= 0 ? figureIndex : 0;
+  const figure = paper.figures[previewIndex];
+  const takeaways = quickTakeaways(paper);
+  const boundary = paper.applicableBoundaries[0]?.detail;
+  const inCompare = compareKeys.includes(paper.zoteroKey);
+
+  return (
+    <dialog
+      ref={dialog}
+      className="peek-drawer"
+      aria-labelledby="peek-title"
+      onClose={(event) => {
+        if (!event.currentTarget.open) setQuickPeekKey(null);
+      }}
+      onCancel={(event) => {
+        event.preventDefault();
+        if (lightbox !== null) setLightbox(null);
+        else setQuickPeekKey(null);
+      }}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) setQuickPeekKey(null);
+      }}
+      onKeyDown={(event) => {
+        const direction = event.key === 'ArrowUp' ? previous : event.key === 'ArrowDown' ? next : null;
+        if (lightbox === null && direction) {
+          event.preventDefault();
+          setQuickPeekKey(direction);
+        }
+      }}
+    >
+      <div className="peek-layout">
+        <header className="peek-top">
+          <span className="peek-label">文献速览</span>
+          <div className="peek-navigation">
+            {current >= 0 && (
+              <span className="tabular">
+                {current + 1} / {quickPeekKeys.length}
+              </span>
+            )}
+            <button
+              type="button"
+              className="btn btn-icon"
+              disabled={!previous}
+              aria-label="上一篇（上方向键）"
+              onClick={() => previous && setQuickPeekKey(previous)}
+            >
+              <ArrowUp size={16} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              className="btn btn-icon"
+              disabled={!next}
+              aria-label="下一篇（下方向键）"
+              onClick={() => next && setQuickPeekKey(next)}
+            >
+              <ArrowDown size={16} aria-hidden="true" />
+            </button>
+            <button
+              ref={closeButton}
+              type="button"
+              className="btn btn-icon"
+              aria-label="关闭速览"
+              onClick={() => setQuickPeekKey(null)}
+            >
+              <X size={18} aria-hidden="true" />
+            </button>
+          </div>
+        </header>
+        <div className="peek-body" ref={scrollBody}>
+          <div className="meta-line">
+            <CategoryBadge categoryId={paper.categoryId} />
+            <span>
+              {paper.year} · {paper.itemType === 'preprint' ? '预印本 · ' : ''}
+              {paper.venue}
+            </span>
+          </div>
+          <h2 id="peek-title">{paper.titleZh}</h2>
+          {paper.titleZh !== paper.title && <p className="english-title">{paper.title}</p>}
+          {takeaways.length > 0 ? (
+            <ul className="quick-takeaways">
+              {takeaways.map((bullet) => (
+                <li key={bullet}>
+                  <HighlightedText text={bullet} limit={2} />
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="muted">本篇可下载原文，查阅研究方法与结论。</p>
+          )}
+          {figure && <FigurePreview figure={figure} open={() => setLightbox(previewIndex)} eager />}
+          {boundary && (
+            <p className="boundary-alert" title={boundary}>
+              <Info size={15} aria-hidden="true" />
+              <span>{boundary}</span>
+            </p>
+          )}
+        </div>
+        <footer className="peek-footer">
+          <a
+            href={buildHashUrl('paper', {
+              paperKey: paper.zoteroKey,
+              params: {
+                back: route.page === 'library' && route.params.size > 0 ? window.location.hash : undefined,
+              },
+            })}
+            className="btn btn-primary"
+          >
+            {paper.oneLineTakeaway ? '进入详读' : '条目详情'} <ArrowRight size={16} aria-hidden="true" />
+          </a>
+          <PdfDownloadButton key={paper.zoteroKey} paper={paper} />
+          {paper.experiments.length > 0 && (
+            <button
+              type="button"
+              className="btn"
+              aria-pressed={inCompare}
+              onClick={() => toggleCompareKey(paper.zoteroKey)}
+            >
+              {inCompare ? <Check size={15} aria-hidden="true" /> : <Plus size={15} aria-hidden="true" />}
+              {inCompare ? '已加入对比' : '加入对比'}
+            </button>
+          )}
+        </footer>
+      </div>
+      {lightbox !== null && (
+        <Lightbox figures={paper.figures} initialIndex={lightbox} onClose={() => setLightbox(null)} />
+      )}
+    </dialog>
+  );
+}

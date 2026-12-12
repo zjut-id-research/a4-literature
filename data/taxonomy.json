@@ -1,0 +1,594 @@
+{
+  "categories": [
+    {
+      "id": "1",
+      "slug": "optical-imaging-contrast-color",
+      "name": "光学成像、对比度与色貌建模",
+      "shortName": "光学与对比度",
+      "english": "Optical Imaging, Contrast & Color Appearance Modeling",
+      "oneLineSummary": "解析光学透视的加光原理、对比度度量、色貌偏移与测光标准。",
+      "causalRole": "因果链第 1 环：物理光路叠加与人眼底层感知机理",
+      "description": "揭示光学透视显示的物理加光原理、非线性色貌偏移、对比度度量公式、超阈值感知规律以及光学衰减/眩光和测量标准。",
+      "tags": [
+        {
+          "id": "1.1",
+          "categoryId": "1",
+          "slug": "additive-color-appearance",
+          "name": "加光混合与色貌模型",
+          "shortName": "加光与色貌",
+          "english": "Additive Blending & Color Appearance Models",
+          "oneLineSummary": "研究虚拟光与环境光加性叠加引起的色偏、同时对比与色貌预测。",
+          "definition": "研究虚拟光与透射环境光物理叠加引起的色度漂移、同时对比非线性效应、跨色域体验以及 CIELAB/CAM16 等色貌预测模型。",
+          "boundaryRules": "聚焦基础色彩混合机理、色貌预测模型或纯色块感知实验时归 1.1；若重心在于文本/UI 界面配色方案优选归 3.2；若核心贡献是实时色彩校正渲染算法归 4.2。"
+        },
+        {
+          "id": "1.2",
+          "categoryId": "1",
+          "slug": "luminance-contrast-suprathreshold",
+          "name": "亮度对比度与超阈值感知",
+          "shortName": "对比度感知",
+          "english": "Luminance Contrast & Supra-Threshold Perception",
+          "oneLineSummary": "建立光学透视亮度对比度定义及超阈值对比度的心理物理感知规律。",
+          "definition": "研究面向光学透视的亮度对比度定义（如 OST-迈克尔逊对比度）、阈值与超阈值对比度心理物理感知规律，以及对比度与可读性的定量映射。",
+          "boundaryRules": "核心贡献为对比度公式、超阈值对比感知曲线或亮度反差心理物理建模时归 1.2；若主要考察正负极性/暗黑模式 UI 收益归 3.3。"
+        },
+        {
+          "id": "1.3",
+          "categoryId": "1",
+          "slug": "optical-attenuation-glare-standards",
+          "name": "光学衰减、眩光与测量标准",
+          "shortName": "眩光与测量",
+          "english": "Optical Attenuation, Veiling Glare & Measurement Standards",
+          "oneLineSummary": "揭示镜片光衰与幕状眩光退化机理，提供权威光学对比度测量方法。",
+          "definition": "研究头显镜片透光率衰减、空间相关的幕状眩光（Veiling Glare）画质退化机制，以及 OST-HMD 亮度、对比度与光学性能的标准测光协议。",
+          "boundaryRules": "聚焦光学硬件自身成像缺陷（眩光、光衰）或权威光学计量/测量标准方法（如 FDA/IEC/ISO 相关测光方法）时归 1.3；若以环境照度与调光镜片调节外部强光为主归 2.1。"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "slug": "ambient-lighting-background-spatial",
+      "name": "环境光照、背景干扰与空间冲突",
+      "shortName": "环境与干扰",
+      "english": "Ambient Lighting, Background Clutter & Spatial Conflicts",
+      "oneLineSummary": "量化环境照度、色温、背景杂乱度与空间遮挡冲突对可见性的干扰。",
+      "causalRole": "因果链第 2 环：真实世界环境输入带来的干扰与光学冲突",
+      "description": "刻画外部真实世界中的光照强度与色温变化、背景纹理复杂度与频谱掩蔽、以及三维空间中的立体视差-遮挡冲突如何破坏虚实融合可读性与舒适度。",
+      "tags": [
+        {
+          "id": "2.1",
+          "categoryId": "2",
+          "slug": "ambient-illuminance-cct-dimming",
+          "name": "环境照度、色温与硬件调光",
+          "shortName": "照度与调光",
+          "english": "Ambient Illuminance, Color Temperature & Hardware Dimming",
+          "oneLineSummary": "评估多档环境照度、色温变化及电致调光透光率调控的适应极限。",
+          "definition": "研究从暗室到户外强日照的环境照度变化、相关色温（CCT）差异以及通过电致调光（Dimming）等硬件透光率调控来应对强光冲击的机制与极限。",
+          "boundaryRules": "核心操纵维度为多档环境照度、环境光色温或硬件调光透光率极限时归 2.1；若重点考察调光硬件与暗黑模式 UI 极性的交互协同归 3.3。"
+        },
+        {
+          "id": "2.2",
+          "categoryId": "2",
+          "slug": "background-clutter-masking",
+          "name": "背景纹理、杂乱度与频谱掩蔽",
+          "shortName": "背景杂乱度",
+          "english": "Background Texture, Visual Clutter & Spectral Masking",
+          "oneLineSummary": "量化自然场景纹理、杂乱度与高频字符对前景阅读的频谱掩蔽效应。",
+          "definition": "研究自然场景统计特征、背景视觉杂乱度（Visual Clutter）、空间频率与密集字符纹理如何通过视觉掩蔽削弱前景文本可读性及其量化预测方法。",
+          "boundaryRules": "以背景复杂度指标构建、自然场景纹理统计或纹理背景对可读性的预测建模为核心时归 2.2；若以加软件底板/透明度对抗背景为主归 4.1。"
+        },
+        {
+          "id": "2.3",
+          "categoryId": "2",
+          "slug": "stereopsis-occlusion-spatial",
+          "name": "立体视差、遮挡冲突与空间感知",
+          "shortName": "深度与遮挡",
+          "english": "Stereopsis, Occlusion Conflicts & Spatial Perception",
+          "oneLineSummary": "探讨立体视差与真实遮挡冲突对虚实深度知觉、接触判断与舒适的影响。",
+          "definition": "研究 OST-AR 中立体视差与真实物体遮挡不一致（STOC）引发的深度知觉错乱、表面接触判断偏差与视疲劳代价。",
+          "boundaryRules": "聚焦三维深度线索整合、立体-遮挡冲突或虚实表面接触感知时归 2.3；若聚焦通过软边缘硬件/算法渲染解决遮挡视觉割裂归 4.3。"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "slug": "text-color-polarity-ui-styling",
+      "name": "文字、色彩、极性与界面样式",
+      "shortName": "文字与配色",
+      "english": "Text, Color, Contrast Polarity & UI Styling",
+      "oneLineSummary": "聚焦前景字体排印、界面配色编码与暗黑极性对识读与舒适的影响。",
+      "causalRole": "因果链第 3 环：前景内容自身的视觉样式设计与基础呈现",
+      "description": "面向智能眼镜前端界面设计，研究文字排版描边、界面配色与色码可视化、以及对比极性与暗黑模式对识读效率与视疲劳的直接影响。",
+      "tags": [
+        {
+          "id": "3.1",
+          "categoryId": "3",
+          "slug": "typography-outline-basic-styling",
+          "name": "字体排版、描边与基础样式",
+          "shortName": "字体与描边",
+          "english": "Typography, Outlines & Basic Text Styling",
+          "oneLineSummary": "评估字体、字号、描边与基础底板样式对虚实叠加文本可读性的影响。",
+          "definition": "研究字体类型、字号/视角角分、字重、字符描边（Outline）、阴影、固定底板样式及动态/静态阅读方式对 OST-AR 文本可读性的基础影响。",
+          "boundaryRules": "核心自变量是字体排印参数、描边/阴影/基础文字样式组合评估时归 3.1；若核心考察连续透明度/遮罩不透明度对现实背景或人脸保护的权衡归 4.1。"
+        },
+        {
+          "id": "3.2",
+          "categoryId": "3",
+          "slug": "ui-color-coding-saliency",
+          "name": "界面配色、色彩编码与标签显著性",
+          "shortName": "界面与配色",
+          "english": "UI Color Schemes, Color Coding & Symbology Saliency",
+          "oneLineSummary": "优选面向光学透视的界面配色、符号色码与可视化色彩显著性方案。",
+          "definition": "研究按钮颜色、界面主题配色、彩色符号学（Color Symbology）以及色码数据可视化在光学透视与变化背景下的可辨识度与误读风险。",
+          "boundaryRules": "以 UI 控件颜色、符号配色或色码可视化任务绩效为核心时归 3.2；纯物理/心理物理色貌建模归 1.1。"
+        },
+        {
+          "id": "3.3",
+          "categoryId": "3",
+          "slug": "contrast-polarity-darkmode-dimming",
+          "name": "对比极性、暗黑模式与调光协同",
+          "shortName": "暗黑与极性",
+          "english": "Contrast Polarity, Dark Mode & Dimming Synergy",
+          "oneLineSummary": "对比正负极性与暗黑模式收益，并厘清暗黑界面与分区调光的协同边界。",
+          "definition": "研究正/负对比极性、OST-HMD 暗黑模式（Dark Mode）对视敏度、可读性阈值与视疲劳的收益，以及暗黑模式与电致调光协同作用的边界。",
+          "boundaryRules": "凡以 Dark Mode vs Light Mode 或正负对比极性（含其与调光交互）为核心研究主题的论文归 3.3。"
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "slug": "opacity-masking-occlusion-compensation",
+      "name": "遮罩透明度、遮挡与实时渲染补偿",
+      "shortName": "遮罩与补偿",
+      "english": "Opacity, Masking, Occlusion & Real-Time Compensation",
+      "oneLineSummary": "覆盖透明度遮罩、实时色调映射与视图避让等软硬件视觉补偿手段。",
+      "causalRole": "因果链第 4 环：软件与算法层的动态视觉补偿干预机制",
+      "description": "覆盖从规则型透明度与遮罩调控，到实时色彩校正/色调映射算法，再到眼视角视图避让与感知驱动软边遮挡的完整视觉补偿技术栈。",
+      "tags": [
+        {
+          "id": "4.1",
+          "categoryId": "4",
+          "slug": "opacity-masking-target-protection",
+          "name": "透明度、背景遮罩与关键目标保护",
+          "shortName": "遮罩与透明",
+          "english": "Opacity, Background Masking & Key Target Protection",
+          "oneLineSummary": "权衡背景遮罩与不透明度在提升文字可见度与保护现实目标之间的平衡。",
+          "definition": "研究前景或遮罩不透明度（Opacity/Transparency）调节在“提升前景可见度”与“保护现实关键目标（如人物面部外观、行人道路视线）”之间的最优平衡。",
+          "boundaryRules": "核心自变量为透明度/遮罩不透明度且聚焦虚实兼顾或特定真实目标保护（如人脸外观、行人安全自适应透明 UI）时归 4.1；若核心因变量是驾驶/步行中的非注意盲视（IB）与整体情境意识（SA）归 5.1。"
+        },
+        {
+          "id": "4.2",
+          "categoryId": "4",
+          "slug": "realtime-color-tone-mapping",
+          "name": "实时色彩校正与色调映射算法",
+          "shortName": "校色与映射",
+          "english": "Real-Time Color Correction & Tone Mapping Algorithms",
+          "oneLineSummary": "利用实时色彩校正与感知色调映射算法，主动抵消加光引起的发灰与色偏。",
+          "definition": "提出并评估面向 OST-HMD 的实时色彩补偿渲染、对比度增强着色器与感知优化色调映射算法（如 AROMA），主动抵消加光混合导致的色偏与发灰。",
+          "boundaryRules": "核心贡献为实时图形渲染管线、色彩补偿或色调映射算法时归 4.2，通常可次标 1.1 或 1.2。"
+        },
+        {
+          "id": "4.3",
+          "categoryId": "4",
+          "slug": "view-management-soft-occlusion",
+          "name": "视图管理与感知软边遮挡",
+          "shortName": "软边与排布",
+          "english": "View Management & Perception-Driven Soft-Edge Occlusion",
+          "oneLineSummary": "通过眼视角自动避让杂乱区与感知软边遮挡，缓解背景干扰与边界割裂。",
+          "definition": "研究眼视角视图管理（Eye-Perspective View Management）自动避让杂乱背景，以及感知驱动的软边缘光学遮挡（Soft-Edge Occlusion）消除生硬边界与冲突。",
+          "boundaryRules": "核心贡献为空间位置自动避让算法或感知驱动软边遮挡系统时归 4.3。"
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "slug": "realworld-awareness-attention-eval",
+      "name": "现实感知、注意代价与评测工具",
+      "shortName": "安全与评测",
+      "english": "Real-World Awareness, Attention Costs & Evaluation Tools",
+      "oneLineSummary": "评估叠加信息引发的现实注意代价，并汇总可复用的评测基准与工具。",
+      "causalRole": "因果链第 5 环：高层人因安全代价与科学评测体系",
+      "description": "从更高层级的认知安全与研究方法论视角，评估 AR 信息叠加对现实情境意识与非注意盲视的影响，并沉淀可复用的评测范式、基准数据集与仿真原型工具。",
+      "tags": [
+        {
+          "id": "5.1",
+          "categoryId": "5",
+          "slug": "realworld-awareness-ib-layout",
+          "name": "现实感知、非注意盲视与布局权衡",
+          "shortName": "注意与布局",
+          "english": "Real-World Awareness, Inattentional Blindness & Layout Trade-offs",
+          "oneLineSummary": "衡量叠加布局与透明度对非注意盲视、情境意识与移动安全的认知代价。",
+          "definition": "研究 AR/HUD 叠加内容的布局位置、动效与透明度在行走、驾驶或双任务场景中对现实目标漏检、非注意盲视（IB）和情境意识（SA）的代价权衡。",
+          "boundaryRules": "核心因变量聚焦真实环境安全、突发事件漏检（IB）、情境意识（SA）或移动双任务布局安全权衡时主标归 5.1，次标可归 4.1 或 3.1。"
+        },
+        {
+          "id": "5.2",
+          "categoryId": "5",
+          "slug": "eval-paradigms-benchmarks-tools",
+          "name": "评测范式、基准数据集与原型工具",
+          "shortName": "基准与原型",
+          "english": "Evaluation Paradigms, Benchmark Datasets & Prototyping Tools",
+          "oneLineSummary": "沉淀光学透视视觉感知综述、标准化评测范式、开源数据集与原型工具。",
+          "definition": "提供系统性的 OST-AR 视知觉/可读性领域综述、实验评测方法论框架、公开背景/测试数据集，以及用于低成本可控评测的模拟或原型工具链。",
+          "boundaryRules": "以系统综述、评测范式建立、公开基准数据集或模拟/原型工具为核心产出的论文归 5.2。"
+        }
+      ]
+    }
+  ],
+  "facets": {
+    "archetype": [
+      {
+        "id": "empirical",
+        "label": "实证人因与感知实验"
+      },
+      {
+        "id": "model_standard",
+        "label": "光学建模与测量标准"
+      },
+      {
+        "id": "algorithm_system",
+        "label": "实时算法与交互系统"
+      },
+      {
+        "id": "review",
+        "label": "系统综述与设计指南"
+      },
+      {
+        "id": "dataset_tool",
+        "label": "基准数据集与评测工具"
+      }
+    ],
+    "priority": [
+      {
+        "id": "P0",
+        "label": "P0 核心必读",
+        "description": "直接支撑 A4 RQ1–RQ4 实验设计、底层机制解释或核心横向对比基线"
+      },
+      {
+        "id": "P1",
+        "label": "P1 重要参考",
+        "description": "高度相关于特定背景、光照、视觉补偿方案或安全代价评估"
+      },
+      {
+        "id": "P2",
+        "label": "P2 延伸拓展",
+        "description": "外围机理、相邻产品形态或方法论补充参考"
+      }
+    ],
+    "rqMapping": [
+      {
+        "id": "RQ1",
+        "label": "RQ1 默认显示识读边界"
+      },
+      {
+        "id": "RQ2",
+        "label": "RQ2 字色与遮罩作用"
+      },
+      {
+        "id": "RQ3",
+        "label": "RQ3 背景对补偿效果的影响"
+      },
+      {
+        "id": "RQ4",
+        "label": "RQ4 视觉通道极限"
+      },
+      {
+        "id": "extension",
+        "label": "外延机理与方法支撑"
+      }
+    ],
+    "deviceType": [
+      {
+        "id": "ost_hmd",
+        "label": "OST-HMD / 智能眼镜"
+      },
+      {
+        "id": "ar_hud",
+        "label": "车载 AR-HUD"
+      },
+      {
+        "id": "haploscope_bench",
+        "label": "双眼分视仪 / 光学台架"
+      },
+      {
+        "id": "vst_or_simulated_ost",
+        "label": "VST 或屏幕模拟 OST"
+      },
+      {
+        "id": "mobile_ar",
+        "label": "手持移动 AR"
+      },
+      {
+        "id": "theoretical_or_na",
+        "label": "理论/综述/不限设备"
+      }
+    ],
+    "stimulusType": [
+      {
+        "id": "short_text_reading",
+        "label": "短文本 / 阅读 / 视标字符"
+      },
+      {
+        "id": "icons_symbology_ui",
+        "label": "图标 / 符号 / 按钮 UI"
+      },
+      {
+        "id": "color_patches_charts",
+        "label": "色块 / 色码图表"
+      },
+      {
+        "id": "3d_objects_graphics",
+        "label": "3D 虚拟物体 / 导航图形"
+      },
+      {
+        "id": "none_or_general",
+        "label": "通用 / 无单一刺激"
+      }
+    ],
+    "backgroundType": [
+      {
+        "id": "uniform_solid",
+        "label": "纯色 / 均匀亮暗背景"
+      },
+      {
+        "id": "textured_cluttered",
+        "label": "复杂纹理 / 高频杂乱背景"
+      },
+      {
+        "id": "dense_text_ui",
+        "label": "密集字符 / 屏幕文档"
+      },
+      {
+        "id": "real_indoor_outdoor",
+        "label": "真实室内 / 户外实景"
+      },
+      {
+        "id": "human_face_social",
+        "label": "人物面部 / 社交目标"
+      },
+      {
+        "id": "driving_walking_scene",
+        "label": "驾驶 / 步行动态场景"
+      },
+      {
+        "id": "na",
+        "label": "不适用"
+      }
+    ],
+    "lightingCondition": [
+      {
+        "id": "dark_dim",
+        "label": "暗室 / 低照度 (<50 lux)"
+      },
+      {
+        "id": "indoor_office",
+        "label": "室内办公 (50–1,000 lux)"
+      },
+      {
+        "id": "bright_outdoor",
+        "label": "高亮 / 户外强光 (>1,000 lux)"
+      },
+      {
+        "id": "multi_level_controlled",
+        "label": "多档受控照度梯度"
+      },
+      {
+        "id": "not_reported_or_na",
+        "label": "未报告 / 不适用"
+      }
+    ],
+    "motionState": [
+      {
+        "id": "static",
+        "label": "纯静止（人静 + 背景静）"
+      },
+      {
+        "id": "dynamic_background",
+        "label": "人静 + 动态背景/驾驶模拟"
+      },
+      {
+        "id": "walking_head_motion",
+        "label": "步行 / 主动转头 / 移动"
+      },
+      {
+        "id": "mixed",
+        "label": "动静混合条件"
+      },
+      {
+        "id": "na",
+        "label": "不适用"
+      }
+    ],
+    "compensationMechanism": [
+      {
+        "id": "text_color_chrominance",
+        "label": "字色 / 前景色度"
+      },
+      {
+        "id": "contrast_polarity_dark_mode",
+        "label": "对比极性 / 暗黑模式"
+      },
+      {
+        "id": "billboard_mask_outline",
+        "label": "底板 / 遮罩 / 描边阴影"
+      },
+      {
+        "id": "opacity_transparency",
+        "label": "不透明度 / 透明度调节"
+      },
+      {
+        "id": "optical_dimming_occlusion",
+        "label": "电致调光 / 光学遮挡"
+      },
+      {
+        "id": "tone_color_mapping_algo",
+        "label": "色调映射 / 色彩增强算法"
+      },
+      {
+        "id": "view_placement_layout",
+        "label": "视图管理 / 排印布局"
+      },
+      {
+        "id": "none_diagnostic_only",
+        "label": "纯基线测量 / 无补偿干预"
+      }
+    ],
+    "relatedVersionRelations": [
+      {
+        "id": "thesis_full",
+        "label": "完整学位论文"
+      },
+      {
+        "id": "chapter_paper",
+        "label": "学位论文分章发表"
+      },
+      {
+        "id": "conference_origin",
+        "label": "会议原始版"
+      },
+      {
+        "id": "journal_extension",
+        "label": "期刊扩展版"
+      },
+      {
+        "id": "journal_paper",
+        "label": "配套期刊论文"
+      },
+      {
+        "id": "predecessor",
+        "label": "前序研究"
+      },
+      {
+        "id": "follow_up",
+        "label": "后续跟进研究"
+      },
+      {
+        "id": "same_lab_series",
+        "label": "同课题组系列研究"
+      }
+    ]
+  },
+  "compareDimensionCatalog": {
+    "core10": [
+      {
+        "key": "deviceAndOptics",
+        "label": "显示设备与光学方案"
+      },
+      {
+        "key": "sampleSizeAndDemographics",
+        "label": "样本量与人群特征"
+      },
+      {
+        "key": "experimentalDesign",
+        "label": "实验设计类型"
+      },
+      {
+        "key": "independentVariables",
+        "label": "核心自变量与水平"
+      },
+      {
+        "key": "dependentVariables",
+        "label": "核心因变量与测量指标"
+      },
+      {
+        "key": "stimulusSpec",
+        "label": "前景刺激规格"
+      },
+      {
+        "key": "backgroundCondition",
+        "label": "背景条件类型"
+      },
+      {
+        "key": "ambientIlluminance",
+        "label": "环境照度与背景亮度"
+      },
+      {
+        "key": "taskAndMotionState",
+        "label": "实验任务与动静状态"
+      },
+      {
+        "key": "keyQuantitativeResult",
+        "label": "核心量化结果与效应"
+      }
+    ],
+    "deep12": [
+      {
+        "key": "displayPeakLuminanceAndCalibration",
+        "label": "峰值亮度、透光率与光学标定"
+      },
+      {
+        "key": "virtualFocalDistance",
+        "label": "虚像焦距与背景视距"
+      },
+      {
+        "key": "colorSpaceAndContrastFormula",
+        "label": "色彩空间与对比度公式"
+      },
+      {
+        "key": "alphaBlendingOrMaskSpec",
+        "label": "遮罩/底板/描边与 Alpha 规格"
+      },
+      {
+        "key": "viewingAngleAndEccentricity",
+        "label": "视角位置与离心率"
+      },
+      {
+        "key": "exposureDurationAndPacing",
+        "label": "呈现时长与试次节奏"
+      },
+      {
+        "key": "controlVariablesAndRandomization",
+        "label": "控制变量与平衡化策略"
+      },
+      {
+        "key": "realWorldInterferenceMetric",
+        "label": "现实观察干扰与安全指标"
+      },
+      {
+        "key": "visualFatigueAndComfortMetric",
+        "label": "视疲劳、舒适度与偏好指标"
+      },
+      {
+        "key": "statisticalMethodAndEffectSize",
+        "label": "统计检验方法与效应量"
+      },
+      {
+        "key": "ecologicalValidityAndLimitations",
+        "label": "生态效度与局限说明"
+      },
+      {
+        "key": "a4DirectBenchmarkMapping",
+        "label": "与 A4 Pilot 1 / 正式实验对照映射"
+      }
+    ]
+  },
+  "a4ResearchFramework": {
+    "researchQuestions": [
+      {
+        "id": "RQ1",
+        "title": "默认显示的识读边界",
+        "exactText": "在默认显示条件下，AR 短文本的识读准确性、阅读用时与主观费力程度如何随真实背景条件变化？哪些背景下主要表现为费力程度上升，哪些背景下会出现无法读清？"
+      },
+      {
+        "id": "RQ2",
+        "title": "字色与遮罩的作用",
+        "exactText": "在相同背景条件下，仅改变文字颜色或调整白色遮罩不透明度，分别如何影响 AR 短文本的识读表现和对现实观察的干扰感？遮罩不透明度的作用是否因字色而异？"
+      },
+      {
+        "id": "RQ3",
+        "title": "背景对补偿效果的影响",
+        "exactText": "不同视觉组合所带来的识读改善与体验代价，是否会随背景条件的变化而改变？怎么样转变？"
+      },
+      {
+        "id": "RQ4",
+        "title": "视觉通道极限",
+        "exactText": "哪些背景条件下，颜色与遮罩的任何组合都无法同时满足文字识读和现实目标辨认的要求？"
+      },
+      {
+        "id": "extension",
+        "title": "外延拓展与基础方法支撑",
+        "exactText": "超出 RQ1–RQ4 直接实验操纵范围，但为虚实融合提供底层光学标准、复杂渲染/硬件补偿方案、深度冲突理解或通用评测基准工具的外延文献。"
+      }
+    ]
+  }
+}
