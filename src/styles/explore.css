@@ -52,10 +52,7 @@
 .kpi-labs,
 .insight-domain,
 .domain-directory-row h3 a,
-.rq-card-title,
-.timeline,
-.timeline-range,
-.domain-legend span {
+.rq-card-title {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -176,35 +173,23 @@
 .rq-section .section-heading {
   margin-bottom: 16px;
 }
-.nebula-stage,
-.team-board {
+.nebula-stage {
   overflow: hidden;
 }
-.graph-scroll {
-  background-image: radial-gradient(var(--border-default) 0.7px, transparent 0.8px);
-  background-size: 19px 19px;
-}
-.nebula-svg,
-.team-svg {
+.nebula-svg {
   display: block;
   width: 100%;
   min-width: 960px;
   text-anchor: middle;
   user-select: none;
 }
-.nebula-svg text,
-.team-svg text {
+.nebula-svg text {
   fill: var(--ink-primary);
   dominant-baseline: middle;
   pointer-events: none;
 }
 .nebula-stream,
-.team-arc,
-.orb-orbit,
-.satellite-orbit,
-.node-focus,
-.donut-track,
-.satellite-ring {
+.orb-orbit {
   fill: none;
   stroke: var(--graph-stroke);
   stroke-width: 1.2;
@@ -216,15 +201,12 @@
   stroke: var(--domain);
   stroke-opacity: 0.48;
 }
-.nebula-stream.is-lit,
-.team-arc.is-lit {
+.nebula-stream.is-lit {
   stroke: var(--domain, var(--brand));
   stroke-opacity: 1;
   stroke-width: 1.7;
 }
 .nebula-cluster,
-.team-node,
-.team-arc,
 .nebula-stream {
   transition:
     opacity 200ms,
@@ -233,14 +215,12 @@
 .is-dim {
   opacity: 0.25;
 }
-.orb-orbit,
-.satellite-orbit {
+.orb-orbit {
   stroke: var(--domain);
   stroke-opacity: 0.38;
   stroke-dasharray: 2 4;
 }
-.orb-core,
-.team-orb {
+.orb-core {
   stroke: var(--domain);
   stroke-opacity: 0.5;
 }
@@ -248,12 +228,10 @@
   fill: var(--domain);
   opacity: var(--halo-alpha);
 }
-.orb-spark,
-.satellite-dot {
+.orb-spark {
   fill: var(--domain);
 }
-.orb-count,
-.team-node-count {
+.orb-count {
   font:
     600 23px 'Segoe UI',
     var(--font-sans);
@@ -264,8 +242,7 @@
   stroke-width: 7px;
   stroke-linejoin: round;
 }
-.orb-title,
-.team-node-label {
+.orb-title {
   font-size: 16px;
   font-weight: 650;
 }
@@ -356,208 +333,13 @@
   border-color: var(--rq-color);
 }
 /* Research teams */
-.domain-legend {
-  gap: 12px 20px;
-  font-size: 13px;
-}
-.domain-legend span {
-  gap: 7px;
-}
-.team-board {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 316px;
-}
-.team-visual {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-}
-.team-visual .graph-scroll {
-  display: grid;
-  align-items: center;
-  flex: 1;
-}
-.team-svg {
-  min-width: 830px;
-}
-.team-zone rect {
-  fill: var(--domain);
-  fill-opacity: 0.05;
-}
-.team-zone text {
-  font-size: 16px;
-  fill: var(--ink-tertiary);
-  font-weight: 500;
-}
-.team-arc {
-  stroke-width: 1.8;
-  stroke-opacity: 0.75;
-}
-.team-node-action {
-  cursor: pointer;
-}
-.team-node-action:focus-visible {
-  outline: none;
-}
-.node-focus {
-  stroke: transparent;
-}
-.node-focus.is-selected,
-.team-node-action:is(:hover, :focus-visible) .node-focus {
-  stroke: var(--brand);
-  stroke-width: 2;
-}
-.donut-track {
-  stroke: var(--border-default);
-}
-.donut-segment {
-  fill: none;
-  stroke-width: 5;
-}
-.satellite-orbit {
-  stroke-width: 1;
-}
-.satellite-ring {
-  stroke: var(--domain);
-  stroke-width: 1.5;
-}
-.team-satellite:is(:hover, :focus-visible) .satellite-dot {
-  stroke: var(--domain);
-  stroke-width: 5;
-}
-.team-node.is-future {
-  opacity: 0.32;
-}
-.independent-teams {
-  text-align: right;
-  padding: 12px 20px 20px;
-}
-.timeline {
-  padding: 18px 22px;
-  border-top: var(--rule);
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 18px;
-}
-.timeline-range {
-  flex: 1;
-  color: var(--ink-tertiary);
-  font-size: 12px;
-}
-.timeline-range span {
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-.timeline-range input {
-  flex: 1;
-  width: auto;
-  min-width: 80px;
-  accent-color: var(--brand);
-  cursor: pointer;
-}
-.timeline output {
-  color: var(--brand);
-  font-weight: 650;
-}
-.team-profile {
-  border-left: var(--rule);
-  padding: 22px;
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-  gap: 14px;
-}
-.team-profile-title {
-  width: 100%;
-}
-.team-profile h3 {
-  font-size: 18px;
-}
-.team-profile p,
-.team-profile dl {
-  font-size: 13px;
-  line-height: 1.75;
-}
-.team-profile dl div {
-  display: grid;
-  grid-template-columns: 58px 1fr;
-  gap: 8px;
-}
-.team-profile dt,
-.team-profile li span,
-.team-institution {
-  color: var(--ink-tertiary);
-}
-.team-profile ul {
-  padding: 0;
-  list-style: none;
-}
-.team-profile li a,
+
 .related-papers a {
   display: grid;
   gap: 2px;
   font-size: 13px;
 }
-.team-profile li + li {
-  margin-top: 12px;
-}
-.team-profile li span {
-  font-size: 12px;
-}
-.team-profile .link-action {
-  margin-top: auto;
-}
-.team-heatmap table {
-  min-width: 940px;
-}
-.team-heatmap .data-table :is(td, th) {
-  text-align: center;
-  vertical-align: middle;
-  padding: 8px 10px;
-}
-.team-heatmap tr th:first-child {
-  text-align: left;
-  padding-left: 18px;
-}
-.heat-tile {
-  display: block;
-  padding: 8px;
-  border-radius: 6px;
-  background: color-mix(in srgb, var(--domain) var(--heat), var(--bg-sheet));
-  font-weight: 600;
-}
-.gantt-cell {
-  width: 20%;
-}
-.gantt-track {
-  position: relative;
-  height: 6px;
-  border-radius: 6px;
-  background: var(--bg-recessed);
-  margin: 4px auto 2px;
-}
-.gantt-track span {
-  position: absolute;
-  height: 100%;
-  border-radius: inherit;
-  background: var(--cat-1);
-}
 @media (max-width: 1250px) {
-  .team-board {
-    grid-template-columns: 1fr;
-  }
-  .team-profile {
-    border: 0;
-    border-top: var(--rule);
-  }
-  .team-profile ul {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-  }
-  .team-profile li + li {
-    margin: 0;
-  }
   .kpi-card {
     padding-inline: 20px;
   }
@@ -586,9 +368,6 @@
   .hero-waveguide {
     right: -10%;
     opacity: 0.75;
-  }
-  .team-toolbar {
-    flex-wrap: wrap;
   }
 }
 @media (max-width: 760px) {
@@ -671,11 +450,6 @@
     grid-column: 1/-1;
     grid-row: auto;
   }
-  .domain-directory-row .link-action,
-  .nebula-insight .link-action {
-    grid-row: 1;
-    grid-column: 2;
-  }
   .domain-directory-row .pill-list {
     gap: 5px;
   }
@@ -683,19 +457,7 @@
     font-size: 12px;
     padding: 5px 8px;
   }
-  .rq-grid,
-  .team-profile ul {
+  .rq-grid {
     grid-template-columns: 1fr;
-  }
-  .timeline {
-    padding: 14px;
-    gap: 12px;
-  }
-  .timeline-range {
-    flex-basis: 100%;
-    order: 3;
-  }
-  .team-profile {
-    padding: 16px;
   }
 }

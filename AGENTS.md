@@ -51,7 +51,6 @@ React 18 + TypeScript + Vite，单页应用，用 hash 路由，没有后端。�
 | 全站 | — | `Header.tsx`、`Footer.tsx`、`PassphraseGate.tsx`、`GlossaryText.tsx`（术语悬停解释，配 `reading-explanations.css`）、`HighlightedText.tsx` |
 
 - 设计令牌在 `src/styles/tokens.css`，全局样式在 `src/styles/global.css`。早期设计规范在 `docs/history/V3-DESIGN.md`，仅作历史参考。
-- `src/views/TeamsView.tsx` 已不再被引用（团队视图已并入概览星云），保留待维护者确认后删除。
 
 ## 命令
 

@@ -224,14 +224,12 @@ a:hover,
 .header-inner,
 .footer-inner,
 .detail-actions,
-.team-toolbar,
 .compare-toolbar,
 .results-bar,
 .peek-top,
 .glossary-heading,
 .lightbox-topbar,
 .tray-actions,
-.team-profile-title,
 .matrix-topline {
   display: flex;
   align-items: center;
@@ -241,7 +239,6 @@ a:hover,
 .sheet,
 .filter-panel,
 .paper-card,
-.team-board,
 .nebula-stage,
 .domain-directory,
 .detail-hero,
@@ -261,7 +258,6 @@ small {
   line-height: 1.5;
 }
 .btn,
-.link-action,
 .filter-pill,
 .segmented-btn,
 .badge,
@@ -282,7 +278,6 @@ small {
 .header-controls,
 .peek-navigation,
 .paper-card-actions,
-.domain-legend,
 .matrix-actions,
 .peek-footer,
 .detail-authors,
@@ -345,18 +340,11 @@ small {
   padding: 0;
   flex-shrink: 0;
 }
-.link-action {
-  font-weight: 600;
-  color: var(--brand);
-  font-size: 13px;
-}
-.link-action svg,
 .btn-primary svg,
 .return-link svg,
 .rotate-icon {
   transition: transform 0.2s var(--ease-out);
 }
-.link-action:hover svg,
 .btn-primary:hover svg {
   transform: translateX(3px);
 }
@@ -457,7 +445,6 @@ small {
 .site-header,
 .glossary-popover,
 .compare-tray,
-.team-profile,
 .peek-drawer {
   background: var(--bg-sheet);
 }
@@ -592,8 +579,7 @@ small {
   color: var(--ink-tertiary);
   flex-wrap: wrap;
 }
-.table-scroll,
-.graph-scroll {
+.table-scroll {
   overflow-x: auto;
   overscroll-behavior-inline: contain;
 }
@@ -665,9 +651,8 @@ small {
     padding-block: 20px 48px;
   }
   .section-heading,
-  .team-toolbar,
-  .compare-toolbar,
-  .detail-actions {
+.compare-toolbar,
+.detail-actions {
     flex-wrap: wrap;
   }
   .view-stack,
