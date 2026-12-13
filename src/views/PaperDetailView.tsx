@@ -360,9 +360,9 @@ export function PaperDetailView({ paperKey }: { paperKey: string }) {
                 <p className="muted">研究类型 · {getArchetypeLabel(paper.archetype)}</p>
               </section>
             )}
-            {brief && (
+            {brief?.furtherFinding && brief.furtherIndex !== undefined && (
               <section className="detail-section">
-                <h2>{paper.zoteroKey === 'E7ZLS26Q' ? '数据是怎样采集的' : '还有什么发现'}</h2>
+                <h2>{paper.zoteroKey === 'E7ZLS26Q' ? '数据是怎样采集的' : paper.archetype === 'model_standard' ? '怎样读测量结果' : '还有什么发现'}</h2>
                 <p><GlossaryText text={brief.furtherFinding} /></p>
                 <span className="anchor-chip">{paper.empiricalFindings[brief.furtherIndex]?.sourceAnchor}</span>
               </section>

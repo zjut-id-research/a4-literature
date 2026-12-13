@@ -1,0 +1,150 @@
+{
+  "zoteroKey": "GFC6TZFX",
+  "title": "Contrast Measurement Method for Optical See-Through Augmented Reality Head-Mounted Displays",
+  "titleZh": "光学透视 AR 头显对比度测量指南",
+  "year": 2024,
+  "venue": "U.S. Food and Drug Administration (CDRH/OSEL RST)",
+  "itemType": "report",
+  "authors": [
+    "U.S. Food and Drug Administration"
+  ],
+  "normalizedAuthors": [
+    "U.S. Food and Drug Administration"
+  ],
+  "teamId": "fda_osel",
+  "doi": null,
+  "pdfFile": "pdfs/GFC6TZFX.pdf",
+  "downloadFilename": "FDA-2024-Contrast_measurement_method_for_optical_see.pdf",
+  "pdfSizeMB": 0.69,
+  "pageCount": 6,
+  "categoryId": "1",
+  "archetype": "model_standard",
+  "primaryTag": "1.3",
+  "secondaryTags": [
+    "1.2"
+  ],
+  "rqMapping": [
+    "RQ1"
+  ],
+  "priority": "P0",
+  "relatedVersions": [
+    {
+      "key": "UIRXGRQ2",
+      "relation": "same_lab_series",
+      "note": "同属 FDA CDRH/OSEL 光学评测体系"
+    }
+  ],
+  "verificationStatus": "full_text_verified",
+  "figures": [
+    {
+      "id": "formula_fda_michelson",
+      "tier": "C_formula_card",
+      "src": null,
+      "caption": "棋盘格的迈克尔逊对比度",
+      "sourceAnchor": "指南第 4 页第 4a 节",
+      "oneLineRead": "先分别取两亮格和两暗格的平均亮度，再用两组亮度的差除以它们的和。",
+      "boundaryNote": "结果是无量纲数值。它与直接用亮度相除所得的倍数比采用不同定义。",
+      "formulaLatex": "C_\\mathrm{M}=\\frac{\\overline{L}_{\\mathrm{H}}-\\overline{L}_{\\mathrm{L}}}{\\overline{L}_{\\mathrm{H}}+\\overline{L}_{\\mathrm{L}}}",
+      "formulaVariables": [
+        {
+          "symbol": "C_M",
+          "meaning": "迈克尔逊对比度",
+          "unit": "无量纲"
+        },
+        {
+          "symbol": "L_H",
+          "meaning": "亮格平均亮度",
+          "unit": "cd/m²"
+        },
+        {
+          "symbol": "L_L",
+          "meaning": "暗格平均亮度",
+          "unit": "cd/m²"
+        }
+      ]
+    }
+  ],
+  "compareEligible": false,
+  "experiments": [],
+  "facets": {
+    "deviceType": [
+      "ost_hmd"
+    ],
+    "stimulusType": [
+      "color_patches_charts"
+    ],
+    "backgroundType": [
+      "uniform_solid"
+    ],
+    "lightingCondition": [
+      "dark_dim",
+      "multi_level_controlled"
+    ],
+    "motionState": "static",
+    "compensationMechanism": [
+      "none_diagnostic_only"
+    ]
+  },
+  "oneLineTakeaway": "把成像测光仪的入瞳放到眼位，用不同灰阶的棋盘格测出背景光下的显示对比度。",
+  "researchQuestionBrief": "戴上透明 AR 眼镜后，怎样测到眼睛实际收到的明暗反差？",
+  "experimentOverviewBrief": "在头显内显示明暗棋盘格，把成像测光仪的入瞳放在眼位，对准头显光轴并对焦到虚像。先在暗处测，再换成贴近实际用途的背景亮度重复测量。",
+  "mechanismExplanation": "透过镜片的环境光和显示光会一起进入眼睛。直接测头显出射光或拿软件灰阶相减，都会漏掉实际观看时的背景光。指南以明、暗格的平均亮度计算迈克尔逊对比度，并保留测量位置。",
+  "keyMetrics": [
+    {
+      "label": "测光口径",
+      "value": "眼位入瞳、虚像平面"
+    },
+    {
+      "label": "棋盘格单格",
+      "value": "约为水平及垂直视场各 1/10"
+    },
+    {
+      "label": "图示环境亮度",
+      "value": "0 与 381 cd/m²"
+    }
+  ],
+  "empiricalFindings": [
+    {
+      "headline": "在眼位同时测亮格和暗格",
+      "claim": "在头显眼位测到棋盘格亮格和暗格的平均亮度后，就能算出不同环境亮度下的显示对比度。",
+      "sourceAnchor": "指南第 3–4 页第 1–4 节，表 A1",
+      "metricAndUnit": "迈克尔逊对比度，无量纲",
+      "researchDetail": "同一灰阶对每次取相邻四格，分别平均两亮格和两暗格，计算亮度差除以亮度和。沿水平与垂直方向以一格为步长移动，得到全视场的测量值。",
+      "grade": "theoretical_review"
+    },
+    {
+      "headline": "用视场对比度图查看局部落差",
+      "claim": "同一副眼镜在视场不同位置的对比度可能不同，指南用对比度分布图呈现这些差异。",
+      "sourceAnchor": "指南第 5 页第 4b 节，图 A1–A2",
+      "metricAndUnit": "图示为 HoloLens 2、Moverio BT-300 的棋盘格对比度",
+      "researchDetail": "图 A2 在环境亮度 381 cd/m² 下示例比较两个灰阶对（0/31 与 0/255），分布图由稀疏测点插值得到。图示数据引自文献 [1]。",
+      "grade": "secondary_empirical"
+    }
+  ],
+  "applicableBoundaries": [
+    {
+      "dimension": "task_duration_cognitive",
+      "detail": "这份 FDA 操作指南测仪器获取的明暗反差。读字正确率、舒适度和最低可读阈值仍需通过用户实验确定。",
+      "sourceAnchor": "指南第 2 页、第 3–4 页"
+    },
+    {
+      "dimension": "ambient_illuminance",
+      "detail": "复测应报告环境亮度（cd/m²）、视场位置和灰阶对。图中 381 cd/m² 是测量示例。",
+      "sourceAnchor": "指南第 4–5 页"
+    }
+  ],
+  "enterpriseImplications": [
+    {
+      "content": "先把测光仪放在目标眼镜的眼位，记录几种代表性背景下的对比度，再在相同条件下测短消息识读。",
+      "sourceType": "careful_extrapolation",
+      "sourceAnchor": "指南第 3–5 页第 2–4 节",
+      "a4Relevance": "在同一设备、同一背景和同一位置把仪器读数与人的表现对应起来。"
+    }
+  ],
+  "nonEmpiricalCompareCard": {
+    "scope": "在头显内显示明暗棋盘格，把成像测光仪的入瞳放在眼位，对准头显光轴并对焦到虚像。先在暗处测，再换成贴近实际用途的背景亮度重复测量。",
+    "coreFrameworkOrFormula": "透过镜片的环境光和显示光会一起进入眼睛。直接测头显出射光或拿软件灰阶相减，都会漏掉实际观看时的背景光。指南以明、暗格的平均亮度计算迈克尔逊对比度，并保留测量位置。",
+    "keyTakeawayForCompare": "在头显眼位测到棋盘格亮格和暗格的平均亮度后，就能算出不同环境亮度下的显示对比度。",
+    "sourceAnchor": "指南第 3–4 页第 1–4 节，表 A1"
+  }
+}

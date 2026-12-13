@@ -1,0 +1,121 @@
+{
+  "zoteroKey": "9HKLVEP6",
+  "title": "The effect of dynamic effects and color transparency of AR-HUD navigation graphics on driving behavior regarding inattentional blindness",
+  "titleZh": "AR-HUD 导航图形动效与色彩透明度对驾驶非注意盲视行为的影响",
+  "year": 2025,
+  "venue": "International Journal of Human–Computer Interaction",
+  "itemType": "journalArticle",
+  "authors": [
+    "Guanhua Hou",
+    "Qi Dong",
+    "Huiwen Wang"
+  ],
+  "normalizedAuthors": [
+    "Guanhua Hou",
+    "Qi Dong",
+    "Huiwen Wang"
+  ],
+  "teamId": "other_teams",
+  "doi": "10.1080/10447318.2024.2400376",
+  "pdfFile": "pdfs/9HKLVEP6.pdf",
+  "downloadFilename": "Hou等-2024-The_effect_of_dynamic_effects_and_color.pdf",
+  "pdfSizeMB": 2.17,
+  "pageCount": 13,
+  "categoryId": "5",
+  "archetype": "empirical",
+  "primaryTag": "5.1",
+  "secondaryTags": [
+    "4.1",
+    "3.2"
+  ],
+  "rqMapping": [
+    "RQ2",
+    "RQ4"
+  ],
+  "priority": "P0",
+  "relatedVersions": [],
+  "verificationStatus": "full_text_verified",
+  "figures": [],
+  "compareEligible": false,
+  "experiments": [],
+  "facets": {
+    "deviceType": [
+      "vst_or_simulated_ost"
+    ],
+    "stimulusType": [
+      "icons_symbology_ui"
+    ],
+    "backgroundType": [
+      "driving_walking_scene"
+    ],
+    "lightingCondition": [
+      "not_reported_or_na"
+    ],
+    "motionState": "dynamic_background",
+    "compensationMechanism": [
+      "opacity_transparency"
+    ]
+  },
+  "oneLineTakeaway": "在驾驶视频实验中，导航图形的漏报较少和已察觉事件的反应较快，分别出现在不同档位。",
+  "researchQuestionBrief": "驾驶者看着导航图形时，图形的动画和透明程度会影响他们察觉道路事件吗？",
+  "experimentOverviewBrief": "30 名持证者观看第一视角驾驶视频，按导航方向转方向盘，看到行人、红灯或前车变化时按键。视频比较三种动画和四档蓝色导航图形不透明度，并记录漏报和已响应事件的反应时间。",
+  "mechanismExplanation": "漏报关心有没有回应，反应时间只用有回应的试次计算。两项指标应一起阅读，因为反应快可能与遗漏多同时发生。",
+  "keyMetrics": [
+    {
+      "label": "参与者",
+      "value": "30 人，21–25 岁"
+    },
+    {
+      "label": "同一被试条件",
+      "value": "3 种动效 × 4 档 α"
+    },
+    {
+      "label": "报告的漏报",
+      "value": "88 次"
+    }
+  ],
+  "empiricalFindings": [
+    {
+      "headline": "漏报在不透明度档位之间有差异",
+      "claim": "在模拟驾驶中，导航图形不透明度为 75% 时，漏报少于 35% 时。三种动效之间的漏报差异未达到统计显著。",
+      "sourceAnchor": "PDF 第 6 页（刊页 7585），第 3.1 节；档位见 PDF 第 4–5 页表 2",
+      "metricAndUnit": "漏报次数；不透明度主效应 p = 0.041",
+      "researchDetail": "Friedman 检验 χ²(3) = 8.266，p = 0.041。75% 与 35% 的差异由文中报告。动效主效应 χ²(2) = 2.433，p > 0.05。",
+      "grade": "primary_empirical"
+    },
+    {
+      "headline": "只看有回应的事件，半透明图形回应较快",
+      "claim": "在已按键回应的试次中，50% 不透明度比完全不透明时的平均反应更快。",
+      "sourceAnchor": "PDF 第 7–8 页（刊页 7586–7587），第 3.2 节、图 2 与表 4",
+      "metricAndUnit": "平均反应时间约 1531 ms 对 1829 ms",
+      "researchDetail": "该分析排除了漏报试次；不透明度主效应 F = 7.755，p < 0.001。50% 与 75% 或 35% 未检出反应时间差异。",
+      "grade": "primary_empirical"
+    }
+  ],
+  "applicableBoundaries": [
+    {
+      "dimension": "device_optics",
+      "detail": "本研究在 65 英寸屏幕上播放合成驾驶视频，参与者用按键回应。其档位属于蓝色导航图形的软件不透明度，实际车载投影、道路安全和眼镜白遮罩需另测。",
+      "sourceAnchor": "PDF 第 3–5、11 页（刊页 7582–7584、7590），第 2.1–2.2、5 节"
+    },
+    {
+      "dimension": "task_duration_cognitive",
+      "detail": "反应时间只统计按键回应的试次。未回应作为漏报单独分析，所以反应速度不能代替漏报率。",
+      "sourceAnchor": "PDF 第 6–7 页（刊页 7585–7586），第 2.3、3.1–3.2 节"
+    }
+  ],
+  "enterpriseImplications": [
+    {
+      "content": "让佩戴眼镜的人一边读短消息，一边回应偶尔出现的现实目标。分别记录漏报率、已回应试次的用时，以及短消息读对多少。",
+      "sourceType": "careful_extrapolation",
+      "sourceAnchor": "PDF 第 6–7 页（刊页 7585–7586），第 2.3、3.1–3.2 节",
+      "a4Relevance": "避免只看平均反应速度就判定某个遮罩档更安全。"
+    }
+  ],
+  "nonEmpiricalCompareCard": {
+    "scope": "30 名持证者观看第一视角驾驶视频，按导航方向转方向盘，看到行人、红灯或前车变化时按键。视频比较三种动画和四档蓝色导航图形不透明度，并记录漏报和已响应事件的反应时间。",
+    "coreFrameworkOrFormula": "漏报关心有没有回应，反应时间只用有回应的试次计算。两项指标应一起阅读，因为反应快可能与遗漏多同时发生。",
+    "keyTakeawayForCompare": "在模拟驾驶中，导航图形不透明度为 75% 时，漏报少于 35% 时。三种动效之间的漏报差异未达到统计显著。",
+    "sourceAnchor": "PDF 第 6 页（刊页 7585），第 3.1 节；档位见 PDF 第 4–5 页表 2"
+  }
+}

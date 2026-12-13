@@ -1,0 +1,122 @@
+{
+  "zoteroKey": "628IGHX8",
+  "title": "Adjusting transparency toward optimizing face appearance in optical see-through augmented reality",
+  "titleZh": "光学透视增强现实中面向人物面部外观优化的透明度调节研究",
+  "year": 2024,
+  "venue": "Journal of Perceptual Imaging",
+  "itemType": "journalArticle",
+  "authors": [
+    "Sofie R. Herbeck",
+    "Michael J. Murdoch",
+    "Christopher A. Thorstenson"
+  ],
+  "normalizedAuthors": [
+    "Sofie R. Herbeck",
+    "Michael J. Murdoch",
+    "Christopher A. Thorstenson"
+  ],
+  "teamId": "rit_murdoch",
+  "doi": "10.2352/j.percept.imaging.2024.7.000404",
+  "pdfFile": "pdfs/628IGHX8.pdf",
+  "downloadFilename": "Herbeck等-2024-Adjusting_transparency_toward_optimizing_face.pdf",
+  "pdfSizeMB": 1.56,
+  "pageCount": 12,
+  "categoryId": "4",
+  "archetype": "empirical",
+  "primaryTag": "4.1",
+  "secondaryTags": [
+    "1.1"
+  ],
+  "rqMapping": [
+    "RQ2",
+    "RQ3",
+    "RQ4"
+  ],
+  "priority": "P0",
+  "relatedVersions": [],
+  "verificationStatus": "full_text_verified",
+  "figures": [],
+  "compareEligible": false,
+  "experiments": [],
+  "facets": {
+    "deviceType": [
+      "haploscope_bench"
+    ],
+    "stimulusType": [
+      "3d_objects_graphics"
+    ],
+    "backgroundType": [
+      "textured_cluttered",
+      "uniform_solid"
+    ],
+    "lightingCondition": [
+      "multi_level_controlled"
+    ],
+    "motionState": "static",
+    "compensationMechanism": [
+      "opacity_transparency"
+    ]
+  },
+  "oneLineTakeaway": "光学透视台架上，深色虚拟人脸和浅背景更需要提亮虚像，才能让后面的纹理同样难以透出来。",
+  "researchQuestionBrief": "把虚拟人脸叠到真实背景上，背景亮度和肤色怎样改变人脸看上去的透明程度？",
+  "experimentOverviewBrief": "研究者用桌面分光装置，把虚拟人脸和非人脸物体叠在深浅棋盘格上。第一项实验由 25 人匹配透明感并判断是否可以接受，第二项由 24 人分别调整外观偏好和与环境的协调程度。",
+  "mechanismExplanation": "虚像光与透过分光镜的背景光相加。虚像偏暗或背景偏亮时，后方棋盘格的反差更容易透出来。实验通过改虚像明度改变透明感，同时明度调整也会改变颜色外观。",
+  "keyMetrics": [
+    {
+      "label": "透明感匹配",
+      "value": "25 人"
+    },
+    {
+      "label": "外观偏好与环境协调",
+      "value": "24 人"
+    },
+    {
+      "label": "普通显示器对照",
+      "value": "7 档 α，0.1–1"
+    }
+  ],
+  "empiricalFindings": [
+    {
+      "headline": "深色虚像和浅背景需要更大提亮",
+      "claim": "要达到同样的透明感，参与者把深色虚像提得更亮，浅背景下也比深背景下需要更大的明度提升。",
+      "sourceAnchor": "原文第 5 页，第 2.2.1 节、图 4 与表 II",
+      "metricAndUnit": "中间明度变化 ΔL*",
+      "researchDetail": "深、中、浅色刺激的平均 ΔL* 分别为 12.01、7.58、−1.90。浅、深背景分别为 15.10、−3.30。色调、形状、背景及参照不透明度还存在交互，均值用于描述总体方向。",
+      "grade": "primary_empirical"
+    },
+    {
+      "headline": "看着舒服和融入环境会选不同明度",
+      "claim": "让参与者把虚像调得更好看，和让他们把虚像调得更像环境的一部分，会得到不同的明度选择。",
+      "sourceAnchor": "原文第 7–9 页，第 3.2 节、图 8–9，以及第 11 页讨论",
+      "metricAndUnit": "两种任务分别记录的中间明度变化 ΔL*",
+      "researchDetail": "环境光与素材光色不一致时，参与者在部分暖色和品红光条件下倾向于让虚像更透明以融入环境，偏好任务中的匹配影响较小。",
+      "grade": "primary_empirical"
+    }
+  ],
+  "applicableBoundaries": [
+    {
+      "dimension": "stimulus_color_luminance",
+      "detail": "研究对象是叠加上去的虚拟人脸和物体，指标是透明感、能否接受和外观偏好。透过眼镜辨认真实人脸或阅读文字，需要另外测量。",
+      "sourceAnchor": "原文第 3–4、7、11 页"
+    },
+    {
+      "dimension": "device_optics",
+      "detail": "桌面分光器通过调虚像明度影响透明感，调得很亮还可能降低饱和度。软件白色遮罩的档位需要在目标眼镜上另行标定。",
+      "sourceAnchor": "原文第 3 页第 2.1.1 节、第 11 页局限"
+    }
+  ],
+  "enterpriseImplications": [
+    {
+      "content": "同一个短消息放在浅色和深色背景上，分别记录能否读清、背景细节还能看清多少，以及主观偏好会选哪一档。",
+      "sourceType": "careful_extrapolation",
+      "sourceAnchor": "原文第 5–6 页图 4、6，以及第 11 页讨论",
+      "a4Relevance": "把读字、看背景和偏好作为三项独立结果。"
+    }
+  ],
+  "nonEmpiricalCompareCard": {
+    "scope": "研究者用桌面分光装置，把虚拟人脸和非人脸物体叠在深浅棋盘格上。第一项实验由 25 人匹配透明感并判断是否可以接受，第二项由 24 人分别调整外观偏好和与环境的协调程度。",
+    "coreFrameworkOrFormula": "虚像光与透过分光镜的背景光相加。虚像偏暗或背景偏亮时，后方棋盘格的反差更容易透出来。实验通过改虚像明度改变透明感，同时明度调整也会改变颜色外观。",
+    "keyTakeawayForCompare": "要达到同样的透明感，参与者把深色虚像提得更亮，浅背景下也比深背景下需要更大的明度提升。",
+    "sourceAnchor": "原文第 5 页，第 2.2.1 节、图 4 与表 II"
+  }
+}

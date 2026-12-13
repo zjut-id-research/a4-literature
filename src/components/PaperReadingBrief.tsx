@@ -8,9 +8,9 @@ interface Brief {
   result: string;
   boundary: string;
   findingIndex: number;
-  furtherFinding: string;
-  furtherIndex: number;
-  designQuestion: string;
+  furtherFinding?: string;
+  furtherIndex?: number;
+  designQuestion?: string;
 }
 
 // Indices refer to the verified finding order, so citations follow the original record.
@@ -68,12 +68,29 @@ const briefs: Partial<Record<string, Brief>> = {
 };
 
 export function getReadingBrief(paper: PaperRecord) {
-  return paper.verificationStatus === 'metadata_only' ? undefined : briefs[paper.zoteroKey];
+  if (paper.verificationStatus === 'metadata_only') return undefined;
+  const editorial = briefs[paper.zoteroKey];
+  if (editorial) return editorial;
+
+  const [primary, additional] = paper.empiricalFindings;
+  const [boundary] = paper.applicableBoundaries;
+  if (!primary || !boundary || !paper.researchQuestionBrief || !paper.experimentOverviewBrief) return undefined;
+
+  return {
+    question: paper.researchQuestionBrief,
+    method: paper.experimentOverviewBrief,
+    result: primary.claim,
+    boundary: boundary.detail,
+    findingIndex: 0,
+    furtherFinding: additional?.claim,
+    furtherIndex: 1,
+    designQuestion: paper.enterpriseImplications.find((idea) => idea.sourceType === 'careful_extrapolation')?.content,
+  } satisfies Brief;
 }
 
 export function DesignQuestion({ paper, brief, compact = false }: { paper: PaperRecord; brief: Brief; compact?: boolean }) {
   const source = paper.enterpriseImplications.find((idea) => idea.sourceType === 'careful_extrapolation');
-  if (!source) return null;
+  if (!source || !brief.designQuestion) return null;
   const title = '团队推演 · 可验证的设计问题';
   const body = (
     <>
@@ -103,11 +120,11 @@ export function PaperReadingBrief({ paper, brief }: { paper: PaperRecord; brief:
         <dd><GlossaryText text={brief.question} /></dd>
       </div>
       <div>
-        <dt>{paper.nonEmpiricalCompareCard ? '综述怎么做' : '实际怎么测'}</dt>
+        <dt>{paper.archetype === 'review' ? '综述怎么做' : paper.archetype === 'model_standard' ? '指南怎么测' : '实际怎么测'}</dt>
         <dd><GlossaryText text={brief.method} /></dd>
       </div>
       <div className="brief-result">
-        <dt>{paper.zoteroKey === 'E7ZLS26Q' ? '数据集提供了什么' : '论文发现'}</dt>
+        <dt>{paper.zoteroKey === 'E7ZLS26Q' ? '数据集提供了什么' : paper.archetype === 'model_standard' ? '方法要点' : '论文发现'}</dt>
         <dd><FindingSentence><GlossaryText text={brief.result} /></FindingSentence></dd>
       </div>
       <div><dt>适用边界</dt><dd><GlossaryText text={brief.boundary} /></dd></div>

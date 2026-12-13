@@ -70,7 +70,7 @@ function Findings() {
     <section className="findings-section" aria-labelledby="findings-title">
       <div className="findings-heading">
         <h2 id="findings-title" tabIndex={-1}>核心结论速览</h2>
-        <span>{papersCovered} 篇精读文献</span>
+        <span>摘自 {papersCovered} 篇精读文献</span>
       </div>
       <div className="findings-tools">
         <div className="findings-topics" role="group" aria-label="结论主题">

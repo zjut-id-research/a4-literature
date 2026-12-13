@@ -1,0 +1,122 @@
+{
+  "zoteroKey": "V2EEHJGF",
+  "title": "Bridging physical additivity and simultaneous contrast: An analysis of nonlinearities in color appearance in optical see-through augmented reality",
+  "titleZh": "弥合物理加光与同时对比：光学透视增强现实色貌非线性特征分析",
+  "year": 2026,
+  "venue": "Journal of Perceptual Imaging",
+  "itemType": "journalArticle",
+  "authors": [
+    "Wei Li",
+    "Midori Tanaka",
+    "Takahiko Horiuchi"
+  ],
+  "normalizedAuthors": [
+    "Wei Li",
+    "Midori Tanaka",
+    "Takahiko Horiuchi"
+  ],
+  "teamId": "other_teams",
+  "doi": "10.2352/j.percept.imaging.2026.9.000402",
+  "pdfFile": "pdfs/V2EEHJGF.pdf",
+  "downloadFilename": "Li等-2026-Bridging_physical_additivity_and_simultaneous.pdf",
+  "pdfSizeMB": 0.99,
+  "pageCount": 14,
+  "categoryId": "1",
+  "archetype": "empirical",
+  "primaryTag": "1.1",
+  "secondaryTags": [
+    "2.2"
+  ],
+  "rqMapping": [
+    "RQ1",
+    "RQ2",
+    "RQ3"
+  ],
+  "priority": "P0",
+  "relatedVersions": [],
+  "verificationStatus": "full_text_verified",
+  "figures": [],
+  "compareEligible": false,
+  "experiments": [],
+  "facets": {
+    "deviceType": [
+      "haploscope_bench",
+      "vst_or_simulated_ost"
+    ],
+    "stimulusType": [
+      "color_patches_charts"
+    ],
+    "backgroundType": [
+      "uniform_solid"
+    ],
+    "lightingCondition": [
+      "multi_level_controlled"
+    ],
+    "motionState": "static",
+    "compensationMechanism": [
+      "none_diagnostic_only"
+    ]
+  },
+  "oneLineTakeaway": "在受测色块中，缩小色块后，部分配色会朝与背景色相反的方向偏移。",
+  "researchQuestionBrief": "把同一个虚拟颜色叠到有颜色的背景上，色块变小后看起来还是同一种颜色吗？",
+  "experimentOverviewBrief": "研究者用桌面分光器叠放虚拟色块与印刷背景，让参与者把旁边的色块调到看起来一样。四项实验共有 12 人参加，每项 8 人，比较了色块大小、背景亮度和其他观看条件。",
+  "mechanismExplanation": "背景光和显示光在进入眼睛前相加。周围颜色也会改变人对中心色块的判断，所以即使光学叠加值可以测量，实际看起来的颜色仍会随色块大小和周围颜色变化。",
+  "keyMetrics": [
+    {
+      "label": "总参与者",
+      "value": "12 人，每项 8 人"
+    },
+    {
+      "label": "受测色块视角",
+      "value": "2.3° × 2.3° 与 7.7° × 5.4°"
+    },
+    {
+      "label": "受测环境亮度",
+      "value": "约 7.06 与 31.8 cd/m²"
+    }
+  ],
+  "empiricalFindings": [
+    {
+      "headline": "色块尺寸最能解释部分配色的偏色",
+      "claim": "在这组测试里，色块大小是解释偏色最强的因素。缩小色块后，达到统计显著的色度移动都朝与背景对应色轴相反的方向。",
+      "sourceAnchor": "原文第 8–9 页，第 3.3.1 节、表 III、表 V 与图 3",
+      "metricAndUnit": "小色块相对大色块的总色差为 2.22–6.80，CIECAM16-UCS",
+      "researchDetail": "尺寸成对比较含目标 3、7、13、19。目标 3（绿底绿块）的小色块在 a′ 轴移动 +2.04，在 b′ 轴移动 −3.43。显著方向的描述只包含达到统计显著的色度轴。",
+      "grade": "primary_empirical"
+    },
+    {
+      "headline": "提高背景亮度的影响取决于配色",
+      "claim": "提高背景亮度后，颜色会怎么偏要看具体配色和色轴，受测条件中没有统一的偏移方向。",
+      "sourceAnchor": "原文第 9–10 页，第 3.3.2 节、表 III 与图 4",
+      "metricAndUnit": "背景亮度 7.06 / 31.8 cd/m²，跨目标总体主效应 p = 0.133",
+      "researchDetail": "池化模型中亮度×目标 χ² = 17.64，p = 0.003。色轴×亮度×目标 χ² = 121.65，p < 0.001。亮度一般效应未达统计显著，配色和色轴的交互显著。",
+      "grade": "primary_empirical"
+    }
+  ],
+  "applicableBoundaries": [
+    {
+      "dimension": "stimulus_color_luminance",
+      "detail": "实验做的是固定色块的颜色匹配，颜色组合有限。实际字号的字色是否看得清、读得快，需要在目标眼镜和真实背景上另测。",
+      "sourceAnchor": "原文第 3–5 页、第 13 页第 4.6 节"
+    },
+    {
+      "dimension": "device_optics",
+      "detail": "使用固定眼位、1 m 观看距离和桌面分光器。研究结论可作为选择待测背景和字号的依据。",
+      "sourceAnchor": "原文第 2–3 页第 2.1 节及图 1"
+    }
+  ],
+  "enterpriseImplications": [
+    {
+      "content": "验证智能眼镜字色时，把实际字号与大色块一起放到几种有色的真实背景上，分别记录看起来的颜色和文字读对率。",
+      "sourceType": "careful_extrapolation",
+      "sourceAnchor": "原文第 8–9 页第 3.3.1 节、第 13 页第 5 节",
+      "a4Relevance": "将色貌匹配与文字识读设为独立测量。"
+    }
+  ],
+  "nonEmpiricalCompareCard": {
+    "scope": "研究者用桌面分光器叠放虚拟色块与印刷背景，让参与者把旁边的色块调到看起来一样。四项实验共有 12 人参加，每项 8 人，比较了色块大小、背景亮度和其他观看条件。",
+    "coreFrameworkOrFormula": "背景光和显示光在进入眼睛前相加。周围颜色也会改变人对中心色块的判断，所以即使光学叠加值可以测量，实际看起来的颜色仍会随色块大小和周围颜色变化。",
+    "keyTakeawayForCompare": "在这组测试里，色块大小是解释偏色最强的因素。缩小色块后，达到统计显著的色度移动都朝与背景对应色轴相反的方向。",
+    "sourceAnchor": "原文第 8–9 页，第 3.3.1 节、表 III、表 V 与图 3"
+  }
+}

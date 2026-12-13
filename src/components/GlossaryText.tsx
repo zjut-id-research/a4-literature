@@ -16,6 +16,18 @@ interface Explanation {
 
 const readerTerms: (Explanation & { aliases: string[] })[] = [
   {
+    title: '入瞳',
+    english: 'Entrance pupil',
+    aliases: [],
+    description: '从被测头显那一侧看，光线进入测光仪的有效开口。把它放到设计眼位，测到的光更接近眼睛所在位置收到的光。',
+  },
+  {
+    title: '非注意盲视',
+    english: 'Inattentional blindness',
+    aliases: [],
+    description: '注意力集中在别的任务上时，可能漏掉进入视野的意外事件。驾驶视频研究以受试者是否对行人、红灯或前车事件按键回应作为观测指标。',
+  },
+  {
     title: '色调映射',
     english: 'Tone Mapping',
     aliases: ['Tone Mapping', '色调映射算法'],
