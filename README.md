@@ -12,7 +12,7 @@ A4 研究一个具体问题：真实背景不断变化时，怎样让人读清�
 
 ## 接手开发
 
-读 [主代理入口](AGENTS.md) 和 [两轮需求与验收进度](REQUIREMENTS.md)。完整工程在本机同级 a4-literature-hub。下方备份为 V3 历史版本。
+读 [AI 接手入口与代码地图](AGENTS.md) 和 [两轮需求与验收进度](REQUIREMENTS.md)。论文按 key 查 [论文索引](docs/PAPER-INDEX.md)，历史文档在 `docs/history/`。完整工程在本机同级 a4-literature-hub。下方备份为 V3 历史版本。
 
 ## 运行工程
 
@@ -27,10 +27,10 @@ npm run dev
 
 ## 恢复完整工作资料
 
-维护者登录 GitHub 后在 [Releases](https://github.com/WhateverKing/a4-literature/releases) 打开名为「A4 完整交接备份」的草稿，标签为 `a4-handoff-20261213`。保留草稿状态，内含仅供内部使用的研究资料。可在空目录执行以下命令取回三个文件。
+维护者登录 GitHub 后在 [Releases](https://github.com/zjut-id-research/a4-literature/releases) 打开名为「A4 完整交接备份」的草稿，标签为 `a4-handoff-20261213`。保留草稿状态，内含仅供内部使用的研究资料。可在空目录执行以下命令取回三个文件。
 
 ~~~sh
-gh release download a4-handoff-20261213 -R WhateverKing/a4-literature -p "A4-*.zip"
+gh release download a4-handoff-20261213 -R zjut-id-research/a4-literature -p "A4-*.zip"
 ~~~
 
 | 文件 | 内容 | SHA-256 |

@@ -1,4 +1,4 @@
-> 历史参考。开发与验收见 [现行需求](REQUIREMENTS.md)。
+> 历史参考（V3 早期设计规范），已不是现行标准。现行视觉以 `src/styles/tokens.css` 和 [现行需求](../../REQUIREMENTS.md) 为准。
 
 # DESIGN.md — A4 虚实融合文献总结网站早期视觉探索
 

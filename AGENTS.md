@@ -1,7 +1,80 @@
-# A4 文献网站接手入口
+# A4 文献网站 · AI 接手入口
 
-读 [需求与验收](REQUIREMENTS.md)，从本轮直接做。企业读者能讲清发现、条件和依据，研究者能追到实验。新反馈更新对应行，保留仍有效的其他需求。
+先读本文件，再读 [需求与验收](REQUIREMENTS.md)，然后从本轮开始做。企业读者要能讲清研究发现、适用条件和依据，研究者要能追到具体实验。有新反馈时更新需求表里对应的那一行，其他仍然有效的需求保留不动。
 
-本机在同级 a4-literature-hub 开发，保存当前改动后再构建。本仓库为公开快照，单向同步经检查的源码与展示字段。PDF、批注、内部清单和本机记录留在完整工程。
+## 仓库是什么
 
-主代理掌握全表，按独立产物分工，只发相关行和文件。优先经济模型，说明实际模型。回收时看改动与真实页面，合并后走读者路径。每批更新同一张表的状态、证据、下一步，能继续就直接推进。历史只按编号查疑点。
+- 本机的完整工程在同级目录 `a4-literature-hub`，开发在那里做。保存当前改动后再构建。本仓库是公开快照，从完整工程单向同步经过检查的源码和展示字段。PDF、批注、内部清单和本机记录只留在完整工程里。
+- 本仓库的目录布局（`docs/`、本文件、论文索引）以本仓库为准，完整工程同步时请沿用，不要改回旧的 `handoff/`、`DESIGN.md`。
+
+## 分工规矩
+
+主代理掌握整张需求表，按独立产物分工，每个子代理只拿到相关的行和文件。优先用经济模型，并说明实际用了哪个模型。收回子代理的结果时要看改动和真实页面，合并后按读者路径走一遍。每批结束都更新同一张表的状态、证据和下一步；能继续就直接推进。历史文档只在需要查某个编号的疑点时才看。
+
+## 读取预算（省额度）
+
+| 不要整篇读 | 大小 | 改用 |
+|---|---|---|
+| `docs/history/` | 约 190 KB | 只按 REQUIREMENTS 引用的编号查，例如 `rg -n 'm063' docs/history` |
+| `docs/images/` | 3 MB | 只在要对照九张参考图时看单张 |
+| `data/papers_master.json` | 76 KB | 先看 [论文索引](docs/PAPER-INDEX.md)，再 `rg -n '<key>' data/papers_master.json` |
+| `data/papers/*.json` | 5–33 KB/篇 | 只读要改的那一篇；字段定义见 `src/types.ts` 或 `schemas/paper.schema.json` |
+| `src/readingCopy.ts` | 83 KB | 看索引的 `copy:L` 列，直接跳到那一篇对应的行 |
+| `data/glossary.json`、`data/taxonomy.json` | 25 KB+ | 用 `rg` 按术语或标签 id 找 |
+| `package-lock.json` | — | 不用读 |
+
+## 代码地图
+
+React 18 + TypeScript + Vite，单页应用，用 hash 路由，没有后端。数据都是构建时打包进去的 JSON。
+
+**入口与状态**
+- `src/main.tsx`：挂载页面，引入全局 CSS。`src/App.tsx`：口令门 → 页头、视图、速览抽屉、对比托盘。
+- `src/state/AppContext.tsx`：路由（`#/overview`、`#/library`、`#/paper/<KEY>`、`#/compare`；`#/teams` 是带 `mode=teams` 的概览）、主题、读者视角、术语开关、对比篮。这些状态存在 localStorage 的 `a4hub_*` 键里。
+
+**数据流**（论文内容分散在三层，改文案前先弄清楚改哪一层）
+1. `data/papers_master.json`：57 条书目（元数据、领域、标签、团队、PDF 文件名）。
+2. `data/papers/<KEY>.json`：精读详版，结构由 `schemas/paper.schema.json` 和 `src/types.ts` 定义。
+3. `src/readingCopy.ts`：按 key 覆盖详版里的展示文案（一句话结论、要点、发现、边界、图注），在 `src/dataLoader.ts` 加载时合并。
+4. `src/phaseOneReading.ts`：三篇论文的原文研究问题、分点中文摘要、方法说明，由 `PaperDetailView` 和 `StudyPanels` 使用。
+- `src/dataLoader.ts`：合并以上几层，导出 `allPapers`、`papersByKey`、分类、团队、术语。
+- `src/editorial.ts`：领域和关键词的中文名、优先级标签、引用格式、文案拆句工具。
+- `src/data/presets.ts`：A4 Pilot 1 基线数据和对比预设。`data/teams.json`、`data/taxonomy.json`、`data/glossary.json`：团队、五类十四标签、术语表。
+- `src/config/assets.ts`：PDF、配图基础 URL 和口令哈希，来自 `.env` 的 `VITE_*` 变量，见 `.env.example`。
+
+**视图（`src/views/`）与对应组件**
+| 页面 | 视图 | 主要组件和样式 |
+|---|---|---|
+| 概览：星云 + 核心结论 | `OverviewView.tsx` | `components/LiteratureGalaxy.tsx`（交互）、`literatureGalaxyLayout.ts`（聚类布局）、`literatureGalaxyScene.ts`（three.js 场景与辉光）、`styles/overview.css` |
+| 文献库：检索、筛选、列表 | `LibraryView.tsx` | `QuickPeekDrawer.tsx`（速览抽屉）、`Badges.tsx`、`styles/explore.css` |
+| 详读 | `PaperDetailView.tsx` | `PaperReadingBrief.tsx`、`StudyPanels.tsx`、`FigureStack.tsx`、`Lightbox.tsx`、`ReadingFormula.tsx`（KaTeX）、`PdfDownloadButton.tsx`、`styles/reading.css` |
+| 对比 | `CompareView.tsx` | `CompareTray.tsx`、`data/presets.ts`、`styles/compare.css` |
+| 全站 | — | `Header.tsx`、`Footer.tsx`、`PassphraseGate.tsx`、`GlossaryText.tsx`（术语悬停解释，配 `reading-explanations.css`）、`HighlightedText.tsx` |
+
+- 设计令牌在 `src/styles/tokens.css`，全局样式在 `src/styles/global.css`。早期设计规范在 `docs/history/V3-DESIGN.md`，仅作历史参考。
+- `src/views/TeamsView.tsx` 已不再被引用（团队视图已并入概览星云），保留待维护者确认后删除。
+
+## 命令
+
+```sh
+npm ci
+npm run dev            # 本地开发
+npm run typecheck
+npm run build          # 类型检查 + 构建 + 复制离线启动器到 dist/
+npm run index:papers   # 书目或精读内容变动后重新生成 docs/PAPER-INDEX.md
+```
+
+Windows PowerShell 里写 `npm.cmd`。验收路径和检查项见 REQUIREMENTS.md 的「交付检查」。
+
+## 目录
+
+```
+AGENTS.md / CLAUDE.md   AI 入口（CLAUDE.md 只是引用本文件）
+REQUIREMENTS.md         现行需求、验收和进度（唯一的需求来源）
+README.md               面向人的项目介绍、运行方法、完整资料恢复
+docs/PAPER-INDEX.md     论文索引（自动生成）
+docs/history/           历史：T1 对话原文、子代理回报、V2 规格、V3 交接、视觉调研、早期设计规范
+docs/images/            T1 九张视觉参考图
+data/  schemas/         内容数据及其 schema
+src/                    前端源码，结构见上文
+scripts/                构建后处理、离线启动器、索引生成
+```
