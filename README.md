@@ -12,7 +12,7 @@ A4 研究一个具体问题：真实背景不断变化时，怎样让人读清�
 
 ## 接手开发
 
-读 [AI 接手入口与代码地图](AGENTS.md) 和 [两轮需求与验收进度](REQUIREMENTS.md)。论文按 key 查 [论文索引](docs/PAPER-INDEX.md)，历史文档在 `docs/history/`。完整工程在本机同级 a4-literature-hub。下方备份为 V3 历史版本。
+读 [AI 接手入口与代码地图](AGENTS.md) 和 [两轮需求与验收进度](REQUIREMENTS.md)。论文按 key 查 [论文索引](docs/PAPER-INDEX.md)，历史文档在 `docs/history/`。维护者本机的 a4-literature-hub 是本仓库的克隆，PDF、原图、批注和内部资料放在被忽略的目录里（见 AGENTS.md）。下方备份为 V3 历史版本。
 
 ## 运行工程
 

@@ -4,8 +4,9 @@
 
 ## 仓库是什么
 
-- 本机的完整工程在同级目录 `a4-literature-hub`，开发在那里做。保存当前改动后再构建。本仓库是公开快照，从完整工程单向同步经过检查的源码和展示字段。PDF、批注、内部清单和本机记录只留在完整工程里。
-- 本仓库的目录布局（`docs/`、本文件、论文索引）以本仓库为准，完整工程同步时请沿用，不要改回旧的 `handoff/`、`DESIGN.md`。
+- 本仓库就是工程本身，本机同级的 `a4-literature-hub` 是它的 git 克隆，不再单向复制。本机改完 `git push`，云端改完本机 `git pull`。开工前先 `git pull`，保存当前改动后再构建。
+- 私有资料放在本机被 `.gitignore` 排除的位置，绝不提交：`public/pdfs/`、`public/figures/`、`data/raw_annotations/`、`private/`（内部清单、本机记录等）、`.env`。云端克隆里没有这些，原图和 PDF 下载只能在本机验证。
+- 提交前用 `git status` 确认没有带进私有文件，也不要把论文内部字段写进 `data/`。
 
 ## 分工规矩
 
@@ -76,4 +77,5 @@ docs/images/            T1 九张视觉参考图
 data/  schemas/         内容数据及其 schema
 src/                    前端源码，结构见上文
 scripts/                构建后处理、离线启动器、索引生成
+private/                （仅本机，已忽略）内部清单与本机记录
 ```

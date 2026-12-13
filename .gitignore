@@ -11,3 +11,4 @@ data/raw_annotations/
 *.zip
 *.pdf
 *.sqlite*
+private/
