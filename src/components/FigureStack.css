@@ -1,0 +1,120 @@
+.figure-stack {
+  min-width: 0;
+}
+
+.figure-stack-sheet {
+  position: relative;
+  isolation: isolate;
+}
+
+.figure-stack-sheet.is-stacked {
+  margin-bottom: 10px;
+}
+
+.figure-stack-sheet.is-stacked::before,
+.figure-stack-sheet.is-stacked::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 9px -5px;
+  background: var(--bg-recessed);
+  border: var(--rule);
+  border-radius: var(--radius-lg);
+  pointer-events: none;
+}
+
+.figure-stack-sheet.is-stacked::before {
+  inset: 0 18px -9px;
+}
+
+.figure-stack .figure-preview {
+  margin: 0;
+  padding: 10px;
+  background: var(--bg-sheet);
+  border: var(--rule);
+  border-radius: var(--radius-lg);
+}
+
+.figure-stack .figure-preview .figure-image {
+  min-height: 0;
+  padding: 6px;
+  cursor: zoom-in;
+}
+
+.figure-stack .figure-preview .figure-image img {
+  height: 150px;
+  max-height: 150px;
+}
+
+.figure-stack .figure-preview .figure-zoom {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  justify-self: end;
+  gap: 4px;
+  padding: 2px 6px;
+  background: #ecf1f6;
+  box-shadow: none;
+  color: #202a38;
+  font-size: 11px;
+  line-height: 1.4;
+  opacity: 1;
+}
+
+.figure-stack .figure-zoom svg {
+  width: 12px;
+  height: 12px;
+}
+
+.figure-stack .figure-preview figcaption {
+  gap: 4px;
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.figure-stack .figure-preview figcaption strong {
+  font-size: 13px;
+}
+
+.figure-stack .figure-preview figcaption small {
+  font-size: 11px;
+}
+
+.figure-stack-pages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px 0 0;
+}
+
+.figure-stack-pages button {
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 2px 6px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  color: var(--ink-secondary);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.figure-stack-pages button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+.figure-stack-pages button:not(:disabled):hover {
+  background: var(--bg-hover);
+}
+
+.figure-stack-pages button[aria-current='true'] {
+  border-color: var(--brand-border);
+  background: var(--brand-surface);
+  color: var(--brand);
+  font-weight: 650;
+}

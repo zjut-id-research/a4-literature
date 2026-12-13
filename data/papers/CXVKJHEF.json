@@ -26,7 +26,6 @@
   "pdfFile": "pdfs/CXVKJHEF.pdf",
   "downloadFilename": "Erickson等-2021-An_extended_analysis_on_the_benefits_of.pdf",
   "pdfSizeMB": 3.88,
-  "pdfSha256": "c7bb582c95b671d856d235f1278cd08451b416a146bc83022dbc321945c9d277",
   "pageCount": 22,
   "categoryId": "3",
   "primaryTag": "3.3",
@@ -59,11 +58,63 @@
     }
   ],
   "verificationStatus": "full_text_verified",
-  "oneLineTakeaway": "第一项中，亮符号配暗底平均多读对约 0.7 行视力表，完成也更快。",
+  "oneLineTakeaway": "室内用第一代 HoloLens 辨认 C 形缺口时，亮符号配暗底比暗符号配亮底更容易辨认。",
   "researchQuestionBrief": "在透视头显里，亮符号配暗底会更好辨认吗？",
-  "experimentOverviewBrief": "两项室内实验使用 HoloLens 1。第一项有 19 人，在两档照明和三种背景海报下辨认 C 形缺口及评价界面。第二项有 12 人在不同虚拟距离辨认小特征，11 人纳入尺寸分析。",
+  "experimentOverviewBrief": "两项室内实验都用 HoloLens 1。第一项有 19 人，交叉比较两种界面明暗搭配、约 10 与 240 勒克斯两档照明和均匀灰色、灰度杂纹、彩色杂纹三种实体海报。第二项有 12 人在不同虚拟距离辨认细节，11 人纳入尺寸分析。",
   "mechanismExplanation": "作者提出，亮底可能因光散射模糊邻近暗符号的边缘。实验没有独立操控散射量。",
-  "figures": [],
+  "figures": [
+    {
+      "id": "CXVKJHEF-fig3",
+      "tier": "A_original_crop",
+      "src": "figures/CXVKJHEF-fig3.png",
+      "caption": "图 3 · 界面与实体背景",
+      "sourceAnchor": "原文 PDF 第 6 页图 3",
+      "oneLineRead": "同组左列是亮底，右列是暗底。上排现场照明较亮，下排较暗。",
+      "boundaryNote": "这是头显截图，辨认成绩见图 4。",
+      "placement": {
+        "section": "method"
+      }
+    },
+    {
+      "id": "CXVKJHEF-fig4",
+      "tier": "A_original_crop",
+      "src": "figures/CXVKJHEF-fig4.png",
+      "caption": "图 4 · 视力表缺口辨认",
+      "sourceAnchor": "原文 PDF 第 10 页图 4",
+      "oneLineRead": "绿色是暗底，蓝色是亮底。图 a 行数越高越好，图 b 错误数和图 c 用时越低越好。",
+      "boundaryNote": "用时针对视力表辨认。段落阅读速度需要另测。",
+      "placement": {
+        "section": "finding",
+        "heading": "亮符号配暗底有助于分辨细小缺口"
+      }
+    },
+    {
+      "id": "CXVKJHEF-fig6",
+      "tier": "A_original_crop",
+      "src": "figures/CXVKJHEF-fig6.png",
+      "caption": "图 6 · 选择暗底的参与者比例",
+      "sourceAnchor": "原文 PDF 第 12 页图 6",
+      "oneLineRead": "先读图 a 的总体偏好。白柱对应较亮照明，灰柱对应较暗照明。再横向比较三种海报。",
+      "boundaryNote": "柱高表示主观选择比例。",
+      "placement": {
+        "section": "finding",
+        "heading": "低照度环境里的暗底偏好较明显"
+      }
+    },
+    {
+      "id": "CXVKJHEF-fig8",
+      "tier": "A_original_crop",
+      "src": "figures/CXVKJHEF-fig8.png",
+      "caption": "图 8 · 不同虚拟距离的最小可辨特征",
+      "sourceAnchor": "原文 PDF 第 18 页图 8",
+      "oneLineRead": "看图 b 的两条线。横轴是虚拟距离的倒数，纵轴越低表示能辨认的特征越小。",
+      "boundaryNote": "均值曲线需结合第 7.1 节的统计检验阅读。",
+      "placement": {
+        "section": "finding",
+        "heading": "偏好暗底，不代表能辨认更小的缺口"
+      }
+    }
+  ],
   "experiments": [],
   "compareEligible": false,
   "facets": {
@@ -87,26 +138,26 @@
   "empiricalFindings": [
     {
       "headline": "亮符号配暗底有助于分辨细小缺口",
-      "claim": "第一项中，亮符号配暗底平均多读对约 0.7 行视力表，完成也更快。",
-      "sourceAnchor": "第 9–11 页，图 4",
+      "claim": "图 4a 比较能全部答对的最末一行。合并各背景与照明条件后，暗底亮符号平均到第 8.32 行，亮底暗符号到第 7.62 行。图 4b 和 4c 分别展示错误数和视力表用时。",
+      "sourceAnchor": "原文 PDF 第 10–11 页，第 4.1 节、图 4",
       "metricAndUnit": "无误辨认的最大行号、秒",
       "researchDetail": "暗底 8.32 行，亮底 7.62 行，F(1,18) = 9.20，p = 0.007。",
       "grade": "primary_empirical"
     },
     {
       "headline": "低照度环境里的暗底偏好较明显",
-      "claim": "低照度时暗底的可用性和偏好优势更明显；较亮且复杂背景下偏好分化。",
+      "claim": "暗房间里，参与者更常选择暗底。较亮房间里的选择随海报背景而变。图 6 的柱高是主观选择比例。",
       "sourceAnchor": "第 7、11–14 页，表 1、图 5–6",
       "metricAndUnit": "环境照度、量表与偏好",
       "researchDetail": "照度为 9.92 和 240.76 lx。",
       "grade": "primary_empirical"
     },
     {
-      "headline": "第二项的尺寸差异未达统计显著",
-      "claim": "第二项中，暗底下可辨特征平均较小，极性的尺寸主效应未达显著。12 人里有 10 人偏好暗底。",
+      "headline": "偏好暗底，不代表能辨认更小的缺口",
+      "claim": "第二项实验中，12 人有 10 人更喜欢暗底。但把符号调到刚能看清时，两种配色下的最小可辨缺口没有显著差异。",
       "sourceAnchor": "第 17–19 页，图 8、第 7.2 节",
       "metricAndUnit": "最小特征尺寸、喜欢暗底的人数",
-      "researchDetail": "偏好二项检验 p = 0.039，尺寸分析 n = 11。",
+      "researchDetail": "偏好二项检验 p = 0.039。最小可辨缺口的分析纳入 11 人，明暗搭配的主效应 p = 0.206。",
       "grade": "primary_empirical"
     }
   ],

@@ -21,18 +21,20 @@ function pointStyle([x, y]: Position, color: string): CSSProperties {
   return { left: `${50 + x * 50}%`, top: `${50 - y * 50}%`, '--lg-tint': color } as CSSProperties;
 }
 
-function drawStatic(canvas: HTMLCanvasElement, layout: GalaxyLayout, width: number, height: number) {
+function drawStatic(canvas: HTMLCanvasElement, layout: GalaxyLayout, width: number, height: number, light: boolean) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
   canvas.width = Math.round(width * ratio);
   canvas.height = Math.round(height * ratio);
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-  ctx.fillStyle = '#000';
-  ctx.fillRect(0, 0, width, height);
-  ctx.globalCompositeOperation = 'lighter';
+  if (!light) {
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, 0, width, height);
+    ctx.globalCompositeOperation = 'lighter';
+  }
   const { positions, colors, sizes, strength } = layout.dust;
-  for (let i = 0; i < strength.length; i++) {
+  for (let i = 0; !light && i < strength.length; i++) {
     const offset = i * 3;
     const x = width * (0.5 + positions[offset] * 0.5);
     const y = height * (0.5 - positions[offset + 1] * 0.5);
@@ -130,8 +132,10 @@ export function LiteratureGalaxy({ initialMode = 'fields' }: { initialMode?: Gal
     let scroll = 0;
     let usesPageScroll = false;
 
+    const isLight = () => document.documentElement.dataset.theme === 'light';
+
     function updateStatic(next: GalaxyLayout) {
-      drawStatic(poster, next, width, height);
+      drawStatic(poster, next, width, height, isLight());
       graph.querySelectorAll<HTMLElement>('[data-star-index]').forEach((node) => {
         const [x, y] = next.papers[Number(node.dataset.starIndex)].position;
         positionNode(node, width * (0.5 + x * 0.5), height * (0.5 - y * 0.5));
@@ -167,7 +171,7 @@ export function LiteratureGalaxy({ initialMode = 'fields' }: { initialMode?: Gal
       let progress: number;
       try {
         const disperse = clamp((scroll - .24) / .76, 0, 1);
-        progress = scene.draw(time, pitch, yaw, roll, disperse);
+        progress = scene.draw(time, pitch, yaw, roll, disperse, isLight());
       } catch (error) {
         console.warn('Literature galaxy could not render WebGL.', error);
         showStatic('unavailable');
@@ -256,6 +260,11 @@ export function LiteratureGalaxy({ initialMode = 'fields' }: { initialMode?: Gal
       }
     }
 
+    const themeObserver = new MutationObserver(() => {
+      if (!scene && width && height) updateStatic(layoutRef.current);
+      schedule();
+    });
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     const observer = new ResizeObserver(resize);
     observer.observe(stage);
     const intersection = new IntersectionObserver(([entry]) => {
@@ -273,6 +282,7 @@ export function LiteratureGalaxy({ initialMode = 'fields' }: { initialMode?: Gal
       generation++;
       cancelAnimationFrame(frame);
       observer.disconnect();
+      themeObserver.disconnect();
       intersection.disconnect();
       document.removeEventListener('visibilitychange', schedule);
       window.removeEventListener('scroll', onScroll);

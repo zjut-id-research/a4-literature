@@ -1,0 +1,35 @@
+.detail-hero .study-summary { margin-top: 14px; padding-top: 14px; }
+.study-summary { display: grid; grid-template-columns: 28% 1fr; gap: 32px; }
+.study-summary h2 { font-size: 16px; line-height: 1.6; margin: 0 0 9px; }
+.study-summary h2 small { font-size: 12px; color: var(--ink-muted); font-weight: 400; margin-left: 6px; }
+.study-summary p { margin: 0 0 8px; font-size: 15px; line-height: 1.8; text-wrap: pretty; }
+.study-summary strong { color: var(--brand); font-size: 13px; font-weight: 650; }
+.study-abstract { border-left: var(--rule); padding-left: 28px; }
+.study-abstract ul { list-style: none; padding: 0; margin: 0; }
+.study-abstract li { display: grid; grid-template-columns: 4.2em 1fr; gap: 10px; line-height: 1.7; font-size: 14px; }
+.study-abstract li + li { margin-top: 6px; }
+.study-abstract li strong { line-height: 1.83; }
+.study-panel.with-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(32%, 336px);
+  align-items: start;
+  gap: clamp(24px, 4vw, 64px);
+}
+.study-text { min-width: 0; max-width: 54em; }
+.study-text article + article { margin-top: 17px; border-top: var(--rule); padding-top: 17px; }
+.study-text h3 { font-size: 17px; line-height: 1.55; }
+.study-text p { margin: 5px 0; line-height: 1.75; color: var(--ink-secondary); }
+.study-text a, .study-stats summary { color: var(--brand); }
+.study-stats summary { cursor: pointer; width:fit-content; margin-top: 8px; font-size: 13px; }
+.study-stats p { font-size: 14px; }
+.study-figures { position: sticky; top: 86px; min-width: 0; }
+.study-evidence { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+.study-evidence button {
+  background: transparent; border: var(--rule); border-radius: 6px; padding: 4px 9px;
+  color: var(--brand); font-size: 13px; cursor: pointer;
+}
+.study-evidence button:is(:hover,[aria-pressed=true]) {
+  background: color-mix(in srgb, var(--brand) 12%, transparent);
+  border-color: color-mix(in srgb, var(--brand) 48%, transparent);
+}
+.study-evidence small { margin-left: 3px; }

@@ -17,6 +17,8 @@ import { CategoryBadge, PriorityBadge, TriStateCell } from '../components/Badges
 import { FigurePreview } from '../components/FigurePreview';
 import { GlossaryScopeProvider, GlossaryText } from '../components/GlossaryText';
 import { DesignQuestion, getReadingBrief, PaperReadingBrief } from '../components/PaperReadingBrief';
+import { phaseOneReading } from '../phaseOneReading';
+import { StudyPanels } from '../components/StudyPanels';
 import { Lightbox } from '../components/Lightbox';
 import { PdfDownloadButton } from '../components/PdfDownloadButton';
 import type { Core10Key, Deep12Key, PaperExperiment, PaperFigure, PaperRecord } from '../types';
@@ -27,7 +29,14 @@ const DETAIL_TABS = [
   { id: 'a4', label: 'A4 与关联文献' },
 ] as const;
 
-type DetailTab = (typeof DETAIL_TABS)[number]['id'];
+const STUDY_TABS = [
+  { id: 'method', label: '实验方法' },
+  { id: 'findings', label: '核心发现' },
+  { id: 'boundaries', label: '适用边界' },
+  { id: 'a4', label: '与 A4 的关联' },
+] as const;
+
+type DetailTab = (typeof STUDY_TABS)[number]['id'];
 
 const DESIGN_SECTIONS = [
   { sourceType: 'paper_explicit', title: '作者提出的设计建议' },
@@ -191,14 +200,22 @@ export function PaperDetailView({ paperKey }: { paperKey: string }) {
   const paper = papersByKey.get(paperKey);
   const [localResearch, setLocalResearch] = useState<boolean | null>(null);
   useEffect(() => setLocalResearch(null), [audienceMode]);
-  const [activeTab, setActiveTab] = useState<DetailTab>(() => {
+  const study = phaseOneReading[paperKey];
+  const [requestedTab, setActiveTab] = useState<DetailTab>(() => {
     const tab = route.params.get('tab');
+    if (study && tab === 'method') return 'method';
     return tab === '2' || tab === 'boundaries'
       ? 'boundaries'
       : tab === '3' || tab === 'a4'
         ? 'a4'
         : 'findings';
   });
+  const hideA4 = Boolean(study && audienceMode !== 'research');
+  const activeTab = hideA4 && requestedTab === 'a4' ? 'findings' : requestedTab;
+  useEffect(() => {
+    if (hideA4 && requestedTab === 'a4') setActiveTab('findings');
+  }, [hideA4, requestedTab]);
+  const tabs = study ? (hideA4 ? STUDY_TABS.slice(0, 3) : STUDY_TABS) : DETAIL_TABS;
   const [experimentIndex, setExperimentIndex] = useState(0);
   const [lightboxId, setLightboxId] = useState<string | null>(null);
 
@@ -322,7 +339,24 @@ export function PaperDetailView({ paperKey }: { paperKey: string }) {
               </a>
             )}
           </div>
-          {brief ? (
+          {study ? (
+            <div className="hero-summary study-summary">
+              <section className="study-questions">
+                <h2>研究问题 <small>{study.questionSource}</small></h2>
+                {study.questions.map((question, i) => (
+                  <p key={question}>{study.questions.length > 1 && <strong>RQ{i + 1} </strong>}<GlossaryText abstract text={question} /></p>
+                ))}
+              </section>
+              <section className="study-abstract">
+                <h2>中文摘要 <small>原文第 1 页 · 分点译述</small></h2>
+                <ul>
+                  {study.abstract.map(([label, text]) => (
+                    <li key={label}><strong>{label}</strong><span><GlossaryText abstract text={text} /></span></li>
+                  ))}
+                </ul>
+              </section>
+            </div>
+          ) : brief ? (
             <PaperReadingBrief paper={paper} brief={brief} />
           ) : paper.oneLineTakeaway && (
             <p className="hero-summary"><GlossaryText text={paper.oneLineTakeaway} /></p>
@@ -342,7 +376,7 @@ export function PaperDetailView({ paperKey }: { paperKey: string }) {
                 </button>
               )}
             </div>
-            {hasParams && (
+            {!study && hasParams && (
               <button
                 type="button"
                 className="btn btn-subtle local-detail-toggle"
@@ -363,9 +397,9 @@ export function PaperDetailView({ paperKey }: { paperKey: string }) {
           className="detail-tabs sliding-control"
           role="tablist"
           aria-label="文献内容"
-          style={{ '--active-index': DETAIL_TABS.findIndex(({ id }) => activeTab === id) } as CSSProperties}
+          style={{ '--items': tabs.length, '--active-index': tabs.findIndex(({ id }) => activeTab === id) } as CSSProperties}
         >
-          {DETAIL_TABS.map(({ id, label }, index) => (
+          {tabs.map(({ id, label }, index) => (
             <button
               type="button"
               key={id}
@@ -377,12 +411,12 @@ export function PaperDetailView({ paperKey }: { paperKey: string }) {
               aria-controls={'panel-' + id}
               onClick={() => setActiveTab(id)}
               onKeyDown={(event) => {
-                const last = DETAIL_TABS.length - 1;
+                const last = tabs.length - 1;
                 const next =
                   event.key === 'ArrowRight'
-                    ? (index + 1) % DETAIL_TABS.length
+                    ? (index + 1) % tabs.length
                     : event.key === 'ArrowLeft'
-                      ? (index + last) % DETAIL_TABS.length
+                      ? (index + last) % tabs.length
                       : event.key === 'Home'
                         ? 0
                         : event.key === 'End'
@@ -390,7 +424,7 @@ export function PaperDetailView({ paperKey }: { paperKey: string }) {
                           : -1;
                 if (next < 0) return;
                 event.preventDefault();
-                const nextId = DETAIL_TABS[next].id;
+                const nextId = tabs[next].id;
                 setActiveTab(nextId);
                 document.getElementById('tab-' + nextId)?.focus();
               }}
@@ -400,6 +434,10 @@ export function PaperDetailView({ paperKey }: { paperKey: string }) {
           ))}
         </div>
 
+        {study ? (
+          <StudyPanels key={activeTab} paper={paper} study={study} tab={activeTab}
+            research={globalResearch} onOpen={openFigure} related={related} />
+        ) : <>
         <div
           id="panel-findings"
           role="tabpanel"
@@ -669,6 +707,7 @@ export function PaperDetailView({ paperKey }: { paperKey: string }) {
           )}
         </div>
 
+        </>}
         {lightboxIndex >= 0 && (
           <Lightbox figures={gallery} initialIndex={lightboxIndex} onClose={() => setLightboxId(null)} />
         )}

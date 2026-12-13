@@ -1,4 +1,4 @@
-﻿import { createContext, Fragment, useContext, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { createContext, Fragment, useContext, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { Pin, PinOff, X } from 'lucide-react';
@@ -15,6 +15,21 @@ interface Explanation {
 }
 
 const readerTerms: (Explanation & { aliases: string[] })[] = [
+  {
+    title: 'C 形缺口',
+    aliases: [],
+    description: '视力表上的圆环留了一个开口。参与者判断开口朝哪边，能辨认的开口越小，说明能分辨的细节越细。',
+  },
+  {
+    title: '界面明暗搭配',
+    aliases: [],
+    description: '也叫对比极性。这里比较亮符号配暗底和暗符号配亮底。',
+  },
+  {
+    title: 'HSB',
+    aliases: [],
+    description: 'HSB 用色相、饱和度和亮度设置描述颜色。这里的亮度百分比是设备设置值。',
+  },
   {
     title: '色块大小',
     aliases: [],
@@ -138,7 +153,30 @@ for (const item of [
   }
 }
 
-const pattern = [...surfaces.keys()]
+const abstractSurfaces = new Map(surfaces);
+for (const [title, description] of [
+  ['字符感知亮度', '这篇论文用 HSB 颜色设置中的 B 值区分字色明暗。百分比表示软件设置，不能直接当作进入眼睛的光强。'],
+  ['环境照度', '落在测量平面上的环境光有多少，用勒克斯（lx）表示。本研究在眼睛所在位置测量。'],
+  ['MNREAD', '一种逐级减小字号、同时记录阅读用时和错误的阅读视力测试。这里借用它的流程测试汉字。'],
+  ['阅读视力', '考虑读错的字数后，估计读者能读清多小的字。这里用 logMAR 表示，数值越小，能读的字越小。'],
+  ['临界字号', '仍能保持最大阅读速度的最小字号。字再小，可能还认得出，但阅读速度会下降。'],
+  ['最大阅读速度', '读者能达到的最快阅读速度。本文用五个字的朗读时间和正确率计算。'],
+  ['交互作用', '一个因素的影响会随另一个因素变化。例如房间变亮时，较暗和较亮的绿字对字号的要求变化不同。'],
+  ['背景未对齐', '虚拟色块比背后的实体色面小，二者边缘不重合，色块周围还能看到一圈背景。'],
+  ['加光式 AR', '显示器的光和透过镜片的环境光一起进入眼睛。虚拟图形越暗，背后的实景就越明显。'],
+  ['颜色外观', '人眼实际感受到的明暗、色相和鲜艳程度。同样的光放在不同背景上，看起来可能不同。'],
+  ['颜色匹配', '调节一个参照色块，直到它与目标色块看起来相同，再记录调出的颜色。'],
+  ['广义线性混合效应模型', '一种能同时估计实验条件影响和个体差异的统计模型，适合分析同一个人多次完成任务的数据。'],
+  ['CIECAM16-UCS', '一种用三个坐标描述颜色的空间。三个方向分别表示明暗、红绿和黄蓝，坐标距离用来估计人眼感受到的色差。'],
+  ['颜色诱导', '周围环境的颜色改变了中心色块看起来的颜色。'],
+  ['线性相加模型', '把前景和背景各自的光学测量值直接相加，用来预测叠加后的颜色。'],
+  ['暗色模式', '本文指在暗底上显示亮色符号。透视头显中的暗底仍能透出真实环境。'],
+  ['视敏度', '分辨细小视觉细节的能力。本文让参与者辨认 C 形圆环的缺口方向。'],
+  ['可用性', '用户对操作是否方便、体验是否良好的评价。研究通过问卷收集，与视力表成绩分开记录。'],
+]) abstractSurfaces.set(title.toLowerCase(), { title, description });
+
+function termPattern(dictionary: typeof surfaces) {
+  return [...dictionary.keys()]
   .sort((a, b) => b.length - a.length)
   .map((surface) => {
     const escaped = surface.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -146,6 +184,10 @@ const pattern = [...surfaces.keys()]
       .replace(/[A-Za-z0-9]$/, '$&(?![A-Za-z0-9])');
   })
   .join('|');
+
+}
+const pattern = termPattern(surfaces);
+const abstractPattern = termPattern(abstractSurfaces);
 
 interface ActiveExplanation {
   explanation: Explanation;
@@ -423,7 +465,8 @@ export function GlossaryScopeProvider({ scopeKey, children }: { scopeKey: string
   return <ExplanationScope key={scopeKey} disabled={!glossaryEnabled}>{children}</ExplanationScope>;
 }
 
-export function GlossaryText({ text, findingPhrases, highlight = false }: {
+export function GlossaryText({ text, findingPhrases, highlight = false, abstract = false }: {
+  abstract?: boolean;
   text: string;
   findingPhrases?: readonly string[];
   highlight?: boolean;
@@ -432,7 +475,8 @@ export function GlossaryText({ text, findingPhrases, highlight = false }: {
   const scope = useContext(ExplanationContext);
   if (!text) return null;
 
-  const matchTerms = glossaryEnabled && scope && pattern;
+  const dictionary = abstract ? abstractSurfaces : surfaces;
+  const matchTerms = glossaryEnabled && scope && (abstract ? abstractPattern : pattern);
   const seen = new Set<Explanation>();
   const plainText = (part: string, key?: number) => highlight ? <HighlightedText key={key} text={part} /> : part;
 
@@ -440,8 +484,8 @@ export function GlossaryText({ text, findingPhrases, highlight = false }: {
     if (!matchTerms) return plainText(part);
     const nodes: ReactNode[] = [];
     let offset = 0;
-    for (const match of part.matchAll(new RegExp(pattern, 'giu'))) {
-      const explanation = surfaces.get(match[0].toLowerCase());
+    for (const match of part.matchAll(new RegExp(abstract ? abstractPattern : pattern, 'giu'))) {
+      const explanation = dictionary.get(match[0].toLowerCase());
       if (!explanation || seen.has(explanation)) continue;
       if (match.index > offset) nodes.push(plainText(part.slice(offset, match.index), offset));
       offset = match.index + match[0].length;

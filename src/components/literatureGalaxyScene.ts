@@ -26,6 +26,7 @@ const vertexShader = /* glsl */ `
 
 const fragmentShader = /* glsl */ `
   uniform bool uPaper;
+  uniform bool uLight;
   varying vec3 vTint;
   varying float vStrength;
 
@@ -34,6 +35,13 @@ const fragmentShader = /* glsl */ `
     float r2 = dot(p, p);
     float edge = 1.0 - smoothstep(0.68, 1.0, r2);
     if (edge <= 0.0 || vStrength <= 0.0) discard;
+
+    if (uLight) {
+      float core = 1.0 - smoothstep(0.095, 0.23, r2);
+      float halo = exp(-r2 * 4.5) * 0.20;
+      gl_FragColor = vec4(vTint * 0.72, min(1.0, core + halo) * min(1.0, vStrength) * edge);
+      return;
+    }
 
     if (uPaper) {
       float core = exp(-r2 * 38.0);
@@ -60,7 +68,7 @@ function makePointLayer(source: GalaxyParticles, paper: boolean) {
     geometry.setAttribute(name, attribute.setUsage(THREE.DynamicDrawUsage));
   }
   const material = new THREE.ShaderMaterial({
-    uniforms: { uPixelRatio: { value: 1 }, uPaper: { value: paper }, uDisperse: { value: 0 } },
+    uniforms: { uPixelRatio: { value: 1 }, uPaper: { value: paper }, uLight: { value: false }, uDisperse: { value: 0 } },
     vertexShader, fragmentShader, transparent: true, depthTest: false, depthWrite: false,
     blending: THREE.AdditiveBlending,
   });
@@ -92,12 +100,12 @@ function makePointLayer(source: GalaxyParticles, paper: boolean) {
 
 export function createGalaxyScene(host: HTMLDivElement, initial: GalaxyLayout, onContextLost: () => void) {
   const canvas = document.createElement('canvas');
-  const context = canvas.getContext('webgl2', { alpha: false, depth: false, antialias: false });
+  const context = canvas.getContext('webgl2', { alpha: true, depth: false, antialias: false });
   if (!context?.getExtension('EXT_color_buffer_float')) {
     context?.getExtension('WEBGL_lose_context')?.loseContext();
     return null;
   }
-  const renderer = new THREE.WebGLRenderer({ canvas, context, alpha: false, antialias: false });
+  const renderer = new THREE.WebGLRenderer({ canvas, context, alpha: true, antialias: false });
   renderer.setClearColor(0x000000);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.13;
@@ -197,7 +205,7 @@ export function createGalaxyScene(host: HTMLDivElement, initial: GalaxyLayout, o
     linesMaterial.opacity = opacity * 0.25;
   }
 
-  function draw(time: number, pitch: number, yaw: number, roll: number, disperse: number) {
+  function draw(time: number, pitch: number, yaw: number, roll: number, disperse: number, light: boolean) {
     const next = Math.min(1, Math.max(0, (time - started) / duration));
     const eased = next * next * (3 - 2 * next);
     if (next !== progress) {
@@ -214,7 +222,13 @@ export function createGalaxyScene(host: HTMLDivElement, initial: GalaxyLayout, o
     dust.material.uniforms.uDisperse.value = disperse;
     stars.material.uniforms.uDisperse.value = disperse;
     updateLines(eased ** 2 * (1 - disperse));
-    composer.render();
+    dust.mesh.visible = !light;
+    stars.material.uniforms.uLight.value = light;
+    stars.material.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending;
+    linesMaterial.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending;
+    renderer.setClearAlpha(light ? 0 : 1);
+    if (light) renderer.render(scene, camera);
+    else composer.render();
     return next;
   }
 
