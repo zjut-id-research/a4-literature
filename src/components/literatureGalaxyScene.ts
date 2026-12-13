@@ -15,8 +15,7 @@ const vertexShader = /* glsl */ `
   varying float vStrength;
 
   void main() {
-    vec3 drift = vec3(position.x * .42, position.y * .34 - .18, position.z * .24);
-    vec4 view = modelViewMatrix * vec4(position + drift * uDisperse, 1.0);
+    vec4 view = modelViewMatrix * vec4(position, 1.0);
     gl_Position = projectionMatrix * view;
     float depth = clamp(1.0 + (view.z + 5.0) * 0.21, 0.70, 1.30);
     gl_PointSize = aSize * uPixelRatio * depth;
@@ -208,6 +207,9 @@ export function createGalaxyScene(host: HTMLDivElement, initial: GalaxyLayout, o
     }
     const turn = Math.sin(Math.PI * next);
     rotation.rotation.set(pitch + turn * 0.19, yaw - turn * 0.24, roll + turn * 0.095);
+    // Use the same world transform for particles, lines, and projected hit targets.
+    content.scale.set((width / height) * (1 + .42 * disperse), 1 + .34 * disperse, 1 + .24 * disperse);
+    content.position.y = -.18 * disperse;
     rotation.updateMatrixWorld(true);
     dust.material.uniforms.uDisperse.value = disperse;
     stars.material.uniforms.uDisperse.value = disperse;
