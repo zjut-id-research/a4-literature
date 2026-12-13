@@ -1,0 +1,381 @@
+{
+  "zoteroKey": "L5UTPIML",
+  "title": "Predicting text legibility over textured digital backgrounds for a monocular optical see-through display",
+  "titleZh": "单目光学透视显示在纹理数字背景下的文本可读性预测模型",
+  "year": 2017,
+  "venue": "Presence: Teleoperators and Virtual Environments",
+  "itemType": "journalArticle",
+  "authors": [
+    "Vito Modesto Manghisi",
+    "Michele Gattullo",
+    "Michele Fiorentino",
+    "Antonio Emmanuele Uva",
+    "Francescomaria Marino",
+    "Vitoantonio Bevilacqua",
+    "Giuseppe Monno"
+  ],
+  "normalizedAuthors": [
+    "Vito Modesto Manghisi",
+    "Michele Gattullo",
+    "Michele Fiorentino",
+    "Antonio E. Uva",
+    "Francescomaria Marino",
+    "Vitoantonio Bevilacqua",
+    "Giuseppe Monno"
+  ],
+  "teamId": "bari_poliba",
+  "doi": "10.1162/pres_a_00285",
+  "pdfFile": "pdfs/L5UTPIML.pdf",
+  "downloadFilename": "Manghisi等-2017-Predicting_text_legibility_over_textured_digital.pdf",
+  "pdfSizeMB": 0.67,
+  "pageCount": 15,
+  "categoryId": "2",
+  "primaryTag": "2.2",
+  "secondaryTags": [
+    "3.1"
+  ],
+  "archetype": "empirical",
+  "priority": "P0",
+  "rqMapping": [
+    "RQ1",
+    "RQ3"
+  ],
+  "relatedVersions": [],
+  "verificationStatus": "full_text_verified",
+  "facets": {
+    "deviceType": [
+      "ost_hmd"
+    ],
+    "stimulusType": [
+      "short_text_reading"
+    ],
+    "backgroundType": [
+      "textured_cluttered",
+      "real_indoor_outdoor"
+    ],
+    "lightingCondition": [
+      "indoor_office"
+    ],
+    "motionState": "static",
+    "compensationMechanism": [
+      "none_diagnostic_only"
+    ]
+  },
+  "oneLineTakeaway": "在白字与背景反差较充足时，文字背后的局部纹理仍与这 13 张工业背景图上的主观辨认难易有关。",
+  "researchQuestionBrief": "白字和背景已有较强的明暗反差时，能从文字背后的纹理判断哪些背景更难读吗？",
+  "experimentOverviewBrief": "19 人坐着透过固定的单目光学透视设备，看没有底板和描边的白色字母串。研究者在校色屏幕上呈现 13 张工业照片，请参与者用 1–5 分评价辨认难易，再把每张图的评分中位数与文字背后的 37 个图像指标作比较。",
+  "mechanismExplanation": "透过光学透视设备看字时，文字笔画和背后的纹理同时进入视野。整幅图的平均亮度会掩盖局部起伏，所以作者只取文字投影区，并把区块向四周各扩一字高。指标只从这块背景原图计算。",
+  "keyMetrics": [
+    {
+      "label": "主实验参与者",
+      "value": "19 人"
+    },
+    {
+      "label": "用于排序的工业照片",
+      "value": "13 张"
+    },
+    {
+      "label": "纹理指标最高相关强度",
+      "value": "|ρ| = 0.947"
+    }
+  ],
+  "empiricalFindings": [
+    {
+      "headline": "白字反差充足时，局部纹理仍与辨认难易有关",
+      "claim": "同一款眼镜和白字设置下，文字背后的局部纹理能帮助区分哪张工业照片更难读。37 个候选指标中，26 个按文中的判据与主观评分显著相关。",
+      "sourceAnchor": "PDF 第 10–12 页，第 5 节、图 9–10、表 3",
+      "metricAndUnit": "13 张图的评分中位数与指标做 Spearman 秩相关，FR6 |ρ| = 0.947，GSD |ρ| = 0.915。",
+      "researchDetail": "FR6 表示 Haralick 第 6 项纹理特征在四个方向的估计值极差。GSD 是四个方向滤波结果标准差的平均。作者以 |ρ| > 0.56 判定显著，未报告多重比较校正或独立背景样本验证。相关系数是排序关联强度，不能折算成识读正确率。",
+      "grade": "primary_empirical"
+    },
+    {
+      "headline": "只量文字背后像素的明暗起伏，也有较高相关",
+      "claim": "只计算文字背后像素亮度分量的起伏，和辨认难易的排序也有较高相关。这个简单指标的相关强度高于原 Tanaka 指标。",
+      "sourceAnchor": "PDF 第 5 页表 1，第 11–13 页表 3、图 12",
+      "metricAndUnit": "Spearman 相关绝对值，TY 0.867，原 Tanaka T 0.737。",
+      "researchDetail": "TY 为 YCbCr 的 Y 分量方差。它从背景数字图像计算，与眼位测到的白字亮度和背景亮度之比是两项指标。原文第 11 页报告后者与主观评分的 Spearman 相关系数为 0.18，该结果来自预先控制在较高对比的照片条件。",
+      "grade": "primary_empirical"
+    },
+    {
+      "headline": "三处实景和对应照片的评分未检出差异",
+      "claim": "在三种工业纹理、显示器亮度调到接近实景的条件下，10 人对真实背景和对应照片的辨认评分未检出显著差异。",
+      "sourceAnchor": "PDF 第 7–8 页，第 4.2 节、图 6",
+      "metricAndUnit": "Kruskal–Wallis 检验，三个背景分别为 p = 0.105、0.131、0.565。",
+      "researchDetail": "显示器亮度调至接近实景（约 60 cd/m²）。这项小样本对照没有报告等效性检验，结果仅覆盖这三组配对背景。",
+      "grade": "primary_empirical"
+    }
+  ],
+  "applicableBoundaries": [
+    {
+      "dimension": "task_duration_cognitive",
+      "detail": "主要结果来自固定单目设备、受控室内亮度和无遮罩白字的主观评分。真实场景里的短消息正确率、漏读、阅读用时和现实目标辨认需要分别测量。",
+      "sourceAnchor": "PDF 第 6–10 页，第 4.2、4.2.1、4.4 节，以及第 12–14 页第 6 节"
+    },
+    {
+      "dimension": "background_feature",
+      "detail": "工业照片在校色 LCD 上静态呈现，虚字焦平面对准屏幕。研究只用三处工业实景做了附加比较，真实视野里的高光、景深和移动视点都需要复测。",
+      "sourceAnchor": "PDF 第 6–8 页，第 4.2 节、图 6，以及第 13 页第 6 节"
+    },
+    {
+      "dimension": "stimulus_color_luminance",
+      "detail": "主实验固定白字及 29 角分字高，图 8 所列 13 张照片的实测亮度对比范围为 7.9:1–35.3:1。另测全白屏为 4.90:1。其他字色、字号、亮度与软件白遮罩档位需要另测。",
+      "sourceAnchor": "PDF 第 8–10 页，第 4.2.1 节、图 8，以及第 12 页第 6 节"
+    }
+  ],
+  "enterpriseImplications": [
+    {
+      "content": "A4 能否用文字预计出现的位置筛出复杂肌理场景？可先取文字区及四周一字高，对背景图计算局部明暗起伏，同时分开记录目标眼镜的眼位亮度对比，再用同一批短消息复测正确率与主观困难。",
+      "sourceType": "careful_extrapolation",
+      "sourceAnchor": "PDF 第 5–6 页，第 3 节、图 3，以及第 11–14 页表 3、第 6 节",
+      "a4Relevance": "为 RQ1 和 RQ3 提供可复查的背景筛选办法。纹理排序用来挑选实测点位，遮罩档位和识读达标线由 A4 数据确定。"
+    },
+    {
+      "content": "作者提议扩大工业背景库，先用 FR6、GSD 和 TY 对背景进行分级，再探索各级纹理适用的文字方案。",
+      "sourceType": "paper_explicit",
+      "sourceAnchor": "PDF 第 14 页，第 6 节末及第 7 节",
+      "a4Relevance": "提供候选指标和后续验证思路。本文未比较补偿方案。"
+    }
+  ],
+  "figures": [],
+  "compareEligible": true,
+  "experiments": [
+    {
+      "expId": "exp1",
+      "expLabel": "13 张工业照片与白字辨认评分",
+      "summary": "19 人评价每张照片上的白字，作者用跨照片排序的相关检验筛选 37 个局部图像指标。",
+      "core10": {
+        "deviceAndOptics": {
+          "status": "reported",
+          "value": "固定在支架上的 Liteye LE 750A 单目 OLED 光学透视头显，800 × 600 px，60 Hz，对角视场 28°。背景来自校色的 24 英寸 Dell UltraSharp 2408WFP LCD。",
+          "sourceAnchor": "PDF 第 6–7 页，第 4.2 节、图 5"
+        },
+        "sampleSizeAndDemographics": {
+          "status": "reported",
+          "value": "19 人：17 男、2 女，21–47 岁，平均 26 岁（SD 9.24）；11 人裸眼视力正常，其余经眼镜矫正。",
+          "sourceAnchor": "PDF 第 6 页，第 4.1 节"
+        },
+        "experimentalDesign": {
+          "status": "reported",
+          "value": "同一参与者浏览并评价 13 张背景图，逐图取评分中位数再与图像指标做相关。",
+          "sourceAnchor": "PDF 第 9–11 页，第 4.4、5 节、表 2"
+        },
+        "independentVariables": {
+          "status": "reported",
+          "value": "13 张纹理各异的工业背景照片。候选预测量为文字覆盖区内的 37 个背景图像指标。",
+          "sourceAnchor": "PDF 第 5–7、10–11 页，表 1–2、图 3–4、第 5 节"
+        },
+        "dependentVariables": {
+          "status": "reported",
+          "value": "每个背景的主观辨认程度评分为 1–5 分，由 19 人评分取中位数。未记录客观读字正确率或阅读速度。",
+          "sourceAnchor": "PDF 第 9–11 页，第 4.4、5 节、表 2、图 9"
+        },
+        "stimulusSpec": {
+          "status": "reported",
+          "value": "三行随机生成、大小写交替的字母串。白色等宽无衬线字，16 px，字高 29 角分，笔画宽 5 角分。",
+          "sourceAnchor": "PDF 第 8–9 页，第 4.2.1、4.4 节"
+        },
+        "backgroundCondition": {
+          "status": "reported",
+          "value": "13 张 1600 × 1000 px 工业背景照片，校色 LCD 固定设置、原尺寸显示。计算区为文字投影区四周各扩一字高，原图中为 200 × 200 px。",
+          "sourceAnchor": "PDF 第 6–7、10–11 页，第 3、4.2、5 节、图 3–4"
+        },
+        "ambientIlluminance": {
+          "status": "reported",
+          "value": "实验室照度 400 lx。主实验受测照片中，文字区域的最高屏幕亮度约 55 cd/m²。",
+          "sourceAnchor": "PDF 第 8 页，第 4.2 节"
+        },
+        "taskAndMotionState": {
+          "status": "reported",
+          "value": "坐姿看静态照片，键盘换图。先找最易读和最难读的背景，再为每张图评分。",
+          "sourceAnchor": "PDF 第 7、9–10 页，第 4.2、4.4 节"
+        },
+        "keyQuantitativeResult": {
+          "status": "reported",
+          "value": "26/37 个指标达到文中相关判据。FR6 |ρ| = 0.947，GSD 0.915，TY 0.867，原 Tanaka T 0.737。",
+          "sourceAnchor": "PDF 第 11–13 页，第 5–6 节、表 3、图 10–12"
+        }
+      },
+      "deep12": {
+        "displayPeakLuminanceAndCalibration": {
+          "status": "reported",
+          "value": "头显规格最大亮度 300 cd/m²。LCD 校色，研究者用 Konica Minolta CS-200 测量文字区域亮度，并从镜片后测白场与黑场亮度。",
+          "sourceAnchor": "PDF 第 6–9 页，第 4.2、4.2.1 节、图 7"
+        },
+        "virtualFocalDistance": {
+          "status": "reported",
+          "value": "LCD 距眼 1.3 m，逐人调屈光度使虚像对焦到 LCD。",
+          "sourceAnchor": "PDF 第 6、8 页，第 4.2 节"
+        },
+        "colorSpaceAndContrastFormula": {
+          "status": "reported",
+          "value": "TY 是 YCbCr 的 Y 分量方差。光学亮度对比用 Lmax/Lmin 测量，其中 Lmax、Lmin 分别为开启白场和显示黑场时透过头显测得的亮度。",
+          "sourceAnchor": "PDF 第 5、9 页，第 3、4.2.1 节、表 1、图 7"
+        },
+        "alphaBlendingOrMaskSpec": {
+          "status": "reported",
+          "value": "刺激固定为无底板、无描边白字，未操纵透明度。",
+          "sourceAnchor": "PDF 第 8 页，第 4.2.1 节"
+        },
+        "viewingAngleAndEccentricity": {
+          "status": "reported",
+          "value": "单目、优势眼观察；字高 29 角分，笔画宽 5 角分。头显和背景屏上的十字用于对准。",
+          "sourceAnchor": "PDF 第 7–8 页，第 4.2、4.2.1 节"
+        },
+        "exposureDurationAndPacing": {
+          "status": "reported",
+          "value": "先练习 3 分钟。正式评分不限时，可切回其他背景并修改评分。",
+          "sourceAnchor": "PDF 第 10 页，第 4.4 节"
+        },
+        "controlVariablesAndRandomization": {
+          "status": "reported",
+          "value": "头显固定于支架，匹配焦平面与位置，固定字色、字高和 LCD 设置。13 张图实测亮度对比 7.9:1–35.3:1。字母串随机生成，未说明背景呈现顺序是否随机。",
+          "sourceAnchor": "PDF 第 6–10 页，第 4.2、4.2.1、4.4 节、图 8"
+        },
+        "realWorldInterferenceMetric": {
+          "status": "not_applicable",
+          "value": null,
+          "sourceAnchor": null
+        },
+        "visualFatigueAndComfortMetric": {
+          "status": "not_applicable",
+          "value": null,
+          "sourceAnchor": null
+        },
+        "statisticalMethodAndEffectSize": {
+          "status": "reported",
+          "value": "以 13 张图为分析单位，37 个候选指标分别对评分中位数做 Spearman 秩相关。表 3 列 |ρ|，文中以 |ρ| > 0.56 判显著。亮度对比与评分相关系数为 0.18。",
+          "sourceAnchor": "PDF 第 10–12 页，第 5–6 节、表 2–3"
+        },
+        "ecologicalValidityAndLimitations": {
+          "status": "reported",
+          "value": "主实验只用一台单目设备、静态照片和一种白字。论文指出照片与实景在景深失焦和动态范围上有差异。",
+          "sourceAnchor": "PDF 第 12–14 页，第 6 节"
+        },
+        "a4DirectBenchmarkMapping": {
+          "status": "not_applicable",
+          "value": null,
+          "sourceAnchor": null
+        }
+      }
+    },
+    {
+      "expId": "exp2",
+      "expLabel": "三处实景与对应照片的附加对照",
+      "summary": "10 人评价三处不同纹理的真实工业背景及其亮度匹配照片，比较照片呈现是否改变辨认评分。",
+      "core10": {
+        "deviceAndOptics": {
+          "status": "reported",
+          "value": "将显示对应照片的 LCD 放在真实工业背景前，通过光学透视装置看文字并比较两种背景。",
+          "sourceAnchor": "PDF 第 7–8 页，第 4.2 节、图 5–6"
+        },
+        "sampleSizeAndDemographics": {
+          "status": "reported",
+          "value": "10 人：7 男、3 女，25–46 岁，平均 32 岁（SD 6.97）；4 人裸眼视力正常，其余经眼镜矫正。",
+          "sourceAnchor": "PDF 第 8 页，第 4.2 节"
+        },
+        "experimentalDesign": {
+          "status": "reported",
+          "value": "同一批参与者在实景及对应照片两类条件下给三处背景评分。",
+          "sourceAnchor": "PDF 第 7–8 页，第 4.2 节、图 6"
+        },
+        "independentVariables": {
+          "status": "reported",
+          "value": "背景呈现方式（真实工业背景或显示器照片），覆盖三种纹理程度不同的场景。",
+          "sourceAnchor": "PDF 第 7–8 页，第 4.2 节、图 6"
+        },
+        "dependentVariables": {
+          "status": "reported",
+          "value": "主观文字辨认评分。",
+          "sourceAnchor": "PDF 第 8 页，第 4.2 节"
+        },
+        "stimulusSpec": {
+          "status": "not_reported",
+          "value": null,
+          "sourceAnchor": null
+        },
+        "backgroundCondition": {
+          "status": "reported",
+          "value": "三处真实工业背景及同一地点的对应数字图像。照片显示亮度调到接近实景，约 60 cd/m²。",
+          "sourceAnchor": "PDF 第 8 页，第 4.2 节、图 6"
+        },
+        "ambientIlluminance": {
+          "status": "not_reported",
+          "value": null,
+          "sourceAnchor": null
+        },
+        "taskAndMotionState": {
+          "status": "reported",
+          "value": "在固定的工业场景或相应屏幕图像上评价文字辨认难易。",
+          "sourceAnchor": "PDF 第 7–8 页，第 4.2 节、图 6"
+        },
+        "keyQuantitativeResult": {
+          "status": "reported",
+          "value": "三处场景均未检出实景和照片评分的显著差异，p = 0.105、0.131、0.565。",
+          "sourceAnchor": "PDF 第 8 页，图 6"
+        }
+      },
+      "deep12": {
+        "displayPeakLuminanceAndCalibration": {
+          "status": "reported",
+          "value": "显示器亮度调至接近实景，约 60 cd/m²。",
+          "sourceAnchor": "PDF 第 8 页，第 4.2 节"
+        },
+        "virtualFocalDistance": {
+          "status": "not_reported",
+          "value": null,
+          "sourceAnchor": null
+        },
+        "colorSpaceAndContrastFormula": {
+          "status": "not_reported",
+          "value": null,
+          "sourceAnchor": null
+        },
+        "alphaBlendingOrMaskSpec": {
+          "status": "not_applicable",
+          "value": null,
+          "sourceAnchor": null
+        },
+        "viewingAngleAndEccentricity": {
+          "status": "not_reported",
+          "value": null,
+          "sourceAnchor": null
+        },
+        "exposureDurationAndPacing": {
+          "status": "not_reported",
+          "value": null,
+          "sourceAnchor": null
+        },
+        "controlVariablesAndRandomization": {
+          "status": "reported",
+          "value": "同一场景与其照片对应，调节屏幕亮度使两种呈现相近。未报告随机化细节。",
+          "sourceAnchor": "PDF 第 8 页，第 4.2 节、图 6"
+        },
+        "realWorldInterferenceMetric": {
+          "status": "not_applicable",
+          "value": null,
+          "sourceAnchor": null
+        },
+        "visualFatigueAndComfortMetric": {
+          "status": "not_applicable",
+          "value": null,
+          "sourceAnchor": null
+        },
+        "statisticalMethodAndEffectSize": {
+          "status": "reported",
+          "value": "逐场景采用 Kruskal–Wallis 检验。图 6 依次报告 H(1) = 2.635、2.280、0.332。",
+          "sourceAnchor": "PDF 第 8 页，第 4.2 节、图 6"
+        },
+        "ecologicalValidityAndLimitations": {
+          "status": "reported",
+          "value": "只对三处工业实景做了对照。作者仍将真实背景与照片的景深失焦和动态范围差异列为主实验限制。",
+          "sourceAnchor": "PDF 第 8 页，第 4.2 节，以及第 13 页第 6 节"
+        },
+        "a4DirectBenchmarkMapping": {
+          "status": "not_applicable",
+          "value": null,
+          "sourceAnchor": null
+        }
+      }
+    }
+  ]
+}

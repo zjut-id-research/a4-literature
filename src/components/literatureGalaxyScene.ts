@@ -10,16 +10,18 @@ const vertexShader = /* glsl */ `
   attribute float aStrength;
   attribute float aSize;
   uniform float uPixelRatio;
+  uniform float uDisperse;
   varying vec3 vTint;
   varying float vStrength;
 
   void main() {
-    vec4 view = modelViewMatrix * vec4(position, 1.0);
+    vec3 drift = vec3(position.x * .42, position.y * .34 - .18, position.z * .24);
+    vec4 view = modelViewMatrix * vec4(position + drift * uDisperse, 1.0);
     gl_Position = projectionMatrix * view;
     float depth = clamp(1.0 + (view.z + 5.0) * 0.21, 0.70, 1.30);
     gl_PointSize = aSize * uPixelRatio * depth;
     vTint = aTint;
-    vStrength = aStrength * depth;
+    vStrength = aStrength * depth * (1.0 - uDisperse * .95);
   }
 `;
 
@@ -59,7 +61,7 @@ function makePointLayer(source: GalaxyParticles, paper: boolean) {
     geometry.setAttribute(name, attribute.setUsage(THREE.DynamicDrawUsage));
   }
   const material = new THREE.ShaderMaterial({
-    uniforms: { uPixelRatio: { value: 1 }, uPaper: { value: paper } },
+    uniforms: { uPixelRatio: { value: 1 }, uPaper: { value: paper }, uDisperse: { value: 0 } },
     vertexShader, fragmentShader, transparent: true, depthTest: false, depthWrite: false,
     blending: THREE.AdditiveBlending,
   });
@@ -196,7 +198,7 @@ export function createGalaxyScene(host: HTMLDivElement, initial: GalaxyLayout, o
     linesMaterial.opacity = opacity * 0.25;
   }
 
-  function draw(time: number, pitch: number, yaw: number, roll: number) {
+  function draw(time: number, pitch: number, yaw: number, roll: number, disperse: number) {
     const next = Math.min(1, Math.max(0, (time - started) / duration));
     const eased = next * next * (3 - 2 * next);
     if (next !== progress) {
@@ -207,7 +209,9 @@ export function createGalaxyScene(host: HTMLDivElement, initial: GalaxyLayout, o
     const turn = Math.sin(Math.PI * next);
     rotation.rotation.set(pitch + turn * 0.19, yaw - turn * 0.24, roll + turn * 0.095);
     rotation.updateMatrixWorld(true);
-    updateLines(eased ** 2);
+    dust.material.uniforms.uDisperse.value = disperse;
+    stars.material.uniforms.uDisperse.value = disperse;
+    updateLines(eased ** 2 * (1 - disperse));
     composer.render();
     return next;
   }

@@ -76,6 +76,30 @@
   height: clamp(500px, 70vh, 640px);
   min-width: 0;
 }
+.findings-section {
+  --starlight: 1;
+  position: relative;
+  padding-block-start: clamp(32px, 7vw, 105px);
+}
+.findings-section::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 14%;
+  top: 0;
+  height: clamp(26px, 6vw, 78px);
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 9% 86%, var(--cat-2) 1px, transparent 3px),
+    radial-gradient(circle at 15% 70%, var(--cat-1) 1px, transparent 2px),
+    radial-gradient(circle at 22% 52%, var(--cat-3) 1px, transparent 2px),
+    radial-gradient(circle at 37% 48%, var(--cat-2) 1px, transparent 2px),
+    radial-gradient(circle at 44% 25%, var(--cat-4) 1px, transparent 2px),
+    radial-gradient(circle at 57% 18%, var(--cat-1) 1px, transparent 3px),
+    radial-gradient(circle at 72% 5%, var(--cat-5) 1px, transparent 2px);
+  opacity: calc(var(--starlight) * .52);
+  transform: translateX(calc((1 - var(--starlight)) * 14%));
+}
 .findings-heading {
   justify-content: space-between;
   align-items: baseline;
@@ -115,8 +139,42 @@
 .findings-next span { margin-left: 4px; font-variant-numeric: tabular-nums; }
 .findings-list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px clamp(32px, 6vw, 96px);
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, .78fr);
+  align-items: start;
+  gap: 32px clamp(38px, 9vw, 146px);
+}
+.finding-note {
+  position: relative;
+  padding-inline-start: 30px;
+}
+.finding-note::before, .finding-note::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  color: var(--domain, var(--brand));
+  opacity: var(--starlight);
+}
+.finding-note::before {
+  top: .8em;
+  left: 2px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 12px currentColor, -17px -14px 0 -3px currentColor, 12px -18px 0 -3px currentColor;
+  transform: scale(var(--starlight));
+}
+.finding-note::after {
+  left: 5px;
+  top: 1.5em;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(currentColor, transparent);
+  transform: scaleY(var(--starlight));
+  transform-origin: top;
+}
+.finding-note + .finding-note {
+  margin-top: clamp(28px, 6vw, 90px);
 }
 .finding-note h3 {
   font-size: clamp(20px, 1.8vw, 27px);
@@ -153,6 +211,7 @@
   .atlas-actions { margin-top: 16px; gap: 16px; }
   .atlas-galaxy { height: 440px; }
   .findings-list { grid-template-columns: 1fr; }
+  .finding-note + .finding-note { margin-top: 0; }
   .findings-tools { gap: 4px; }
   .findings-next { margin-left: auto; }
 }

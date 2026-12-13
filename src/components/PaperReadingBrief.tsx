@@ -1,6 +1,5 @@
 import type { PaperRecord } from '../types';
 import { GlossaryText } from './GlossaryText';
-import { FindingSentence } from './HighlightedText';
 
 interface Brief {
   question: string;
@@ -15,6 +14,26 @@ interface Brief {
 
 // Indices refer to the verified finding order, so citations follow the original record.
 const briefs: Partial<Record<string, Brief>> = {
+  GRZRMTI3: {
+    question: '把地图叠在场景上，还是放在旁边，更有利于找到远处的目标？',
+    method: '参与者戴 HoloLens 2，在屏上找场景目标、判断地图信息。论文分析了 49 人的表现。',
+    result: '把地图叠到场景上时，找场景目标更容易出错，判断地图信息却更少出错。叠加条件下的总体作答时间也更长。',
+    boundary: '场景和地图都是头显渲染的静态画面。走动时的现实目标漏报和眼镜短字的识读还需要实景实验。',
+    findingIndex: 1,
+    furtherFinding: '叠加条件平均用时 7.90 秒，相邻布局平均为 7.45 秒。',
+    furtherIndex: 0,
+    designQuestion: '比较短消息盖住真实目标与放在目标旁边时，分别记录消息读对率、真实目标漏报和用时。',
+  },
+  V2EEHJGF: {
+    question: '同一种虚拟颜色叠到有色背景上，把色块缩小后，看起来会怎样变？',
+    method: '12 人参加四项桌面分光实验，每项 8 人。他们调节旁边的色块，让它看起来和叠在背景上的色块一样。',
+    result: '色块大小最能解释这组实验中的匹配差异。缩小色块后，达到统计显著的偏色都朝与背景对应色轴相反的方向。例如在绿底上，缩小同一绿色色块后，匹配颜色向偏红方向移动。',
+    boundary: '这里只测试固定眼位下的几组色块和背景，测的是看起来什么颜色。眼镜上实际大小的文字能否读清、读快，需要另外测试。',
+    findingIndex: 0,
+    furtherFinding: '提高环境亮度后，偏色的方向和大小取决于具体配色。',
+    furtherIndex: 1,
+    designQuestion: '把同一种字色以实际字号叠在几种有色背景上，分别记录字看起来是什么颜色，以及使用者能不能读对。',
+  },
   PFXTY23Z: {
     question: '把镜片上一小块区域调暗，能让深底和浅底上的细节都更容易看清吗？',
     method: '18 人戴上 Magic Leap 2，判断越来越小的 C 形缺口朝哪边。研究者改变界面底色、环境光和镜片的电致调光开关，并请参与者评价体验。',
@@ -67,6 +86,21 @@ const briefs: Partial<Record<string, Brief>> = {
   },
 };
 
+// Match exact phrases in the displayed conclusion. Papers without an anchor read as plain prose.
+const resultPhrases: Partial<Record<string, readonly [string] | readonly [string, string]>> = {
+  PFXTY23Z: ['更容易辨认', '更难辨认'],
+  NN5AYY2M: ['绿色、黄绿色和青色', '都获得了较高评分'],
+  GSMNGBJ4: ['相同的主观画质', '所需的显示亮度比未经处理时低'],
+  E7ZLS26Q: ['阅读速度、画质与舒适度'],
+  GYULURQT: ['环境越亮', '辨认也越难'],
+  V2EEHJGF: ['色块大小', '与背景对应色轴相反'],
+  GRZRMTI3: ['找场景目标更容易出错', '判断地图信息却更少出错'],
+  L5UTPIML: ['文字背后的局部纹理', '与主观评分显著相关'],
+  '628IGHX8': ['把深色虚像提得更亮', '更大的明度提升'],
+  '9HKLVEP6': ['导航图形不透明度', '漏报少于'],
+  GFC6TZFX: ['头显眼位', '亮格和暗格的平均亮度'],
+};
+
 export function getReadingBrief(paper: PaperRecord) {
   if (paper.verificationStatus === 'metadata_only') return undefined;
   const editorial = briefs[paper.zoteroKey];
@@ -115,6 +149,11 @@ export function PaperReadingBrief({ paper, brief }: { paper: PaperRecord; brief:
   const source = paper.empiricalFindings[brief.findingIndex]?.sourceAnchor;
   return (
     <dl className="paper-reading-brief">
+      <div className="brief-result">
+        <dt>{paper.zoteroKey === 'E7ZLS26Q' ? '数据集提供了什么' : paper.archetype === 'model_standard' ? '方法要点' : '论文发现'}</dt>
+        <dd><GlossaryText text={brief.result} findingPhrases={resultPhrases[paper.zoteroKey]} /></dd>
+      </div>
+      <div><dt>适用边界</dt><dd><GlossaryText text={brief.boundary} /></dd></div>
       <div>
         <dt>研究问题</dt>
         <dd><GlossaryText text={brief.question} /></dd>
@@ -123,11 +162,6 @@ export function PaperReadingBrief({ paper, brief }: { paper: PaperRecord; brief:
         <dt>{paper.archetype === 'review' ? '综述怎么做' : paper.archetype === 'model_standard' ? '指南怎么测' : '实际怎么测'}</dt>
         <dd><GlossaryText text={brief.method} /></dd>
       </div>
-      <div className="brief-result">
-        <dt>{paper.zoteroKey === 'E7ZLS26Q' ? '数据集提供了什么' : paper.archetype === 'model_standard' ? '方法要点' : '论文发现'}</dt>
-        <dd><FindingSentence><GlossaryText text={brief.result} /></FindingSentence></dd>
-      </div>
-      <div><dt>适用边界</dt><dd><GlossaryText text={brief.boundary} /></dd></div>
       {source && <div className="brief-citation"><dt>结论出处</dt><dd>{source}</dd></div>}
     </dl>
   );

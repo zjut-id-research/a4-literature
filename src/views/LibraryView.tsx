@@ -187,7 +187,7 @@ export function LibraryView() {
     if (!paper.experiments.length) {
       return (
         <button type="button" className="btn" onClick={() => setQuickPeekKey(paper.zoteroKey, keys)}>
-          {paper.oneLineTakeaway ? '查看图解' : '速览'}
+          速览
         </button>
       );
     }

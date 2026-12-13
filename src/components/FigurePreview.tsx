@@ -4,7 +4,12 @@ import type { PaperFigure } from '../types';
 import { GlossaryText } from './GlossaryText';
 import { ReadingFormula } from './ReadingFormula';
 
-export function FigurePreview({ figure, open, eager = false }: { figure: PaperFigure; open: () => void; eager?: boolean }) {
+export function FigurePreview({ figure, open, eager = false, showBoundary = false }: {
+  figure: PaperFigure;
+  open: () => void;
+  eager?: boolean;
+  showBoundary?: boolean;
+}) {
   const src = getFigureUrl(figure.src);
   const formula = !src ? figure.formulaLatex : null;
   return (
@@ -17,7 +22,11 @@ export function FigurePreview({ figure, open, eager = false }: { figure: PaperFi
       <figcaption>
         <strong><GlossaryText text={figure.caption} /></strong>
         <span><GlossaryText text={figure.oneLineRead} /></span>
-        {figure.sourceAnchor && <small className="anchor-chip">{figure.sourceAnchor}</small>}
+        {figure.sourceAnchor && <small className="anchor-chip">
+          {figure.tier === 'A_original_crop' ? '原图 · ' : figure.tier === 'B_concept_svg' ? '机制示意 · ' : '公式 · '}
+          {figure.sourceAnchor}
+        </small>}
+        {showBoundary && figure.boundaryNote && <small><GlossaryText text={figure.boundaryNote} /></small>}
       </figcaption>
     </figure>
   );

@@ -1,17 +1,6 @@
 import type { ReactNode } from 'react';
 
-const quantities =
-  /(?:[<>≤≥≈~−]\s*)?\d[\d,]*(?:\.\d+)?\s*(?:[:∶]\s*\d+(?:\.\d+)?|(?:%|％|nits?\b|ms\b|fps\b|Hz\b|lux\b|lx\b|cd\/m²|JOD\b|cpd\b|°|名|档|组|条))(?:(?:\s*[–—−-]\s*|\s*至\s*)(?:\d[\d,]*(?:\.\d+)?)\s*(?:[:∶]\s*\d+(?:\.\d+)?|%|％|nits?\b|ms\b|Hz\b|lx\b|cd\/m²)?)?/giu;
 const statistics = /(?<![a-z])(?:logMAR|η(?:p|ₚ)?[²2]|[pFN](?=\s*[(=<>≤≥]))(?![a-z])/gu;
-const tests = /(?<![A-Za-z])[pFN]\s*[=<>≤≥]\s*[−-]?\d+(?:\.\d+)?/gu;
-
-function quantityMatches(text: string) {
-  return text.matchAll(new RegExp(tests.source + '|' + quantities.source, 'giu'));
-}
-
-export function countQuantities(text: string) {
-  return [...quantityMatches(text)].length;
-}
 
 function stats(text: string): ReactNode[] {
   return text.split(new RegExp('(' + statistics.source + ')', 'gu')).map((part, index) =>
@@ -29,6 +18,21 @@ export function HighlightedText({ text }: { text: string; limit?: number }) {
   return <>{stats(text)}</>;
 }
 
-export function FindingSentence({ children }: { children: ReactNode }) {
-  return <mark className="finding-sentence">{children}</mark>;
+export function splitFindingPhrases(text: string, phrases: readonly string[] = []) {
+  const anchors = [...new Set(phrases)].slice(0, 2)
+    .filter((phrase) => phrase && phrase !== text)
+    .map((phrase) => ({ start: text.indexOf(phrase), phrase }))
+    .filter(({ start }) => start >= 0)
+    .sort((a, b) => a.start - b.start || b.phrase.length - a.phrase.length);
+
+  const parts: { start: number; text: string; marked: boolean }[] = [];
+  let offset = 0;
+  for (const { start, phrase } of anchors) {
+    if (start < offset) continue;
+    if (start > offset) parts.push({ start: offset, text: text.slice(offset, start), marked: false });
+    parts.push({ start, text: phrase, marked: true });
+    offset = start + phrase.length;
+  }
+  if (offset < text.length) parts.push({ start: offset, text: text.slice(offset), marked: false });
+  return parts;
 }

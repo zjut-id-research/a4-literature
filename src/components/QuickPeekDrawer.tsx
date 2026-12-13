@@ -37,7 +37,9 @@ export function QuickPeekDrawer() {
   const current = quickPeekKeys.indexOf(paper.zoteroKey);
   const previous = current > 0 ? quickPeekKeys[current - 1] : null;
   const next = current >= 0 ? quickPeekKeys[current + 1] : null;
-  const figureIndex = paper.figures.findIndex((figure) => Boolean(figure.src));
+  const findingIndex = paper.figures.findIndex((figure) =>
+    figure.placement?.section === 'finding' && Boolean(figure.src || figure.formulaLatex));
+  const figureIndex = findingIndex >= 0 ? findingIndex : paper.figures.findIndex((figure) => Boolean(figure.src));
   const previewIndex = figureIndex >= 0 ? figureIndex : 0;
   const figure = paper.figures[previewIndex];
   const brief = getReadingBrief(paper);
@@ -141,7 +143,7 @@ export function QuickPeekDrawer() {
             href={buildHashUrl('paper', {
               paperKey: paper.zoteroKey,
               params: {
-                back: route.page === 'library' && route.params.size > 0 ? window.location.hash : undefined,
+                back: route.page === 'library' ? window.location.hash : undefined,
               },
             })}
             className="btn btn-primary"

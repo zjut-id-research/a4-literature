@@ -313,7 +313,7 @@ const READING_COPY_BY_KEY: Readonly<Record<string, PaperCopyPatch>> = {
         content:
           '如果品牌或业务必须使用纯蓝或蓝紫色（H240/H270），切忌直接用 100% 满饱和纯蓝，宜将 HSB 饱和度调低到 60%–70%（原文纯色块在室内约 80%、多云户外约 50% 更清楚），靠混入白光抬高明度来改善边缘辨识。',
         a4Relevance:
-          '在目标眼镜上比较满饱和蓝字与降低饱和度后的蓝字，分别测量识读、眩光与观看舒适度。',
+          '呼应 A4 预实验中纯蓝字无遮罩最难看清的现象，提供“降低蓝字饱和度、混入白光增亮”的可检验优化方向。',
       },
       3: {
         content:
@@ -608,9 +608,9 @@ const READING_COPY_BY_KEY: Readonly<Record<string, PaperCopyPatch>> = {
       },
       2: {
         content:
-          '可下载 Read-AR 开源数据（github.com/facebookresearch/ar-reading-dataset），从中筛选与目标实验条件相近的试次，作为外部数据来源。',
+          '可下载 Read-AR 开源数据（github.com/facebookresearch/ar-reading-dataset），筛选无遮罩白字、3:1–5:1 对比度和低/中杂乱度子集做二次统计，作为大样本外部参照，与 A4 自测的密集白屏文档、户外场景和字色×遮罩实验互补。',
         a4Relevance:
-          '比较结果前，先核对设备、任务和测量口径，再对所选试次独立统计。',
+          '可为 A4 预实验（5 人探索样本）的白字无遮罩基线补充百人级外部参照，但前提是先对 data.csv 完成独立统计检验。',
       },
     },
     figures: {

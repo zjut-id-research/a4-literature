@@ -1,0 +1,258 @@
+{
+  "zoteroKey": "GRZRMTI3",
+  "title": "Clutter costs in head-mounted displays: A study examining trade-offs between overlay and adjacent presentation of information",
+  "titleZh": "头戴显示器中的视觉杂乱代价：信息叠加与相邻呈现的权衡研究",
+  "year": 2025,
+  "venue": "Cognitive Research: Principles and Implications",
+  "itemType": "journalArticle",
+  "authors": [
+    "Amelia C. Warden",
+    "Christopher D. Wickens",
+    "Daniel Rehberg",
+    "Benjamin A. Clegg",
+    "Francisco R. Ortega"
+  ],
+  "normalizedAuthors": [
+    "Amelia C. Warden",
+    "Christopher D. Wickens",
+    "Daniel Rehberg",
+    "Benjamin A. Clegg",
+    "Francisco R. Ortega"
+  ],
+  "teamId": "other_teams",
+  "doi": "10.1186/s41235-025-00650-5",
+  "pdfFile": "pdfs/GRZRMTI3.pdf",
+  "downloadFilename": "Warden等-2025-Clutter_costs_in_head_mounted_displays_A.pdf",
+  "pdfSizeMB": 2.55,
+  "pageCount": 18,
+  "categoryId": "5",
+  "primaryTag": "5.1",
+  "secondaryTags": [
+    "2.2",
+    "4.3"
+  ],
+  "archetype": "empirical",
+  "priority": "P0",
+  "rqMapping": [
+    "RQ3",
+    "RQ4"
+  ],
+  "relatedVersions": [],
+  "verificationStatus": "full_text_verified",
+  "facets": {
+    "deviceType": [
+      "ost_hmd"
+    ],
+    "stimulusType": [
+      "icons_symbology_ui"
+    ],
+    "backgroundType": [
+      "textured_cluttered"
+    ],
+    "lightingCondition": [
+      "not_reported_or_na"
+    ],
+    "motionState": "static",
+    "compensationMechanism": [
+      "view_placement_layout"
+    ]
+  },
+  "oneLineTakeaway": "叠加地图使整体作答更慢，也改变了错误分布：远景搜索更易出错，地图判断错误反而更少。",
+  "researchQuestionBrief": "地图叠在场景上与放在场景旁相比，分别怎样影响场景搜索和地图判断？两层各自的视觉杂乱程度会带来多大代价？",
+  "experimentOverviewBrief": "54名学生佩戴HoloLens 2，顺序平衡地完成叠加与相邻两种布局。远景是头显渲染的自然场景图，地图也是虚拟平面。参与者坐姿按键完成场景搜索与地图判断，49人纳入分析。PDF pp.4–9，图1、4–5。",
+  "mechanismExplanation": "叠加让地图标签和图标与远景目标争夺注意。作者用感知上更近的内容优先获得注意来解释错误方向，地图与场景任务的要求也不同。近层杂乱对两类任务速度的差异只在对数反应时模型中达到显著。PDF pp.12–15。",
+  "keyMetrics": [
+    {
+      "label": "纳入分析",
+      "value": "49 人"
+    },
+    {
+      "label": "叠加／相邻平均作答",
+      "value": "7.90／7.45 秒"
+    },
+    {
+      "label": "远景错误差异",
+      "value": "d = 0.50"
+    }
+  ],
+  "empiricalFindings": [
+    {
+      "headline": "叠加条件总体更慢",
+      "claim": "叠加平均7.90秒，相邻平均7.45秒。布局与任务的反应时交互未达显著。",
+      "sourceAnchor": "PDF p.9，图6",
+      "metricAndUnit": "秒",
+      "grade": "primary_empirical",
+      "researchDetail": "对数反应时ANOVA：布局主效应 F(1,48)=6.49，p=0.014，偏η²=0.12。布局×任务 p=0.34。"
+    },
+    {
+      "headline": "远景与地图错误方向相反",
+      "claim": "叠加时远景搜索错误多于相邻布局，地图判断错误少于相邻布局。",
+      "sourceAnchor": "PDF pp.9–10，图7",
+      "metricAndUnit": "错误百分比，Cohen’s d",
+      "grade": "primary_empirical",
+      "researchDetail": "布局主效应 p=0.91；布局×任务 F(1,48)=15.65，p<0.001，偏η²=0.25。远景 p=0.002、d=0.50，地图 p=0.02、d=0.38，配对比较作Bonferroni校正。"
+    },
+    {
+      "headline": "两层杂乱增加错误",
+      "claim": "叠加条件下，近层或远层的特征拥挤度升高，都伴随反应变慢和错误增加。",
+      "sourceAnchor": "PDF pp.12–13，图10–13；远层错误见图13",
+      "metricAndUnit": "特征拥挤度、对数反应时、错误率",
+      "grade": "primary_empirical",
+      "researchDetail": "近、远层错误模型系数分别为0.54和0.40，p均<0.001。近层杂乱×任务对数反应时 p<0.001，原始秒数模型 p=0.16。"
+    }
+  ],
+  "applicableBoundaries": [
+    {
+      "dimension": "background_feature",
+      "detail": "场景和地图均为头显渲染的二维虚拟平面。场景来自街景照片，亮度与对比度在图片间匹配；拥挤度取自原图。",
+      "sourceAnchor": "PDF pp.4–5、15–16"
+    },
+    {
+      "dimension": "task_duration_cognitive",
+      "detail": "坐姿、以单一任务域为目标，场景搜索与地图判断的任务要求不同。适合支持布局对照和任务终点选择。",
+      "sourceAnchor": "PDF pp.5–9、14–16"
+    },
+    {
+      "dimension": "user_population",
+      "detail": "样本来自心理学导论课程，纳入分析49人，论文未收集人口统计信息。",
+      "sourceAnchor": "PDF pp.4、9"
+    }
+  ],
+  "enterpriseImplications": [
+    {
+      "content": "作者建议在头显上谨慎管理叠加信息，在需要观察远景时控制画面杂乱。",
+      "sourceType": "paper_explicit",
+      "sourceAnchor": "PDF pp.15–16，讨论与结论",
+      "a4Relevance": "支持将观察区域与叠加信息的空间关系纳入实验。"
+    },
+    {
+      "content": "在真实背景的眼镜试验里比较叠加与相邻，并分别记录短消息答对率、实景目标漏报与用时。",
+      "sourceType": "careful_extrapolation",
+      "sourceAnchor": "PDF pp.9–13，图6–7、10–13",
+      "a4Relevance": "把布局收益和现实观察代价作为独立测量终点。"
+    }
+  ],
+  "figures": [],
+  "compareEligible": true,
+  "experiments": [
+    {
+      "expId": "exp1",
+      "expLabel": "HoloLens 2 叠加与相邻布局",
+      "summary": "在同一头显内对照地图叠加和相邻布局，测场景搜索及地图判断的作答速度和错误。",
+      "core10": {
+        "deviceAndOptics": {
+          "status": "reported",
+          "value": "Microsoft HoloLens 2，原文标称视场横43°、纵29°。",
+          "sourceAnchor": "PDF pp.4–5"
+        },
+        "sampleSizeAndDemographics": {
+          "status": "reported",
+          "value": "招募54名心理学导论学生，5人剔除，分析49人。自报视力正常或矫正正常，接受色觉筛查，未收集人口统计资料。",
+          "sourceAnchor": "PDF pp.4、9"
+        },
+        "experimentalDesign": {
+          "status": "reported",
+          "value": "被试内完成两种布局，布局顺序跨参与者平衡。",
+          "sourceAnchor": "PDF pp.7–10，图4–5"
+        },
+        "independentVariables": {
+          "status": "reported",
+          "value": "叠加或相邻，任务域为远场场景或近场地图，分别操控两域杂乱度。",
+          "sourceAnchor": "PDF pp.4–8，图1–4"
+        },
+        "dependentVariables": {
+          "status": "reported",
+          "value": "从试次开始至按键记录反应时间，并记录二项作答的错误。",
+          "sourceAnchor": "PDF pp.8–10"
+        },
+        "stimulusSpec": {
+          "status": "reported",
+          "value": "约1×1 m的虚拟图面，定位距参与者约2.4 m。字母平均最小高度3.18 cm，约0.76°。",
+          "sourceAnchor": "PDF p.5"
+        },
+        "backgroundCondition": {
+          "status": "reported",
+          "value": "18张街景自然图，原图798×798 px，图间匹配对比度和亮度。",
+          "sourceAnchor": "PDF p.4"
+        },
+        "ambientIlluminance": {
+          "status": "not_reported",
+          "value": null,
+          "sourceAnchor": null
+        },
+        "taskAndMotionState": {
+          "status": "reported",
+          "value": "坐姿做近层地图判断和远场目标搜索，虚拟平面固定于世界坐标，允许头动。",
+          "sourceAnchor": "PDF pp.5–9"
+        },
+        "keyQuantitativeResult": {
+          "status": "reported",
+          "value": "叠加7.90秒、相邻7.45秒；远景叠加错误增加（d=0.50），地图叠加错误减少（d=0.38）。",
+          "sourceAnchor": "PDF pp.9–10，图6–7"
+        }
+      },
+      "deep12": {
+        "displayPeakLuminanceAndCalibration": {
+          "status": "not_reported",
+          "value": null,
+          "sourceAnchor": null
+        },
+        "virtualFocalDistance": {
+          "status": "not_reported",
+          "value": null,
+          "sourceAnchor": "PDF p.5 只报告虚拟放置距离及几何深度间隔"
+        },
+        "colorSpaceAndContrastFormula": {
+          "status": "not_reported",
+          "value": null,
+          "sourceAnchor": null
+        },
+        "alphaBlendingOrMaskSpec": {
+          "status": "reported",
+          "value": "叠加条件的地图底透明，原文未量化 alpha。",
+          "sourceAnchor": "PDF p.5"
+        },
+        "viewingAngleAndEccentricity": {
+          "status": "reported",
+          "value": "相邻合计45.2°，叠加约23.6°，叠加条件两平面几何深度相差31.75 cm。",
+          "sourceAnchor": "PDF p.5，图1"
+        },
+        "exposureDurationAndPacing": {
+          "status": "reported",
+          "value": "反应时从试次开始计到是／否按键，应答求快且准确。",
+          "sourceAnchor": "PDF pp.8–9，图5"
+        },
+        "controlVariablesAndRandomization": {
+          "status": "reported",
+          "value": "两布局顺序跨人平衡，场景原图匹配亮度和对比度。",
+          "sourceAnchor": "PDF pp.4、8–9，图4"
+        },
+        "realWorldInterferenceMetric": {
+          "status": "reported",
+          "value": "以渲染街景目标的搜索错误及用时作为场景观察的代理指标。",
+          "sourceAnchor": "PDF pp.4、8–10，图6–7"
+        },
+        "visualFatigueAndComfortMetric": {
+          "status": "not_applicable",
+          "value": null,
+          "sourceAnchor": null
+        },
+        "statisticalMethodAndEffectSize": {
+          "status": "reported",
+          "value": "对数反应时及错误率ANOVA，配对检验Bonferroni校正，杂乱度以线性／二项混合模型分析。",
+          "sourceAnchor": "PDF pp.9–13"
+        },
+        "ecologicalValidityAndLimitations": {
+          "status": "reported",
+          "value": "固定二维图面，受控场景和两类不同任务。实时真实背景与行走条件待验证。",
+          "sourceAnchor": "PDF pp.5、15–16"
+        },
+        "a4DirectBenchmarkMapping": {
+          "status": "reported",
+          "value": "布局对照可参考图1，现实任务代理应答格式见图5，分别记录两域终点见图6–7。",
+          "sourceAnchor": "PDF pp.5、9–10，图1、5–7"
+        }
+      }
+    }
+  ]
+}

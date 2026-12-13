@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { isComparable } from '../dataLoader';
 import type { AudienceMode, RoutePage, ThemeMode } from '../types';
 
@@ -72,6 +72,7 @@ const STORAGE_COMPARE = 'a4hub_compare_keys';
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [route, setRoute] = useState<ParsedRoute>(() => parseHash());
+  const returnPosition = useRef<{ from: string; back: string | null; top: number }>();
   const overviewMode = route.page === 'overview' ? route.params.get('mode') : null;
 
   const [audienceMode, setAudienceModeState] = useState<AudienceMode>(() => {
@@ -138,19 +139,32 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const { params } = parseHash();
       window.history.replaceState(window.history.state, '', '#/overview?' + params.toString());
     };
-    const onHashChange = () => {
+    const restoration = window.history.scrollRestoration;
+    window.history.scrollRestoration = 'manual';
+    const onHashChange = (event: HashChangeEvent) => {
+      const from = new URL(event.oldURL).hash || '#/overview';
+      if (/^#\/(library|overview)(\?|$)/.test(from) && window.location.hash.startsWith('#/paper/')) {
+        const back = parseHash().params.get('back');
+        returnPosition.current = { from, back, top: window.scrollY };
+      }
       canonicalizeTeams();
       setRoute(parseHash());
     };
     canonicalizeTeams();
     window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    return () => {
+      window.removeEventListener('hashchange', onHashChange);
+      window.history.scrollRestoration = restoration;
+    };
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     setQuickPeekKey(null);
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.scrollTo({ top: 0, left: 0, behavior: reduced ? 'instant' : 'smooth' });
+    const position = returnPosition.current;
+    const hash = window.location.hash || '#/overview';
+    const returning = position && (position.from === hash || position.back === hash);
+    window.scrollTo({ top: returning ? position.top : 0, left: 0, behavior: 'instant' });
+    if (returning) returnPosition.current = undefined;
   }, [route.page, route.paperKey, overviewMode, setQuickPeekKey]);
 
   useEffect(() => {

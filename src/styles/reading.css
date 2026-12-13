@@ -213,7 +213,7 @@ dialog::backdrop {
   margin: 0 0 0 auto;
   height: 100dvh;
   max-height: none;
-  width: min(580px, 100%);
+  width: min(720px, 100%);
   max-width: none;
   box-shadow: var(--glass-shadow);
 }
@@ -438,22 +438,13 @@ dialog::backdrop {
   height: 46px;
   border-bottom: var(--rule);
 }
-.detail-columns {
-  display: grid;
-  gap: 24px;
-}
-.detail-columns.has-figures {
-  grid-template-columns: minmax(0, 1fr) clamp(400px, 35vw, 470px);
-}
-.detail-copy,
-.detail-figures {
+.detail-copy {
   min-width: 0;
 }
 .detail-section {
   padding: 24px 28px;
 }
-.detail-section h2,
-.detail-figures h2 {
+.detail-section h2 {
   font-size: 18px;
   margin-bottom: 16px;
 }
@@ -521,18 +512,19 @@ dialog::backdrop {
   overflow-wrap: anywhere;
   color: var(--ink-secondary);
 }
-.paper-reading-brief > div:first-child dd {
-  font-weight: 600;
+.paper-reading-brief .brief-result dd {
+  font-size: 1.16em;
+  font-weight: 580;
   color: var(--ink-primary);
 }
 .paper-reading-brief .brief-citation dd {
   color: var(--ink-muted);
   font-size: 12px;
 }
-.finding-sentence {
+.finding-phrase {
   color: var(--ink-primary);
-  background: color-mix(in srgb, var(--brand) 24%, var(--bg-sheet));
-  padding: 0.14em 0.18em;
+  background: color-mix(in srgb, var(--brand) 15%, var(--bg-sheet));
+  padding: 0.04em 0.14em;
   border-radius: var(--radius-xs);
   font-weight: 650;
   box-decoration-break: clone;
@@ -596,8 +588,33 @@ dialog::backdrop {
   font-family: var(--font-mono);
   font-style: italic;
 }
-.detail-figures {
-  padding-block: 24px;
+.detail-evidence {
+  display: grid;
+  align-items: start;
+  gap: 16px;
+}
+.detail-evidence-copy,
+.detail-evidence-figures {
+  min-width: 0;
+}
+.detail-evidence-figures {
+  display: grid;
+  gap: 20px;
+}
+.detail-evidence-figures .figure-preview {
+  margin: 0;
+}
+.detail-evidence-figures .figure-image img {
+  max-height: 420px;
+}
+.detail-findings .detail-section p {
+  max-width: 72ch;
+}
+@media (min-width: 1041px) {
+  .detail-evidence {
+    grid-template-columns: minmax(0, 1fr) minmax(400px, 46%);
+    gap: 24px;
+  }
 }
 .figure-preview {
   margin-bottom: 22px;
@@ -635,6 +652,11 @@ dialog::backdrop {
 }
 .figure-image:is(:hover, :focus-visible) .figure-zoom {
   opacity: 1;
+}
+@media (hover: none) {
+  .detail-evidence-figures .figure-zoom {
+    opacity: 1;
+  }
 }
 .figure-preview figcaption {
   display: grid;
@@ -782,15 +804,6 @@ dialog::backdrop {
 @media (max-width: 1040px) {
   .paper-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .detail-columns.has-figures {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .detail-figures {
-    padding: 0;
-  }
-  .detail-figures .figure-image img {
-    max-height: 420px;
   }
   .advanced-panel {
     grid-template-columns: 1fr 1fr;

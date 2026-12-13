@@ -1,0 +1,112 @@
+{
+  "zoteroKey": "87M4QSWD",
+  "title": "The effects of viewing conditions on the interpretability of colour-coded visualizations in optical-see-through augmented reality",
+  "titleZh": "观看条件对光学透视增强现实色码可视化可解译性的影响",
+  "year": 2026,
+  "venue": "Proceedings of the ACM on Human-Computer Interaction",
+  "itemType": "journalArticle",
+  "authors": [
+    "Charles-Olivier Dufresne-Camaro",
+    "Yumiko Sakamoto",
+    "Pourang Irani"
+  ],
+  "normalizedAuthors": [
+    "Charles-Olivier Dufresne-Camaro",
+    "Yumiko Sakamoto",
+    "Pourang Irani"
+  ],
+  "teamId": "manitoba_ubc_irani",
+  "doi": "10.1145/3859322",
+  "pdfFile": "pdfs/87M4QSWD.pdf",
+  "downloadFilename": "Dufresne-Camaro等-2026-The_effects_of_viewing_conditions_on_the.pdf",
+  "pdfSizeMB": 7.41,
+  "pdfSha256": "3c6c40b0d69efd4a1b00effd8ef2ca9facee4c2767bbb2e818d896a0b9f69332",
+  "pageCount": 25,
+  "categoryId": "3",
+  "primaryTag": "3.2",
+  "secondaryTags": [
+    "1.1",
+    "2.2"
+  ],
+  "archetype": "empirical",
+  "priority": "P0",
+  "rqMapping": [
+    "RQ1",
+    "RQ2",
+    "RQ3"
+  ],
+  "relatedVersions": [],
+  "verificationStatus": "full_text_verified",
+  "oneLineTakeaway": "21% 或 13% 的对比度下，部分条件的判断变慢或变不准。第二项中，13% 档比其余三档多用约 2.5–4.6 秒。",
+  "researchQuestionBrief": "亮度反差和背景配色怎样影响透视眼镜里的散点颜色分组？",
+  "experimentOverviewBrief": "两项实验各有 18 人，戴 Epson Moverio BT-45CS，按色标选择散点群的颜色编号。第一项用实体色板，第二项用不透明屏幕显示背景。两项都比较四档亮度对比度和单色、双色背景。",
+  "mechanismExplanation": "作者推测，双色背景使同一标记叠出不同颜色，也可能诱发同时对比。研究未将这两种机制分开检验。",
+  "figures": [],
+  "experiments": [],
+  "compareEligible": false,
+  "facets": {
+    "deviceType": [
+      "ost_hmd"
+    ],
+    "stimulusType": [
+      "color_patches_charts"
+    ],
+    "backgroundType": [
+      "uniform_solid"
+    ],
+    "lightingCondition": [
+      "multi_level_controlled"
+    ],
+    "motionState": "static",
+    "compensationMechanism": [
+      "none_diagnostic_only"
+    ]
+  },
+  "empiricalFindings": [
+    {
+      "headline": "亮度反差过低时，色码判断变慢",
+      "claim": "21% 或 13% 的对比度下，部分条件的判断变慢或变不准。第二项中，13% 档比其余三档多用约 2.5–4.6 秒。",
+      "sourceAnchor": "第 6、9–10、14 页，图 4、表 1",
+      "metricAndUnit": "Michelson 对比度、秒、正确率",
+      "researchDetail": "四档为 43%、34%、21%、13%。第二项中 13% 比 34% 与 43% 档的准确率低约 10.7 和 12.0 个百分点。",
+      "grade": "primary_empirical"
+    },
+    {
+      "headline": "双色背景使色码判断更难",
+      "claim": "第二项中，双色比单色绿背景平均多花 6.8 秒，相对增幅 49%。",
+      "sourceAnchor": "第 14–15、19 页，图 4",
+      "metricAndUnit": "秒、相对增幅",
+      "researchDetail": "差异来自指定作答条件；两个实验有 5 人重合。",
+      "grade": "primary_empirical"
+    },
+    {
+      "headline": "低色度反差未见普遍识别代价",
+      "claim": "结果随散点和背景的色相组合变化。一些低色度反差的搭配依然可以辨认。",
+      "sourceAnchor": "第 10–11、15、18 页，图 4",
+      "metricAndUnit": "反应时、正确率",
+      "researchDetail": "背景与颜色的交互不能用单一色度距离概括。",
+      "grade": "primary_empirical"
+    }
+  ],
+  "applicableBoundaries": [
+    {
+      "dimension": "task_duration_cognitive",
+      "detail": "这是三色散点分组任务。34% 是其中一个对比度档位，短字和图标需要在实际设备、字号及背景条件下重测。",
+      "sourceAnchor": "第 6–8、17–21 页"
+    }
+  ],
+  "enterpriseImplications": [
+    {
+      "content": "把短提示放在两种背景色的边界，比较有无衬底时的识读和实景观察。",
+      "sourceType": "careful_extrapolation",
+      "sourceAnchor": "第 19–21 页",
+      "a4Relevance": "为 A4 选择有色背景和衬底对照。"
+    }
+  ],
+  "nonEmpiricalCompareCard": {
+    "scope": "两项实验各有 18 人，戴 Epson Moverio BT-45CS，按色标选择散点群的颜色编号。第一项用实体色板，第二项用不透明屏幕显示背景。两项都比较四档亮度对比度和单色、双色背景。",
+    "coreFrameworkOrFormula": "作者推测，双色背景使同一标记叠出不同颜色，也可能诱发同时对比。研究未将这两种机制分开检验。",
+    "keyTakeawayForCompare": "21% 或 13% 的对比度下，部分条件的判断变慢或变不准。第二项中，13% 档比其余三档多用约 2.5–4.6 秒。",
+    "sourceAnchor": "第 6、9–10、14 页，图 4、表 1"
+  }
+}

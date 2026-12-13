@@ -166,7 +166,8 @@ export function LiteratureGalaxy({ initialMode = 'fields' }: { initialMode?: Gal
       roll += (targetRoll - roll) * approach;
       let progress: number;
       try {
-        progress = scene.draw(time, pitch, yaw, roll);
+        const disperse = clamp((scroll - .24) / .76, 0, 1);
+        progress = scene.draw(time, pitch, yaw, roll, disperse);
       } catch (error) {
         console.warn('Literature galaxy could not render WebGL.', error);
         showStatic('unavailable');

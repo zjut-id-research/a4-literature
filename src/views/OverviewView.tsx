@@ -1,9 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, RefreshCw } from 'lucide-react';
 import { LiteratureGalaxy } from '../components/LiteratureGalaxy';
 import { papersByKey } from '../dataLoader';
 import { paperCitation } from '../editorial';
-import { buildHashUrl } from '../state/AppContext';
+import { buildHashUrl, useApp } from '../state/AppContext';
 import '../styles/overview.css';
 
 const topics = ['全部', '文字识读', '颜色与背景', '亮度与画质'] as const;
@@ -18,6 +18,18 @@ interface Finding {
 }
 
 const findings: Finding[] = [
+  {
+    paper: 'GRZRMTI3', topics: ['文字识读', '颜色与背景'],
+    title: '把地图叠到远景上，找远处目标更容易出错。',
+    explanation: '49 人的头显实验发现，叠加时找场景目标的错误更多，地图判断的错误却更少。两层都是 HoloLens 2 渲染的静态画面，真实背景上的短字和目标仍需分开测。',
+    source: '第 9–10 页图 6、7',
+  },
+  {
+    paper: 'V2EEHJGF', topics: ['颜色与背景'],
+    title: '在有色背景上，同样的虚拟颜色缩小后可能看起来不同。',
+    explanation: '桌面分光实验中，部分色块缩小后，匹配结果向背景色轴的相反方向移动。效果随配色变化，实验测的是色貌匹配，实际眼镜上的读对率需另测。',
+    source: '第 8–10 页表 V、图 3',
+  },
   {
     paper: 'PFXTY23Z', topics: ['文字识读', '颜色与背景'],
     title: 'Magic Leap 2 调暗背景后，浅色符号更好辨认，深色符号更难辨认。',
@@ -60,14 +72,48 @@ const papersCovered = new Set(findings.map(({ paper }) => paper)).size;
 const batchSize = 2;
 
 function Findings() {
-  const [topic, setTopic] = useState<Topic>('全部');
-  const [batch, setBatch] = useState(0);
+  const { route } = useApp();
+  const [topic, setTopic] = useState<Topic>(() =>
+    topics.find((label) => label === route.params.get('topic')) ?? '全部');
   const matches = findings.filter((item) => topic === '全部' || item.topics.includes(topic));
   const batches = Math.ceil(matches.length / batchSize);
+  const [batch, setBatch] = useState(() => {
+    const index = Number(route.params.get('batch'));
+    return Number.isInteger(index) && index >= 0 && index < batches ? index : 0;
+  });
   const visible = matches.slice(batch * batchSize, (batch + 1) * batchSize);
+  const section = useRef<HTMLElement>(null);
+  const back = buildHashUrl('overview', { params: { mode: route.params.get('mode'), topic, batch: String(batch) } });
+
+  useEffect(() => {
+    const element = section.current;
+    if (!element) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let frame = 0;
+    function update() {
+      frame = 0;
+      if (!element) return;
+      const relativeTop = element.getBoundingClientRect().top / window.innerHeight;
+      const progress = reduced.matches ? 1 : Math.min(1, Math.max(0, (1 - relativeTop) / .64));
+      element.style.setProperty('--starlight', String(progress));
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    reduced.addEventListener('change', schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      reduced.removeEventListener('change', schedule);
+    };
+  }, []);
 
   return (
-    <section className="findings-section" aria-labelledby="findings-title">
+    <section className="findings-section" ref={section} aria-labelledby="findings-title">
       <div className="findings-heading">
         <h2 id="findings-title" tabIndex={-1}>核心结论速览</h2>
         <span>摘自 {papersCovered} 篇精读文献</span>
@@ -95,7 +141,7 @@ function Findings() {
             <article className={'finding-note domain-' + paper.categoryId} key={finding.title}>
               <h3>{finding.title}</h3>
               <p>{finding.explanation}</p>
-              <a className="finding-source" href={buildHashUrl('paper', { paperKey: finding.paper })}>
+              <a className="finding-source" href={buildHashUrl('paper', { paperKey: finding.paper, params: { back } })}>
                 <BookOpen size={16} aria-hidden="true" />
                 <span><strong>{paperCitation(paper)}</strong><small>{finding.source}</small></span>
                 <ArrowUpRight size={18} aria-hidden="true" /><span className="sr-only">查看文献详情</span>

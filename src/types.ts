@@ -99,6 +99,10 @@ export interface FormulaVariable {
 
 export type FigureTier = 'A_original_crop' | 'B_concept_svg' | 'C_formula_card';
 
+export type FigurePlacement =
+  | { section: 'question' | 'method' }
+  | { section: 'finding' | 'mechanism'; heading: string };
+
 export interface PaperFigure {
   id: string;
   tier: FigureTier;
@@ -107,6 +111,7 @@ export interface PaperFigure {
   sourceAnchor: string;
   oneLineRead: string;
   boundaryNote: string;
+  placement?: FigurePlacement;
   formulaLatex?: string | null;
   formulaVariables?: FormulaVariable[];
 }

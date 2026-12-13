@@ -1,0 +1,134 @@
+{
+  "zoteroKey": "CXVKJHEF",
+  "title": "An extended analysis on the benefits of dark mode user interfaces in optical see-through head-mounted displays",
+  "titleZh": "光学透视头显暗黑模式界面优势的扩展分析",
+  "year": 2021,
+  "venue": "ACM Transactions on Applied Perception",
+  "itemType": "journalArticle",
+  "authors": [
+    "Austin Erickson",
+    "Kangsoo Kim",
+    "Alexis Lambert",
+    "Gerd Bruder",
+    "Michael P. Browne",
+    "Gregory F. Welch"
+  ],
+  "normalizedAuthors": [
+    "Austin Erickson",
+    "Kangsoo Kim",
+    "Alexis Lambert",
+    "Gerd Bruder",
+    "Michael P. Browne",
+    "Gregory F. Welch"
+  ],
+  "teamId": "ucf_sreal",
+  "doi": "10.1145/3456874",
+  "pdfFile": "pdfs/CXVKJHEF.pdf",
+  "downloadFilename": "Erickson等-2021-An_extended_analysis_on_the_benefits_of.pdf",
+  "pdfSizeMB": 3.88,
+  "pdfSha256": "c7bb582c95b671d856d235f1278cd08451b416a146bc83022dbc321945c9d277",
+  "pageCount": 22,
+  "categoryId": "3",
+  "primaryTag": "3.3",
+  "secondaryTags": [
+    "2.1",
+    "1.2"
+  ],
+  "archetype": "empirical",
+  "priority": "P0",
+  "rqMapping": [
+    "RQ1",
+    "RQ2",
+    "RQ3"
+  ],
+  "relatedVersions": [
+    {
+      "key": "ANQ9NXAN",
+      "relation": "conference_origin",
+      "note": "SUI 2019 会议版的期刊扩展版"
+    },
+    {
+      "key": "8MTLEVVW",
+      "relation": "thesis_full",
+      "note": "纳入 Erickson 2023 博士论文"
+    },
+    {
+      "key": "PFXTY23Z",
+      "relation": "follow_up",
+      "note": "2026 加入分区调光的续作"
+    }
+  ],
+  "verificationStatus": "full_text_verified",
+  "oneLineTakeaway": "第一项中，亮符号配暗底平均多读对约 0.7 行视力表，完成也更快。",
+  "researchQuestionBrief": "在透视头显里，亮符号配暗底会更好辨认吗？",
+  "experimentOverviewBrief": "两项室内实验使用 HoloLens 1。第一项有 19 人，在两档照明和三种背景海报下辨认 C 形缺口及评价界面。第二项有 12 人在不同虚拟距离辨认小特征，11 人纳入尺寸分析。",
+  "mechanismExplanation": "作者提出，亮底可能因光散射模糊邻近暗符号的边缘。实验没有独立操控散射量。",
+  "figures": [],
+  "experiments": [],
+  "compareEligible": false,
+  "facets": {
+    "deviceType": [
+      "ost_hmd"
+    ],
+    "stimulusType": [
+      "icons_symbology_ui"
+    ],
+    "backgroundType": [
+      "uniform_solid"
+    ],
+    "lightingCondition": [
+      "multi_level_controlled"
+    ],
+    "motionState": "static",
+    "compensationMechanism": [
+      "none_diagnostic_only"
+    ]
+  },
+  "empiricalFindings": [
+    {
+      "headline": "亮符号配暗底有助于分辨细小缺口",
+      "claim": "第一项中，亮符号配暗底平均多读对约 0.7 行视力表，完成也更快。",
+      "sourceAnchor": "第 9–11 页，图 4",
+      "metricAndUnit": "无误辨认的最大行号、秒",
+      "researchDetail": "暗底 8.32 行，亮底 7.62 行，F(1,18) = 9.20，p = 0.007。",
+      "grade": "primary_empirical"
+    },
+    {
+      "headline": "低照度环境里的暗底偏好较明显",
+      "claim": "低照度时暗底的可用性和偏好优势更明显；较亮且复杂背景下偏好分化。",
+      "sourceAnchor": "第 7、11–14 页，表 1、图 5–6",
+      "metricAndUnit": "环境照度、量表与偏好",
+      "researchDetail": "照度为 9.92 和 240.76 lx。",
+      "grade": "primary_empirical"
+    },
+    {
+      "headline": "第二项的尺寸差异未达统计显著",
+      "claim": "第二项中，暗底下可辨特征平均较小，极性的尺寸主效应未达显著。12 人里有 10 人偏好暗底。",
+      "sourceAnchor": "第 17–19 页，图 8、第 7.2 节",
+      "metricAndUnit": "最小特征尺寸、喜欢暗底的人数",
+      "researchDetail": "偏好二项检验 p = 0.039，尺寸分析 n = 11。",
+      "grade": "primary_empirical"
+    }
+  ],
+  "applicableBoundaries": [
+    {
+      "dimension": "task_duration_cognitive",
+      "detail": "证据来自 HoloLens 1 的室内实验。缺口或特征辨认衡量细节分辨，眼镜短文字识读与真实目标观察需要另测。",
+      "sourceAnchor": "第 9、13–16 页"
+    }
+  ],
+  "enterpriseImplications": [
+    {
+      "content": "在实际眼镜中把光照与背景纹理纳入极性实验，分别记录短字读对率和主观舒适度。",
+      "sourceType": "careful_extrapolation",
+      "sourceAnchor": "第 9–11 页，图 4",
+      "a4Relevance": "用于选择真实背景和实际眼镜的对照条件。"
+    }
+  ],
+  "nonEmpiricalCompareCard": {
+    "scope": "两项室内实验使用 HoloLens 1。第一项有 19 人，在两档照明和三种背景海报下辨认 C 形缺口及评价界面。第二项有 12 人在不同虚拟距离辨认小特征，11 人纳入尺寸分析。",
+    "coreFrameworkOrFormula": "作者提出，亮底可能因光散射模糊邻近暗符号的边缘。实验没有独立操控散射量。",
+    "keyTakeawayForCompare": "第一项中，亮符号配暗底平均多读对约 0.7 行视力表，完成也更快。",
+    "sourceAnchor": "第 9–11 页，图 4"
+  }
+}

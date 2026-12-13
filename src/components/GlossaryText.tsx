@@ -1,10 +1,10 @@
-﻿import { createContext, useContext, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+﻿import { createContext, Fragment, useContext, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { Pin, PinOff, X } from 'lucide-react';
 import { glossaryTerms } from '../dataLoader';
 import { useApp } from '../state/AppContext';
-import { countQuantities, HighlightedText } from './HighlightedText';
+import { HighlightedText, splitFindingPhrases } from './HighlightedText';
 import './reading-explanations.css';
 
 interface Explanation {
@@ -15,6 +15,16 @@ interface Explanation {
 }
 
 const readerTerms: (Explanation & { aliases: string[] })[] = [
+  {
+    title: '色块大小',
+    aliases: [],
+    description: '色块占眼前视野的范围，用水平和垂直视角表示。同样大小的图案，离眼睛越近，占的视角越大。',
+  },
+  {
+    title: '色轴',
+    aliases: [],
+    description: '描述颜色偏向的坐标。Li 等用 a′ 表示从偏绿到偏红的方向，用 b′ 表示从偏蓝到偏黄的方向。',
+  },
   {
     title: '入瞳',
     english: 'Entrance pupil',
@@ -148,12 +158,14 @@ interface ExplanationControls {
   active: ActiveExplanation | null;
   id: string;
   open: (explanation: Explanation, anchor: HTMLButtonElement, pinned?: boolean) => void;
+  previewOnHover: (explanation: Explanation, anchor: HTMLButtonElement) => void;
+  leaveAnchor: (anchor: HTMLButtonElement) => void;
   dismissSoon: () => void;
   close: (returnFocus?: boolean) => void;
 }
 
 const ExplanationContext = createContext<ExplanationControls | null>(null);
-const SHEET_QUERY = '(max-width: 767px) and (hover: none)';
+const SHEET_QUERY = '(max-width: 767px)';
 const EXPLANATION_OPEN = 'a4-explanation-open';
 
 export function ExplanationScope({ children, disabled = false }: { children: ReactNode; disabled?: boolean }) {
@@ -169,9 +181,9 @@ export function ExplanationScope({ children, disabled = false }: { children: Rea
 
   function close(returnFocus = false) {
     dismissedAnchor.current = active?.anchor;
-    if (returnFocus) active?.anchor.focus({ preventScroll: true });
     keepOpen();
     setActive(null);
+    if (returnFocus) active?.anchor.focus({ preventScroll: true });
   }
 
   function open(explanation: Explanation, anchor: HTMLButtonElement, pinned = false) {
@@ -195,6 +207,18 @@ export function ExplanationScope({ children, disabled = false }: { children: Rea
     }, 180);
   }
 
+  function previewOnHover(explanation: Explanation, anchor: HTMLButtonElement) {
+    keepOpen();
+    if (active?.pinned || anchor === dismissedAnchor.current) return;
+    timer.current = window.setTimeout(() => open(explanation, anchor), 120);
+  }
+
+  function leaveAnchor(anchor: HTMLButtonElement) {
+    if (anchor.matches(':focus-visible')) return;
+    if (dismissedAnchor.current === anchor) dismissedAnchor.current = undefined;
+    dismissSoon();
+  }
+
   useEffect(() => {
     if (disabled) close();
     return keepOpen;
@@ -202,18 +226,18 @@ export function ExplanationScope({ children, disabled = false }: { children: Rea
 
   useEffect(() => {
     function onOtherExplanation(event: Event) {
-      if ((event as CustomEvent<string>).detail !== id) setActive(null);
+      if ((event as CustomEvent<string>).detail === id) return;
+      keepOpen();
+      setActive(null);
     }
-    function allowHover() {
-      dismissedAnchor.current = undefined;
+    function onBlur(event: FocusEvent) {
+      if (event.target === dismissedAnchor.current) dismissedAnchor.current = undefined;
     }
     window.addEventListener(EXPLANATION_OPEN, onOtherExplanation);
-    window.addEventListener('pointermove', allowHover, { passive: true });
-    window.addEventListener('focusout', allowHover);
+    window.addEventListener('focusout', onBlur);
     return () => {
       window.removeEventListener(EXPLANATION_OPEN, onOtherExplanation);
-      window.removeEventListener('pointermove', allowHover);
-      window.removeEventListener('focusout', allowHover);
+      window.removeEventListener('focusout', onBlur);
     };
   }, [id]);
 
@@ -298,7 +322,7 @@ export function ExplanationScope({ children, disabled = false }: { children: Rea
   }, [active, disabled]);
 
   return (
-    <ExplanationContext.Provider value={{ active, id, open, dismissSoon, close }}>
+    <ExplanationContext.Provider value={{ active, id, open, previewOnHover, leaveAnchor, dismissSoon, close }}>
       {children}
       {active && !disabled && createPortal(
         <div
@@ -374,11 +398,10 @@ export function ExplanationButton({
       aria-controls={expanded ? scope?.id : undefined}
       onPointerEnter={(event) => {
         if (event.pointerType === 'mouse' || event.pointerType === 'pen')
-          scope?.open(explanation, event.currentTarget);
+          scope?.previewOnHover(explanation, event.currentTarget);
       }}
       onPointerLeave={(event) => {
-        if (event.pointerType !== 'touch' && !event.currentTarget.matches(':focus-visible'))
-          scope?.dismissSoon();
+        if (event.pointerType !== 'touch') scope?.leaveAnchor(event.currentTarget);
       }}
       onFocus={(event) => {
         if (event.currentTarget.matches(':focus-visible')) scope?.open(explanation, event.currentTarget);
@@ -400,37 +423,43 @@ export function GlossaryScopeProvider({ scopeKey, children }: { scopeKey: string
   return <ExplanationScope key={scopeKey} disabled={!glossaryEnabled}>{children}</ExplanationScope>;
 }
 
-export function GlossaryText({ text, highlight = false }: { text: string; highlight?: boolean }) {
+export function GlossaryText({ text, findingPhrases, highlight = false }: {
+  text: string;
+  findingPhrases?: readonly string[];
+  highlight?: boolean;
+}) {
   const { glossaryEnabled } = useApp();
   const scope = useContext(ExplanationContext);
   if (!text) return null;
-  if (!glossaryEnabled || !scope || !pattern)
-    return highlight ? <HighlightedText text={text} /> : <>{text}</>;
 
-  const nodes: ReactNode[] = [];
+  const matchTerms = glossaryEnabled && scope && pattern;
   const seen = new Set<Explanation>();
-  let start = 0;
-  let remaining = 2;
+  const plainText = (part: string, key?: number) => highlight ? <HighlightedText key={key} text={part} /> : part;
 
-  function addText(end: number) {
-    if (end <= start) return;
-    const part = text.slice(start, end);
-    nodes.push(highlight ? <HighlightedText key={'text-' + start} text={part} limit={remaining} /> : part);
-    if (highlight && remaining > 0) remaining = Math.max(0, remaining - countQuantities(part));
+  function annotate(part: string): ReactNode {
+    if (!matchTerms) return plainText(part);
+    const nodes: ReactNode[] = [];
+    let offset = 0;
+    for (const match of part.matchAll(new RegExp(pattern, 'giu'))) {
+      const explanation = surfaces.get(match[0].toLowerCase());
+      if (!explanation || seen.has(explanation)) continue;
+      if (match.index > offset) nodes.push(plainText(part.slice(offset, match.index), offset));
+      offset = match.index + match[0].length;
+      seen.add(explanation);
+      nodes.push(
+        <ExplanationButton key={'term-' + match.index} className="glossary-term" explanation={explanation}>
+          {match[0]}
+        </ExplanationButton>,
+      );
+    }
+    if (offset < part.length) nodes.push(plainText(part.slice(offset), offset));
+    return nodes;
   }
 
-  for (const match of text.matchAll(new RegExp(pattern, 'giu'))) {
-    const explanation = surfaces.get(match[0].toLowerCase());
-    if (!explanation || seen.has(explanation)) continue;
-    addText(match.index);
-    start = match.index + match[0].length;
-    seen.add(explanation);
-    nodes.push(
-      <ExplanationButton key={match.index} className="glossary-term" explanation={explanation}>
-        {match[0]}
-      </ExplanationButton>,
-    );
-  }
-  addText(text.length);
-  return <>{nodes}</>;
+  if (!findingPhrases?.length) return <>{annotate(text)}</>;
+  return <>{splitFindingPhrases(text, findingPhrases).map((part) => (
+    part.marked
+      ? <mark className="finding-phrase" key={part.start}>{annotate(part.text)}</mark>
+      : <Fragment key={part.start}>{annotate(part.text)}</Fragment>
+  ))}</>;
 }

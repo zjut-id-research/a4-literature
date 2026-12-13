@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { CSSProperties } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { ArrowLeft, ArrowRight, ChevronDown, ChevronRight, ExternalLink, Plus, Check } from 'lucide-react';
 import {
   allPapers,
@@ -19,7 +19,7 @@ import { GlossaryScopeProvider, GlossaryText } from '../components/GlossaryText'
 import { DesignQuestion, getReadingBrief, PaperReadingBrief } from '../components/PaperReadingBrief';
 import { Lightbox } from '../components/Lightbox';
 import { PdfDownloadButton } from '../components/PdfDownloadButton';
-import type { Core10Key, Deep12Key, PaperExperiment, PaperRecord } from '../types';
+import type { Core10Key, Deep12Key, PaperExperiment, PaperFigure, PaperRecord } from '../types';
 
 const DETAIL_TABS = [
   { id: 'findings', label: '核心发现' },
@@ -34,6 +34,34 @@ const DESIGN_SECTIONS = [
   { sourceType: 'careful_extrapolation', title: '团队推演的依据与应用' },
   { sourceType: 'none_direct', title: '机理与方法参考' },
 ] as const;
+
+function FigureEvidence({
+  figures,
+  onOpen,
+  children,
+}: {
+  figures: PaperFigure[];
+  onOpen: (figure: PaperFigure) => void;
+  children: ReactNode;
+}) {
+  if (!figures.length) return <>{children}</>;
+
+  return (
+    <div className="detail-evidence">
+      <div className="detail-evidence-copy">{children}</div>
+      <div className="detail-evidence-figures">
+        {figures.map((figure) => (
+          <FigurePreview
+            key={figure.id}
+            figure={figure}
+            open={() => onOpen(figure)}
+            showBoundary
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
 
 function ExperimentDetails({
   paper,
@@ -172,7 +200,7 @@ export function PaperDetailView({ paperKey }: { paperKey: string }) {
         : 'findings';
   });
   const [experimentIndex, setExperimentIndex] = useState(0);
-  const [lightbox, setLightbox] = useState<number | null>(null);
+  const [lightboxId, setLightboxId] = useState<string | null>(null);
 
   if (!paper)
     return (
@@ -185,7 +213,10 @@ export function PaperDetailView({ paperKey }: { paperKey: string }) {
     );
 
   const requestedBack = route.params.get('back');
-  const libraryHref = requestedBack?.startsWith('#/library?') ? requestedBack : buildHashUrl('library');
+  const fromOverview = /^#\/overview(?:\?|$)/.test(requestedBack ?? '');
+  const returnHref = /^#\/(?:library|overview)(?:\?|$)/.test(requestedBack ?? '') && requestedBack
+    ? requestedBack
+    : buildHashUrl('library');
   const globalResearch = audienceMode === 'research';
   const research = localResearch ?? globalResearch;
   const brief = getReadingBrief(paper);
@@ -216,6 +247,30 @@ export function PaperDetailView({ paperKey }: { paperKey: string }) {
   const mechanisms = editedMechanisms.length
     ? editedMechanisms
     : mechanismParagraphs(paper.mechanismExplanation).map((body) => ({ title: undefined, body }));
+  const findings = paper.empiricalFindings.map((finding) => ({ finding, ...findingParts(finding) }));
+  const figuresBySection = new Map<string, PaperFigure[]>([
+    ['question', []],
+    ['method', []],
+    ...findings.map(({ headline }): [string, PaperFigure[]] => ['finding:' + headline, []]),
+    ...mechanisms.flatMap(({ title }): [string, PaperFigure[]][] => title ? [['mechanism:' + title, []]] : []),
+  ]);
+  for (const figure of paper.figures) {
+    const placement = figure.placement;
+    const key = placement && ('heading' in placement ? placement.section + ':' + placement.heading : placement.section);
+    const group = (key && figuresBySection.get(key)) || figuresBySection.get('method');
+    group?.push(figure);
+  }
+  const figuresAt = (key: string) => figuresBySection.get(key) ?? [];
+  const questionFigures = figuresAt('question');
+  const methodFigures = figuresAt('method');
+  const showResearchCopy = research || !brief;
+  const hasOverviewFigures = questionFigures.length > 0 || methodFigures.length > 0;
+  const question = showResearchCopy ? paper.researchQuestionBrief : brief.question;
+  const method = showResearchCopy ? paper.experimentOverviewBrief : brief.method;
+  const furtherFinding = brief?.furtherIndex === undefined ? undefined : findings[brief.furtherIndex];
+  const gallery = [...figuresBySection.values()].flat();
+  const lightboxIndex = gallery.findIndex(({ id }) => id === lightboxId);
+  const openFigure = (figure: PaperFigure) => setLightboxId(figure.id);
   const metrics = (paper.keyMetrics ?? [])
     .flatMap((item) => {
       if (typeof item === 'string') return item.trim() ? [{ value: item.trim(), label: '' }] : [];
@@ -233,11 +288,11 @@ export function PaperDetailView({ paperKey }: { paperKey: string }) {
     <GlossaryScopeProvider scopeKey={paperKey}>
       <div className="view-stack detail-view">
         <nav className="return-bar" aria-label="文献位置">
-          <a href={libraryHref} className="btn return-link">
-            <ArrowLeft size={16} aria-hidden="true" /> 返回文献库
+          <a href={returnHref} className="btn return-link">
+            <ArrowLeft size={16} aria-hidden="true" /> {fromOverview ? '返回概览' : '返回文献库'}
           </a>
           <div className="breadcrumb">
-            <a href={libraryHref}>文献库</a>
+            <a href={returnHref}>{fromOverview ? '概览' : '文献库'}</a>
             <ChevronRight size={12} aria-hidden="true" />
             <a href={buildHashUrl('library', { params: { cat: paper.categoryId } })}>{paper.categoryName}</a>
             <ChevronRight size={12} aria-hidden="true" />
@@ -350,9 +405,8 @@ export function PaperDetailView({ paperKey }: { paperKey: string }) {
           role="tabpanel"
           aria-labelledby="tab-findings"
           hidden={activeTab !== 'findings'}
-          className={'detail-columns' + (paper.figures.length ? ' has-figures' : '')}
+          className="detail-copy detail-findings"
         >
-          <div className="detail-copy">
             {!hasFindings && (
               <section className="detail-section">
                 <h2>关于这篇研究</h2>
@@ -360,24 +414,40 @@ export function PaperDetailView({ paperKey }: { paperKey: string }) {
                 <p className="muted">研究类型 · {getArchetypeLabel(paper.archetype)}</p>
               </section>
             )}
-            {brief?.furtherFinding && brief.furtherIndex !== undefined && (
+            {brief?.furtherFinding && furtherFinding && !figuresAt('finding:' + furtherFinding.headline).length && (
               <section className="detail-section">
                 <h2>{paper.zoteroKey === 'E7ZLS26Q' ? '数据是怎样采集的' : paper.archetype === 'model_standard' ? '怎样读测量结果' : '还有什么发现'}</h2>
                 <p><GlossaryText text={brief.furtherFinding} /></p>
-                <span className="anchor-chip">{paper.empiricalFindings[brief.furtherIndex]?.sourceAnchor}</span>
+                <span className="anchor-chip">{furtherFinding.finding.sourceAnchor}</span>
               </section>
             )}
-            {(research || !brief) && (paper.researchQuestionBrief || paper.experimentOverviewBrief) && (
+            {hasOverviewFigures && ((showResearchCopy && question) || questionFigures.length > 0) && (
+              <section className="detail-section">
+                <FigureEvidence figures={questionFigures} onOpen={openFigure}>
+                  <h2>研究问题</h2>
+                  {question && <p><GlossaryText text={question} /></p>}
+                </FigureEvidence>
+              </section>
+            )}
+            {hasOverviewFigures && ((showResearchCopy && method) || methodFigures.length > 0) && (
+              <section className="detail-section">
+                <FigureEvidence figures={methodFigures} onOpen={openFigure}>
+                  <h2>{paper.archetype === 'review' ? '文献怎么筛选' : '研究怎么做'}</h2>
+                  {method && <p><GlossaryText text={method} /></p>}
+                </FigureEvidence>
+              </section>
+            )}
+            {!hasOverviewFigures && showResearchCopy && (question || method) && (
               <section className="detail-section">
                 <h2>研究问题与实验概况</h2>
-                {paper.researchQuestionBrief && (
+                {question && (
                   <p>
-                    <GlossaryText text={paper.researchQuestionBrief} />
+                    <GlossaryText text={question} />
                   </p>
                 )}
-                {paper.experimentOverviewBrief && (
+                {method && (
                   <p>
-                    <GlossaryText text={paper.experimentOverviewBrief} />
+                    <GlossaryText text={method} />
                   </p>
                 )}
               </section>
@@ -395,20 +465,25 @@ export function PaperDetailView({ paperKey }: { paperKey: string }) {
                 </div>
               </section>
             )}
-            {(research || !brief) && paper.empiricalFindings.length > 0 && (
+            {findings.some(({ headline }) => showResearchCopy || figuresAt('finding:' + headline).length > 0) && (
               <section className="detail-section">
-                <h2>逐项研究结果</h2>
+                <h2>{showResearchCopy ? '逐项研究结果' : '研究结果与配图'}</h2>
                 <div className="editorial-findings">
-                  {paper.empiricalFindings.map((finding, index) => {
-                    const { headline, body } = findingParts(finding);
+                  {findings.map(({ finding, headline, body }, index) => {
+                    const figures = figuresAt('finding:' + headline);
+                    if (!showResearchCopy && !figures.length) return null;
+                    const explanation = !showResearchCopy && index === brief?.furtherIndex
+                      ? brief.furtherFinding || body
+                      : body;
                     return (
                       <article className="editorial-finding" key={index}>
+                        <FigureEvidence figures={figures} onOpen={openFigure}>
                         <h3>
                           <GlossaryText text={headline} />
                         </h3>
-                        {body && (
+                        {explanation && (
                           <p>
-                            <GlossaryText text={body} />
+                            <GlossaryText text={explanation} />
                           </p>
                         )}
                         <div className="finding-meta">
@@ -424,17 +499,22 @@ export function PaperDetailView({ paperKey }: { paperKey: string }) {
                             <GlossaryText text={finding.researchDetail} />
                           </div>
                         )}
+                        </FigureEvidence>
                       </article>
                     );
                   })}
                 </div>
               </section>
             )}
-            {(research || !brief) && mechanisms.length > 0 && (
+            {mechanisms.some(({ title }) => showResearchCopy || (title && figuresAt('mechanism:' + title).length > 0)) && (
               <section className="detail-section">
                 <h2>机制解释</h2>
-                {mechanisms.map(({ title, body }, index) => (
+                {mechanisms.map(({ title, body }, index) => {
+                  const figures = title ? figuresAt('mechanism:' + title) : [];
+                  if (!showResearchCopy && !figures.length) return null;
+                  return (
                   <article className="mechanism-section" key={index}>
+                    <FigureEvidence figures={figures} onOpen={openFigure}>
                     {title && (
                       <h3>
                         <GlossaryText text={title} />
@@ -443,27 +523,15 @@ export function PaperDetailView({ paperKey }: { paperKey: string }) {
                     <p>
                       <GlossaryText text={body} />
                     </p>
+                    </FigureEvidence>
                   </article>
-                ))}
+                  );
+                })}
               </section>
             )}
             {research && hasParams && activeTab === 'findings' && (
               <ExperimentDetails paper={paper} experiment={experiment} onExperiment={setExperimentIndex} />
             )}
-          </div>
-          {paper.figures.length > 0 && (
-            <aside className="detail-figures">
-              <h2>配图与公式</h2>
-              {paper.figures.map((figure, index) => (
-                <FigurePreview
-                  figure={figure}
-                  key={figure.id}
-                  eager={index === 0}
-                  open={() => setLightbox(index)}
-                />
-              ))}
-            </aside>
-          )}
         </div>
 
         <div
@@ -601,8 +669,8 @@ export function PaperDetailView({ paperKey }: { paperKey: string }) {
           )}
         </div>
 
-        {lightbox !== null && (
-          <Lightbox figures={paper.figures} initialIndex={lightbox} onClose={() => setLightbox(null)} />
+        {lightboxIndex >= 0 && (
+          <Lightbox figures={gallery} initialIndex={lightboxIndex} onClose={() => setLightboxId(null)} />
         )}
       </div>
     </GlossaryScopeProvider>
