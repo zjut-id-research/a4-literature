@@ -21,6 +21,8 @@ import { phaseOneReading } from '../phaseOneReading';
 import { StudyPanels } from '../components/StudyPanels';
 import { Lightbox } from '../components/Lightbox';
 import { PdfDownloadButton } from '../components/PdfDownloadButton';
+import { coreReading, readingGroups } from '../data/coreReading';
+import { CoreReadingContent } from '../components/CoreReadingContent';
 import type { Core10Key, Deep12Key, PaperExperiment, PaperFigure, PaperRecord } from '../types';
 
 const DETAIL_TABS = [
@@ -198,6 +200,9 @@ function ExperimentDetails({
 export function PaperDetailView({ paperKey }: { paperKey: string }) {
   const { route, audienceMode, compareKeys, toggleCompareKey } = useApp();
   const paper = papersByKey.get(paperKey);
+  const reading = coreReading.get(paperKey);
+  const [showEvidence, setShowEvidence] = useState(() => route.params.has('tab'));
+  const showingReading = reading && !showEvidence;
   const [localResearch, setLocalResearch] = useState<boolean | null>(null);
   useEffect(() => setLocalResearch(null), [audienceMode]);
   const study = phaseOneReading[paperKey];
@@ -321,6 +326,7 @@ export function PaperDetailView({ paperKey }: { paperKey: string }) {
           <div className="meta-line">
             <CategoryBadge categoryId={paper.categoryId} />
             <PriorityBadge priority={paper.priority} />
+            {reading && <span className="core-reading-label">{readingGroups[reading.group]}</span>}
             <span>
               {paper.year} · {paper.itemType === 'preprint' ? '预印本 · ' : ''}
               {paper.venue}
@@ -339,7 +345,7 @@ export function PaperDetailView({ paperKey }: { paperKey: string }) {
               </a>
             )}
           </div>
-          {study ? (
+          {showingReading ? null : study ? (
             <div className="hero-summary study-summary">
               <section className="study-questions">
                 <h2>研究问题 <small>{study.questionSource}</small></h2>
@@ -376,7 +382,7 @@ export function PaperDetailView({ paperKey }: { paperKey: string }) {
                 </button>
               )}
             </div>
-            {!study && hasParams && (
+            {!showingReading && !study && hasParams && (
               <button
                 type="button"
                 className="btn btn-subtle local-detail-toggle"
@@ -393,6 +399,17 @@ export function PaperDetailView({ paperKey }: { paperKey: string }) {
           </div>
         </header>
 
+        {reading && (hasFindings || hasParams || study) && (
+          <div className="segmented reading-mode" role="group" aria-label="详情内容">
+            <button type="button" className="segmented-btn" aria-pressed={!showEvidence} onClick={() => setShowEvidence(false)}>
+              文献阅读
+            </button>
+            <button type="button" className="segmented-btn" aria-pressed={showEvidence} onClick={() => setShowEvidence(true)}>
+              {paper.figures.length ? '图表与证据' : '结构化证据'}
+            </button>
+          </div>
+        )}
+        {showingReading ? <CoreReadingContent key={audienceMode} reading={reading} research={globalResearch} /> : <>
         <div
           className="detail-tabs sliding-control"
           role="tablist"
@@ -711,6 +728,7 @@ export function PaperDetailView({ paperKey }: { paperKey: string }) {
         {lightboxIndex >= 0 && (
           <Lightbox figures={gallery} initialIndex={lightboxIndex} onClose={() => setLightboxId(null)} />
         )}
+        </>}
       </div>
     </GlossaryScopeProvider>
   );

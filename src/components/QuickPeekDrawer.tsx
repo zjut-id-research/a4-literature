@@ -9,6 +9,8 @@ import { GlossaryScopeProvider, GlossaryText } from './GlossaryText';
 import { Lightbox } from './Lightbox';
 import { DesignQuestion, getReadingBrief, PaperReadingBrief } from './PaperReadingBrief';
 import { PdfDownloadButton } from './PdfDownloadButton';
+import { coreReading, readingGroups } from '../data/coreReading';
+import { ReadingMarkdown } from './CoreReadingContent';
 
 export function QuickPeekDrawer() {
   const { route, quickPeekKey, quickPeekKeys, setQuickPeekKey, compareKeys, toggleCompareKey } = useApp();
@@ -43,6 +45,7 @@ export function QuickPeekDrawer() {
   const previewIndex = figureIndex >= 0 ? figureIndex : 0;
   const figure = paper.figures[previewIndex];
   const brief = getReadingBrief(paper);
+  const reading = coreReading.get(paper.zoteroKey);
   const takeaways = brief ? [] : quickTakeaways(paper);
   const inCompare = compareKeys.includes(paper.zoteroKey);
 
@@ -112,6 +115,7 @@ export function QuickPeekDrawer() {
         <div className="peek-body" ref={scrollBody}>
           <div className="meta-line">
             <CategoryBadge categoryId={paper.categoryId} />
+            {reading && <span className="core-reading-label">{readingGroups[reading.group]}</span>}
             <span>
               {paper.year} · {paper.itemType === 'preprint' ? '预印本 · ' : ''}
               {paper.venue}
@@ -120,7 +124,9 @@ export function QuickPeekDrawer() {
           <GlossaryScopeProvider key={paper.zoteroKey} scopeKey={'peek-' + paper.zoteroKey}>
             <h2 id="peek-title" aria-label={paper.titleZh}><GlossaryText text={paper.titleZh} /></h2>
             {paper.titleZh !== paper.title && <p className="english-title">{paper.title}</p>}
-            {brief ? (
+            {reading ? (
+              <ReadingMarkdown markdown={reading.preview} />
+            ) : brief ? (
               <>
                 <PaperReadingBrief paper={paper} brief={brief} />
                 <DesignQuestion paper={paper} brief={brief} compact />
@@ -148,7 +154,7 @@ export function QuickPeekDrawer() {
             })}
             className="btn btn-primary"
           >
-            {paper.oneLineTakeaway ? '进入详读' : '条目详情'} <ArrowRight size={16} aria-hidden="true" />
+              {reading || paper.oneLineTakeaway ? '阅读文献' : '条目详情'} <ArrowRight size={16} aria-hidden="true" />
           </a>
           <PdfDownloadButton key={paper.zoteroKey} paper={paper} />
           {paper.experiments.length > 0 && (

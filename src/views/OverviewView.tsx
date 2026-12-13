@@ -2,11 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, RefreshCw } from 'lucide-react';
 import { LiteratureGalaxy } from '../components/LiteratureGalaxy';
 import { papersByKey } from '../dataLoader';
+import { coreReading } from '../data/coreReading';
 import { paperCitation } from '../editorial';
 import { buildHashUrl, useApp } from '../state/AppContext';
 import '../styles/overview.css';
 
-const topics = ['全部', '文字识读', '颜色与背景', '亮度与画质'] as const;
+const topics = ['全部', '文字识读', '颜色与背景', '亮度与画质', '现实观察'] as const;
 type Topic = (typeof topics)[number];
 
 interface Finding {
@@ -19,10 +20,28 @@ interface Finding {
 
 const findings: Finding[] = [
   {
-    paper: 'GRZRMTI3', topics: ['文字识读', '颜色与背景'],
+    paper: 'XZ5I75ZH', topics: ['文字识读', '亮度与画质'],
+    title: '越过识读速度的平台后，提高对比仍能改善主观阅读质量。',
+    explanation: '在加光显示的合成纹理实验中，25 人辨识快速呈现的英文词，亮度比 1.6∶1 起的三个实测档位未检出进一步提速。另一项 13 人的不限时段落阅读中，主观质量继续随亮度比提高。两项任务分别测速度和观感。',
+    source: 'PDF 第 3–5 页图 1、图 3',
+  },
+  {
+    paper: 'SXJ46XH3', topics: ['颜色与背景'],
+    title: '虚拟物体调到全不透明，接触判断的信心高，辨别表现却未达到最佳。',
+    explanation: '39 人使用带分区调光的 Magic Leap 2 判断虚拟立方体是否接触桌面。60% 档的辨别敏感度高于 100%，纹理也会影响结果。研究测的是表面接触判断，软件档位随设备光学和任务而变。',
+    source: 'HAL v1 PDF 第 6–7 页图 3',
+  },
+  {
+    paper: 'GRZRMTI3', topics: ['文字识读', '现实观察'],
     title: '把地图叠到远景上，找远处目标更容易出错。',
     explanation: '49 人的头显实验发现，叠加时找场景目标的错误更多，地图判断的错误却更少。两层都是 HoloLens 2 渲染的静态画面，真实背景上的短字和目标仍需分开测。',
     source: '第 9–10 页图 6、7',
+  },
+  {
+    paper: '4SZVA987', topics: ['现实观察'],
+    title: '少量 AR 提示下，坐姿积木任务的自评环境觉察与实物条件未检出差异。',
+    explanation: '19 人体验实物、AR 和 VR 三种条件。AR 条件保留对真实房间和积木的直接观察，VR 条件的自评觉察较低。研究主要测自评，日常使用中的漏检率仍需直接测量。',
+    source: 'PDF 第 5–8 页表 3、图 4–6',
   },
   {
     paper: 'V2EEHJGF', topics: ['颜色与背景'],
@@ -87,7 +106,9 @@ function Findings() {
   const { route } = useApp();
   const [topic, setTopic] = useState<Topic>(() =>
     topics.find((label) => label === route.params.get('topic')) ?? '全部');
-  const matches = findings.filter((item) => topic === '全部' || item.topics.includes(topic));
+  const matches = findings
+    .filter((item) => topic === '全部' || item.topics.includes(topic))
+    .sort((a, b) => Number(coreReading.has(b.paper)) - Number(coreReading.has(a.paper)));
   const batches = Math.ceil(matches.length / batchSize);
   const [batch, setBatch] = useState(() => {
     const index = Number(route.params.get('batch'));
@@ -181,7 +202,7 @@ export function OverviewView({ initialMode = 'fields' }: { initialMode?: 'fields
           <h1 id="atlas-title"><span>A4 虚实融合</span><span>主题文献库</span></h1>
           <p>戴上 AR 眼镜，什么背景会让文字难以读清？怎样调整字色和遮罩，才能同时看清文字与眼前的世界？</p>
           <div className="atlas-actions">
-            <a className="atlas-library" href={buildHashUrl('library')}>浏览文献库 <ArrowRight size={17} aria-hidden="true" /></a>
+            <a className="atlas-library" href={buildHashUrl('library', { params: { scope: 'core' } })}>浏览核心 {coreReading.size} 篇 <ArrowRight size={17} aria-hidden="true" /></a>
             <button type="button" onClick={readFindings}>看核心结论 <ArrowDown size={16} aria-hidden="true" /></button>
           </div>
         </div>

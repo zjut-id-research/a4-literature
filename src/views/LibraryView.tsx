@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { coreReading, readingGroups } from '../data/coreReading';
 import {
   ArrowUpRight,
   Check,
@@ -66,6 +67,7 @@ function PaperTitle({
   onClick: () => void;
   heading?: boolean;
 }) {
+  const reading = coreReading.get(paper.zoteroKey);
   const link = (
     <button type="button" className="paper-title-link" onClick={onClick}>
       {paper.titleZh}
@@ -76,6 +78,7 @@ function PaperTitle({
     <>
       {heading ? <h2>{link}</h2> : link}
       {paper.titleZh !== paper.title && <p className="english-title">{paper.title}</p>}
+      {reading && <span className="core-reading-label">{readingGroups[reading.group]}</span>}
     </>
   );
 }
@@ -93,6 +96,7 @@ export function LibraryView() {
   const domain = categories.find(({ id }) => id === categoryId);
   const team = params.get('team') ?? '';
   const type = params.get('archetype') ?? '';
+  const scope = params.get('scope') ?? (categoryId || team || rq?.length || type ? 'all' : 'core');
   const yearMin = params.get('ymin') ?? '';
   const yearMax = params.get('ymax') ?? '';
   const advancedCount = Number(Boolean(yearMin || yearMax)) + Number(Boolean(team)) + Number(Boolean(type));
@@ -118,12 +122,15 @@ export function LibraryView() {
   }, []);
 
   function update(patch: Record<string, string | null>) {
-    navigate('library', { replace: true, params: { ...Object.fromEntries(params), page: null, ...patch } });
+    navigate('library', { replace: true, params: { ...Object.fromEntries(params), scope, page: null, ...patch } });
   }
 
   const words = query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
   const filtered = allPapers
     .filter((paper) => {
+      const reading = coreReading.get(paper.zoteroKey);
+      if (scope === 'core' && !reading) return false;
+      if (Object.prototype.hasOwnProperty.call(readingGroups, scope) && reading?.group !== scope) return false;
       if (params.has('cat') && domain && paper.categoryId !== domain.id) return false;
       if (tags?.length && !tags.some((tag) => tag === paper.primaryTag || paper.secondaryTags.includes(tag)))
         return false;
@@ -145,6 +152,7 @@ export function LibraryView() {
         paper.year,
         paper.venue,
         paper.doi,
+        paper.zoteroKey,
         ...paper.authors,
         ...paper.normalizedAuthors,
         teamName(paper.teamId ?? ''),
@@ -154,6 +162,7 @@ export function LibraryView() {
         ...(paper.quickBullets ?? []),
         ...paper.empiricalFindings.map((finding) => finding.claim),
         ...paper.enterpriseImplications.map((idea) => idea.content),
+        ...(reading?.overview.map(({ markdown }) => markdown) ?? []),
       ]
         .join(' ')
         .toLocaleLowerCase();
@@ -163,6 +172,7 @@ export function LibraryView() {
       if (sort === 'year_asc') return a.year - b.year;
       if (sort === 'year_desc') return b.year - a.year;
       return (
+        (coreReading.get(a.zoteroKey)?.order ?? 27) - (coreReading.get(b.zoteroKey)?.order ?? 27) ||
         PRIORITIES.indexOf(a.priority) - PRIORITIES.indexOf(b.priority) ||
         Number(Boolean(b.oneLineTakeaway)) - Number(Boolean(a.oneLineTakeaway)) ||
         b.year - a.year
@@ -212,6 +222,23 @@ export function LibraryView() {
         <p>按主题、团队或研究问题查找光学透视 AR 文献。</p>
       </header>
       <section className="filter-panel" aria-label="文献筛选" ref={filtersTop}>
+        <div className="pill-list reading-scopes" role="group" aria-label="阅读范围">
+          {[
+            ['core', '核心 26 篇'],
+            ...Object.entries(readingGroups),
+            ['all', `全部 ${allPapers.length} 篇`],
+          ].map(([key, label]) => (
+            <button
+              type="button"
+              className="filter-pill"
+              key={key}
+              aria-pressed={scope === key}
+              onClick={() => update({ scope: key })}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
         <div className="filter-search-row">
           <label className="search-box">
             <Search size={18} aria-hidden="true" />
@@ -234,7 +261,7 @@ export function LibraryView() {
             value={sort === 'year_asc' || sort === 'year_desc' ? sort : 'priority'}
             onChange={(event) => update({ sort: event.target.value })}
           >
-            <option value="priority">推荐级别</option>
+            <option value="priority">推荐顺序</option>
             <option value="year_desc">时间新→旧</option>
             <option value="year_asc">时间旧→新</option>
           </select>
@@ -446,7 +473,7 @@ export function LibraryView() {
           <button
             type="button"
             className="btn btn-subtle"
-            onClick={() => navigate('library', { replace: true, params: { view, sort } })}
+            onClick={() => navigate('library', { replace: true, params: { view, sort, scope } })}
           >
             清除筛选
           </button>

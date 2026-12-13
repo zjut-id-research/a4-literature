@@ -910,3 +910,48 @@ dialog::backdrop {
     width: 30%;
   }
 }
+.core-reading-label {
+  display: inline-block;
+  color: var(--brand);
+  font-size: .78rem;
+  font-weight: 600;
+}
+
+.reading-scopes {
+  margin-bottom: .9rem;
+}
+
+.reading-mode {
+  align-self: flex-start;
+}
+
+.core-reading-content {
+  width: min(100%, 900px);
+  margin-inline: auto;
+  min-width: 0;
+}
+
+.core-reading-content > .detail-section {
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+
+.reading-markdown {
+  overflow-wrap: anywhere;
+  line-height: 1.8;
+}
+
+.reading-markdown li + li {
+  margin-top: .45em;
+}
+
+.reading-markdown blockquote {
+  margin-inline: 0;
+  padding-inline-start: 1em;
+  border-inline-start: 2px solid var(--brand-border);
+  color: var(--ink-secondary);
+}
+
+.reading-markdown .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
