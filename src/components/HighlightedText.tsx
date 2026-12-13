@@ -25,23 +25,10 @@ function stats(text: string): ReactNode[] {
   );
 }
 
-export function HighlightedText({ text, limit = 2 }: { text: string; limit?: number }) {
-  const matches = [...quantityMatches(text)].slice(0, limit);
-  const result: ReactNode[] = [];
-  let start = 0;
-  matches.forEach((match, index) => {
-    result.push(
-      ...stats(text.slice(start, match.index)).map((part, partIndex) => (
-        <span key={index + '-' + partIndex}>{part}</span>
-      )),
-    );
-    result.push(
-      <mark className="metric-mark" key={index}>
-        {stats(match[0])}
-      </mark>,
-    );
-    start = match.index + match[0].length;
-  });
-  result.push(<span key="end">{stats(text.slice(start))}</span>);
-  return <>{result}</>;
+export function HighlightedText({ text }: { text: string; limit?: number }) {
+  return <>{stats(text)}</>;
+}
+
+export function FindingSentence({ children }: { children: ReactNode }) {
+  return <mark className="finding-sentence">{children}</mark>;
 }

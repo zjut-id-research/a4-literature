@@ -1,0 +1,56 @@
+.figure-preview,
+.lightbox-formula {
+  min-width: 0;
+}
+
+.lightbox-stage > .lightbox-formula {
+  padding: clamp(16px, 4vw, 32px);
+}
+
+.figure-image.figure-image-formula {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.figure-image-formula .figure-zoom {
+  position: static;
+  justify-self: end;
+  opacity: 1;
+}
+
+.reading-formula {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 24px;
+  width: 100%;
+  min-width: 0;
+  padding-block: 8px;
+  font-size: clamp(1rem, 2vw, 1.3rem);
+}
+
+.reading-formula > span {
+  max-width: 100%;
+  overflow-x: auto;
+  padding-block: 4px;
+}
+
+.reading-formula .katex {
+  /* Leave space for italic glyphs that extend beyond their advance width. */
+  padding-inline: 4px;
+}
+
+.reading-formula .katex-display {
+  margin: 0;
+}
+
+.lightbox-formula .method-list > div {
+  grid-template-columns: clamp(66px, 17vw, 110px) minmax(0, 1fr);
+  gap: 8px;
+}
+
+.lightbox-formula .method-list dd,
+.lightbox-captionbar {
+  overflow-wrap: anywhere;
+}

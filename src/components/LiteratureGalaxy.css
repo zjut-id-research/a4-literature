@@ -1,0 +1,333 @@
+.literature-galaxy {
+  --lg-ink: #eaf3ff;
+  --lg-muted: #afc3dc;
+  --lg-focus: #a8d6ff;
+  --lg-glass: rgb(10 20 36 / 86%);
+  --lg-glass-raised: rgb(25 43 67 / 93%);
+  --lg-rim: rgb(143 182 225 / 24%);
+  --lg-mix: screen;
+  --lg-filter: none;
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  inline-size: 100%;
+  block-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 0;
+  aspect-ratio: 7 / 6;
+  overflow: hidden;
+  background: var(--bg-canvas);
+  color: var(--lg-ink);
+  font-family: var(--font-sans, system-ui, sans-serif);
+  color-scheme: dark;
+}
+
+[data-theme='light'] .literature-galaxy {
+  --lg-ink: #122137;
+  --lg-muted: #40566f;
+  --lg-focus: #105788;
+  --lg-glass: rgb(247 251 255 / 87%);
+  --lg-glass-raised: rgb(224 235 248 / 94%);
+  --lg-rim: rgb(43 79 123 / 23%);
+  --lg-mix: multiply;
+  --lg-filter: invert(1) hue-rotate(180deg);
+  color-scheme: light;
+}
+
+.lg-stage {
+  position: relative;
+  min-block-size: 0;
+  overflow: hidden;
+}
+
+.literature-galaxy[data-graphics='webgl'] .lg-stage {
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+}
+
+.literature-galaxy .lg-stage[data-dragging] { cursor: grabbing; }
+.lg-stage[data-dragging] .lg-graph { pointer-events: none; }
+
+.lg-poster,
+.lg-scene,
+.lg-graph {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.lg-poster,
+.lg-scene {
+  pointer-events: none;
+  mix-blend-mode: var(--lg-mix);
+  filter: var(--lg-filter);
+  /* Fade only the artwork so the graph and its hit areas share the full stage. */
+  mask-image:
+    linear-gradient(to right, transparent, rgb(0 0 0 / 65%) 6%, #000 18% 82%, rgb(0 0 0 / 65%) 94%, transparent),
+    linear-gradient(to bottom, transparent, rgb(0 0 0 / 60%) 7%, #000 20% 80%, rgb(0 0 0 / 60%) 93%, transparent);
+  mask-composite: intersect;
+}
+
+.lg-scene { visibility: hidden; }
+.lg-scene canvas { display: block; inline-size: 100%; block-size: 100%; }
+.literature-galaxy[data-graphics='webgl'] .lg-scene { visibility: visible; }
+.literature-galaxy[data-graphics='webgl'] .lg-poster { visibility: hidden; }
+.lg-graph[hidden] { display: none; }
+
+.lg-star,
+.lg-cluster {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.lg-star {
+  display: grid;
+  place-items: center;
+  inline-size: 24px;
+  block-size: 24px;
+  border-radius: 50%;
+}
+
+.lg-graph[data-expanded='true'] .lg-star { inline-size: 32px; block-size: 32px; }
+
+.lg-star::before,
+.lg-star::after {
+  content: '';
+  grid-area: 1 / 1;
+  pointer-events: none;
+  border-radius: 50%;
+}
+
+.lg-star::before {
+  inline-size: 4px;
+  block-size: 4px;
+  background-color: #fff4e6;
+  box-shadow: 0 0 2px 1px var(--lg-tint), 0 0 9px 2px var(--lg-tint);
+}
+
+[data-theme='light'] .lg-star::before { background-color: color-mix(in srgb, var(--lg-tint), #071421 46%); }
+[data-theme='light'] .lg-scene { filter: var(--lg-filter) contrast(0.58) brightness(1.32) saturate(1.45); }
+.literature-galaxy[data-graphics='webgl'] .lg-star::before { visibility: hidden; }
+
+.lg-star::after {
+  inline-size: 16px;
+  block-size: 16px;
+  border: 1px solid var(--lg-focus);
+  opacity: 0;
+}
+
+.lg-star:hover, .lg-star:focus-visible { z-index: 2; }
+.lg-star:hover::after, .lg-star:focus-visible::after { opacity: 1; }
+
+.lg-cluster,
+.lg-icon,
+.lg-mode button {
+  color: var(--lg-ink);
+  cursor: pointer;
+  font: inherit;
+  line-height: 1.2;
+}
+
+.lg-cluster {
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-block-size: 30px;
+  max-inline-size: min(35cqw, 160px);
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg-canvas) 84%, transparent);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.lg-cluster span { overflow: hidden; text-overflow: ellipsis; }
+.lg-cluster small { color: var(--lg-muted); font-size: 0.92em; font-variant-numeric: tabular-nums; }
+.lg-cluster:hover, .lg-cluster:focus-visible { background: var(--lg-glass-raised); }
+.lg-cluster:active:not(:disabled) { transform: translate(-50%, -50%); }
+.lg-icon:hover, .lg-mode button:hover { background: var(--bg-hover); color: var(--lg-ink); }
+
+.lg-breadcrumb {
+  position: absolute;
+  z-index: 4;
+  inset-block-start: 12px;
+  inset-inline-start: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--lg-ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.lg-breadcrumb > span {
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: var(--lg-glass);
+}
+
+.lg-breadcrumb .lg-icon, .lg-list-header .lg-icon { background: var(--lg-glass); }
+.lg-breadcrumb .lg-icon:hover, .lg-list-header .lg-icon:hover { background: var(--lg-glass-raised); }
+
+.lg-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  inline-size: 40px;
+  block-size: 40px;
+  padding: 0;
+  border-radius: 8px;
+}
+
+.lg-footer {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  min-inline-size: 0;
+  padding: 10px 4px 4px;
+}
+
+.lg-caption {
+  display: grid;
+  gap: 3px;
+  min-inline-size: 0;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+
+.lg-caption strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 650;
+}
+
+.lg-caption span { color: var(--lg-muted); }
+
+.lg-controls,
+.lg-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.lg-mode {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.lg-mode button {
+  padding: 0 10px;
+  min-block-size: 40px;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--lg-muted);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.lg-mode button[aria-pressed='true'] {
+  color: var(--lg-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--lg-focus);
+  text-underline-offset: .4em;
+}
+
+.literature-galaxy :is(button, a):focus-visible {
+  outline: 2px solid var(--lg-focus);
+  outline-offset: 2px;
+}
+
+.lg-list {
+  position: absolute;
+  z-index: 6;
+  inset: 12px 12px 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block-start: 64px;
+  border: 1px solid var(--lg-rim);
+  border-radius: 10px;
+  background: var(--lg-glass);
+  backdrop-filter: blur(15px);
+  scrollbar-color: var(--lg-rim) transparent;
+  cursor: auto;
+}
+
+.lg-list-header {
+  position: sticky;
+  z-index: 1;
+  inset-block-start: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px 6px 16px;
+  border-block-end: 1px solid var(--lg-rim);
+  background: var(--lg-glass-raised);
+  backdrop-filter: blur(15px);
+  font-size: 14px;
+}
+
+.lg-list-group { padding: 4px 12px 8px; }
+.lg-list-group h3 { margin: 12px 4px 4px; font-size: 13px; color: var(--lg-ink); }
+.lg-list-group h3 small { color: var(--lg-muted); font-weight: 400; }
+.lg-list-group ul { margin: 0; padding: 0; list-style: none; }
+.lg-list-group li + li { border-block-start: 1px solid var(--lg-rim); }
+
+.lg-list-group a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px 8px;
+  min-block-size: 46px;
+  padding: 7px 6px;
+  border-radius: 4px;
+  color: var(--lg-ink);
+  font-size: 13px;
+  line-height: 1.45;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.lg-list-group a:hover { background: var(--lg-glass-raised); }
+.lg-list-group a small { grid-row: 2; color: var(--lg-muted); }
+.lg-list-group a svg { grid-column: 2; grid-row: 1 / 3; }
+
+.lg-sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@container (max-width: 470px) {
+  .lg-footer { flex-wrap: wrap; padding: 8px 4px 4px; }
+  .lg-caption { flex: 1 1 100%; }
+  .lg-controls { inline-size: 100%; justify-content: space-between; }
+  .lg-mode button { min-block-size: 44px; }
+  .lg-cluster { min-block-size: 30px; gap: 4px; padding-inline: 6px; font-size: 11px; }
+  .lg-icon { inline-size: 44px; block-size: 44px; }
+}
+
+@media (max-width: 600px) {
+  .literature-galaxy { aspect-ratio: 9 / 11; }
+}

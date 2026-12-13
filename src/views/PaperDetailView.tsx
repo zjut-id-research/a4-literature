@@ -13,9 +13,10 @@ import {
 } from '../dataLoader';
 import { findingParts, mechanismParagraphs, paperCitation } from '../editorial';
 import { buildHashUrl, useApp } from '../state/AppContext';
-import { CategoryBadge, ImplicationSourceBadge, PriorityBadge, TriStateCell } from '../components/Badges';
+import { CategoryBadge, PriorityBadge, TriStateCell } from '../components/Badges';
 import { FigurePreview } from '../components/FigurePreview';
 import { GlossaryScopeProvider, GlossaryText } from '../components/GlossaryText';
+import { DesignQuestion, getReadingBrief, PaperReadingBrief } from '../components/PaperReadingBrief';
 import { Lightbox } from '../components/Lightbox';
 import { PdfDownloadButton } from '../components/PdfDownloadButton';
 import type { Core10Key, Deep12Key, PaperExperiment, PaperRecord } from '../types';
@@ -27,6 +28,12 @@ const DETAIL_TABS = [
 ] as const;
 
 type DetailTab = (typeof DETAIL_TABS)[number]['id'];
+
+const DESIGN_SECTIONS = [
+  { sourceType: 'paper_explicit', title: '作者提出的设计建议' },
+  { sourceType: 'careful_extrapolation', title: '团队推演的依据与应用' },
+  { sourceType: 'none_direct', title: '机理与方法参考' },
+] as const;
 
 function ExperimentDetails({
   paper,
@@ -181,6 +188,7 @@ export function PaperDetailView({ paperKey }: { paperKey: string }) {
   const libraryHref = requestedBack?.startsWith('#/library?') ? requestedBack : buildHashUrl('library');
   const globalResearch = audienceMode === 'research';
   const research = localResearch ?? globalResearch;
+  const brief = getReadingBrief(paper);
   const team = getTeamById(paper.teamId);
   const selected = compareKeys.includes(paper.zoteroKey);
   const experiment = paper.experiments[experimentIndex];
@@ -246,7 +254,7 @@ export function PaperDetailView({ paperKey }: { paperKey: string }) {
               {paper.venue}
             </span>
           </div>
-          <h1>{paper.titleZh}</h1>
+          <h1 aria-label={paper.titleZh}><GlossaryText text={paper.titleZh} /></h1>
           {paper.titleZh !== paper.title && <p className="english-title">{paper.title}</p>}
           <div className="detail-authors">
             <span>{paper.authors.join(' · ')}</span>
@@ -259,24 +267,10 @@ export function PaperDetailView({ paperKey }: { paperKey: string }) {
               </a>
             )}
           </div>
-          {(paper.oneLineTakeaway || metrics.length > 0) && (
-            <div className="hero-summary">
-              {paper.oneLineTakeaway && (
-                <p>
-                  <GlossaryText text={paper.oneLineTakeaway} highlight />
-                </p>
-              )}
-              {metrics.length > 0 && (
-                <div className="key-metrics" aria-label="关键数据">
-                  {metrics.map(({ value, label }, index) => (
-                    <div key={index}>
-                      <strong>{value}</strong>
-                      {label && <span>{label}</span>}
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
+          {brief ? (
+            <PaperReadingBrief paper={paper} brief={brief} />
+          ) : paper.oneLineTakeaway && (
+            <p className="hero-summary"><GlossaryText text={paper.oneLineTakeaway} /></p>
           )}
           <div className="detail-actions">
             <div className="button-row">
@@ -297,21 +291,14 @@ export function PaperDetailView({ paperKey }: { paperKey: string }) {
               <button
                 type="button"
                 className="btn btn-subtle local-detail-toggle"
-                aria-expanded={research && activeTab === 'boundaries'}
+                aria-expanded={research}
                 onClick={() => {
-                  if (research && activeTab === 'boundaries') setLocalResearch(globalResearch ? false : null);
-                  else {
-                    setLocalResearch(globalResearch ? null : true);
-                    setActiveTab('boundaries');
-                  }
+                  setLocalResearch(!research);
+                  if (!research && activeTab === 'a4') setActiveTab('findings');
                 }}
               >
-                <ChevronDown
-                  size={16}
-                  className={research && activeTab === 'boundaries' ? 'rotate-icon' : ''}
-                  aria-hidden="true"
-                />
-                {research && activeTab === 'boundaries' ? '收起实验细节' : '展开完整实验参数'}
+                <ChevronDown size={16} className={research ? 'rotate-icon' : ''} aria-hidden="true" />
+                {research ? '收起研究细节' : '展开研究细节与参数'}
               </button>
             )}
           </div>
@@ -369,61 +356,18 @@ export function PaperDetailView({ paperKey }: { paperKey: string }) {
             {!hasFindings && (
               <section className="detail-section">
                 <h2>关于这篇研究</h2>
-                <p>可下载原文查阅实验与结论。</p>
+                <p>本条目已收录书目信息和原版 PDF。研究方法与结论可在原文中查阅。</p>
                 <p className="muted">研究类型 · {getArchetypeLabel(paper.archetype)}</p>
               </section>
             )}
-            {paper.empiricalFindings.length > 0 && (
+            {brief && (
               <section className="detail-section">
-                <h2>核心发现</h2>
-                <div className="editorial-findings">
-                  {paper.empiricalFindings.map((finding, index) => {
-                    const { headline, body } = findingParts(finding);
-                    return (
-                      <article className="editorial-finding" key={index}>
-                        <h3>
-                          <GlossaryText text={headline} highlight />
-                        </h3>
-                        {body && (
-                          <p>
-                            <GlossaryText text={body} highlight />
-                          </p>
-                        )}
-                        <div className="finding-meta">
-                          {finding.metricAndUnit && <span>{finding.metricAndUnit}</span>}
-                          {finding.sourceAnchor && (
-                            <span className="anchor-chip">{finding.sourceAnchor}</span>
-                          )}
-                        </div>
-                        {research && finding.researchDetail && (
-                          <div className="research-note">
-                            <GlossaryText text={finding.researchDetail} highlight />
-                          </div>
-                        )}
-                      </article>
-                    );
-                  })}
-                </div>
+                <h2>{paper.zoteroKey === 'E7ZLS26Q' ? '数据是怎样采集的' : '还有什么发现'}</h2>
+                <p><GlossaryText text={brief.furtherFinding} /></p>
+                <span className="anchor-chip">{paper.empiricalFindings[brief.furtherIndex]?.sourceAnchor}</span>
               </section>
             )}
-            {mechanisms.length > 0 && (
-              <section className="detail-section">
-                <h2>机制解释</h2>
-                {mechanisms.map(({ title, body }, index) => (
-                  <article className="mechanism-section" key={index}>
-                    {title && (
-                      <h3>
-                        <GlossaryText text={title} />
-                      </h3>
-                    )}
-                    <p>
-                      <GlossaryText text={body} highlight />
-                    </p>
-                  </article>
-                ))}
-              </section>
-            )}
-            {(paper.researchQuestionBrief || paper.experimentOverviewBrief) && (
+            {(research || !brief) && (paper.researchQuestionBrief || paper.experimentOverviewBrief) && (
               <section className="detail-section">
                 <h2>研究问题与实验概况</h2>
                 {paper.researchQuestionBrief && (
@@ -437,6 +381,74 @@ export function PaperDetailView({ paperKey }: { paperKey: string }) {
                   </p>
                 )}
               </section>
+            )}
+            {research && metrics.length > 0 && (
+              <section className="detail-section">
+                <h2>研究指标</h2>
+                <div className="key-metrics">
+                  {metrics.map(({ value, label }, index) => (
+                    <div key={index}>
+                      <strong><GlossaryText text={value} /></strong>
+                      {label && <span><GlossaryText text={label} /></span>}
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+            {(research || !brief) && paper.empiricalFindings.length > 0 && (
+              <section className="detail-section">
+                <h2>逐项研究结果</h2>
+                <div className="editorial-findings">
+                  {paper.empiricalFindings.map((finding, index) => {
+                    const { headline, body } = findingParts(finding);
+                    return (
+                      <article className="editorial-finding" key={index}>
+                        <h3>
+                          <GlossaryText text={headline} />
+                        </h3>
+                        {body && (
+                          <p>
+                            <GlossaryText text={body} />
+                          </p>
+                        )}
+                        <div className="finding-meta">
+                          {research && finding.metricAndUnit && (
+                            <span><GlossaryText text={finding.metricAndUnit} /></span>
+                          )}
+                          {finding.sourceAnchor && (
+                            <span className="anchor-chip">{finding.sourceAnchor}</span>
+                          )}
+                        </div>
+                        {research && finding.researchDetail && (
+                          <div className="research-note">
+                            <GlossaryText text={finding.researchDetail} />
+                          </div>
+                        )}
+                      </article>
+                    );
+                  })}
+                </div>
+              </section>
+            )}
+            {(research || !brief) && mechanisms.length > 0 && (
+              <section className="detail-section">
+                <h2>机制解释</h2>
+                {mechanisms.map(({ title, body }, index) => (
+                  <article className="mechanism-section" key={index}>
+                    {title && (
+                      <h3>
+                        <GlossaryText text={title} />
+                      </h3>
+                    )}
+                    <p>
+                      <GlossaryText text={body} />
+                    </p>
+                  </article>
+                ))}
+              </section>
+            )}
+            {research && hasParams && activeTab === 'findings' && (
+              <ExperimentDetails paper={paper} experiment={experiment} onExperiment={setExperimentIndex} />
             )}
           </div>
           {paper.figures.length > 0 && (
@@ -469,7 +481,7 @@ export function PaperDetailView({ paperKey }: { paperKey: string }) {
                   <article key={index}>
                     <h3>{BOUNDARY_DIMENSION_LABELS[boundary.dimension] || boundary.dimension}</h3>
                     <p>
-                      <GlossaryText text={boundary.detail} highlight />
+                      <GlossaryText text={boundary.detail} />
                     </p>
                     {boundary.sourceAnchor && <span className="anchor-chip">{boundary.sourceAnchor}</span>}
                   </article>
@@ -477,26 +489,28 @@ export function PaperDetailView({ paperKey }: { paperKey: string }) {
               </div>
             </section>
           )}
-          {paper.enterpriseImplications.length > 0 && (
-            <section className="detail-section">
-              <h2>设计参考</h2>
-              <div className="boundary-grid">
-                {paper.enterpriseImplications.map((idea, index) => (
-                  <article key={index}>
-                    <ImplicationSourceBadge sourceType={idea.sourceType} />
-                    <p>
-                      <GlossaryText text={idea.content} highlight />
-                    </p>
-                    <div className="finding-meta">
-                      <span>{idea.a4Relevance}</span>
+          {DESIGN_SECTIONS.map(({ sourceType, title }) => {
+            const ideas = paper.enterpriseImplications.filter((idea) => idea.sourceType === sourceType);
+            if (!ideas.length || (sourceType === 'careful_extrapolation' && brief && !research)) return null;
+            return (
+              <section className="detail-section" key={sourceType}>
+                <h2>{title}</h2>
+                <div className="reading-ideas">
+                  {ideas.map((idea, index) => (
+                    <article key={index}>
+                      <p><GlossaryText text={idea.content} /></p>
                       {idea.sourceAnchor && <span className="anchor-chip">{idea.sourceAnchor}</span>}
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </section>
-          )}
-          {research && hasParams && (
+                      {research && idea.a4Relevance && (
+                        <p className="research-note"><strong>团队对 A4 的解读 · </strong><GlossaryText text={idea.a4Relevance} /></p>
+                      )}
+                    </article>
+                  ))}
+                </div>
+              </section>
+            );
+          })}
+          {brief && <DesignQuestion paper={paper} brief={brief} />}
+          {research && hasParams && activeTab === 'boundaries' && (
             <ExperimentDetails paper={paper} experiment={experiment} onExperiment={setExperimentIndex} />
           )}
           {!paper.applicableBoundaries.length &&
@@ -532,7 +546,7 @@ export function PaperDetailView({ paperKey }: { paperKey: string }) {
                   </article>
                 ))}
             </div>
-            {experiment?.deep12.a4DirectBenchmarkMapping?.status === 'reported' && (
+            {research && experiment?.deep12.a4DirectBenchmarkMapping?.status === 'reported' && (
               <p className="research-note">{experiment.deep12.a4DirectBenchmarkMapping.value}</p>
             )}
           </section>

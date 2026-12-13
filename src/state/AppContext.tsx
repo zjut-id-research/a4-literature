@@ -19,7 +19,7 @@ function parseHash(): ParsedRoute {
   if (first === 'paper' && segments[1]) {
     return { page: 'paper', paperKey: segments[1].toUpperCase(), params };
   }
-  if (first === 'teams') return { page: 'teams', paperKey: null, params };
+  if (first === 'teams') params.set('mode', 'teams');
   if (first === 'compare') return { page: 'compare', paperKey: null, params };
   return { page: 'overview', paperKey: null, params };
 }
@@ -72,6 +72,7 @@ const STORAGE_COMPARE = 'a4hub_compare_keys';
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [route, setRoute] = useState<ParsedRoute>(() => parseHash());
+  const overviewMode = route.page === 'overview' ? route.params.get('mode') : null;
 
   const [audienceMode, setAudienceModeState] = useState<AudienceMode>(() => {
     try {
@@ -94,9 +95,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [theme, setThemeState] = useState<ThemeMode>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_THEME);
-      return saved === 'dark' ? 'dark' : 'light';
+      return saved === 'light' ? 'light' : 'dark';
     } catch {
-      return 'light';
+      return 'dark';
     }
   });
 
@@ -132,9 +133,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, [statusNotice]);
 
   useEffect(() => {
+    const canonicalizeTeams = () => {
+      if (!/^#\/?teams\/?(?:\?|$)/.test(window.location.hash)) return;
+      const { params } = parseHash();
+      window.history.replaceState(window.history.state, '', '#/overview?' + params.toString());
+    };
     const onHashChange = () => {
+      canonicalizeTeams();
       setRoute(parseHash());
     };
+    canonicalizeTeams();
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
@@ -143,14 +151,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setQuickPeekKey(null);
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({ top: 0, left: 0, behavior: reduced ? 'instant' : 'smooth' });
-  }, [route.page, route.paperKey, setQuickPeekKey]);
+  }, [route.page, route.paperKey, overviewMode, setQuickPeekKey]);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
     document.documentElement.style.colorScheme = theme;
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-      meta.setAttribute('content', theme === 'dark' ? '#111418' : '#FAF9F6');
+      meta.setAttribute('content', theme === 'dark' ? '#080c15' : '#f4f6fa');
     }
   }, [theme]);
 

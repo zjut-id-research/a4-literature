@@ -1,9 +1,17 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#FAF9F6" />
+    <meta name="theme-color" content="#080c15" />
+    <script>
+      try {
+        if (localStorage.getItem('a4hub_theme') === 'light') {
+          document.documentElement.dataset.theme = 'light';
+          document.querySelector('meta[name="theme-color"]').content = '#f4f6fa';
+        }
+      } catch {}
+    </script>
     <title>A4 虚实融合文献知识库 · OST-AR 可读性与视觉补偿</title>
   </head>
   <body>

@@ -5,6 +5,7 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  CircleHelp,
   LayoutGrid,
   List,
   Plus,
@@ -22,13 +23,32 @@ import {
 import { PRIORITY_LABELS } from '../editorial';
 import { useApp } from '../state/AppContext';
 import { CategoryBadge, CategoryDot, PriorityBadge } from '../components/Badges';
+import { ExplanationButton, ExplanationScope } from '../components/GlossaryText';
 import { PdfDownloadButton } from '../components/PdfDownloadButton';
 import type { ArchetypeId, CategoryId, PaperRecord, PriorityId, RqId, SecondaryTagId } from '../types';
 
 const PAGE_SIZE = 12;
 const PRIORITIES: PriorityId[] = ['P0', 'P1', 'P2'];
 const TYPES: ArchetypeId[] = ['empirical', 'model_standard', 'algorithm_system', 'review', 'dataset_tool'];
-const QUESTIONS: RqId[] = ['RQ1', 'RQ2', 'RQ3', 'RQ4'];
+const QUESTIONS = ['RQ1', 'RQ2', 'RQ3', 'RQ4'] as const;
+const QUESTION_EXPLANATIONS = {
+  RQ1: {
+    title: 'RQ1 · 默认显示的识读边界',
+    description: '用默认显示读 AR 短文本时，真实背景会怎样影响读对率、用时和费力程度？哪些背景只是让人读得更吃力，哪些会让人看不清？',
+  },
+  RQ2: {
+    title: 'RQ2 · 字色与遮罩的作用',
+    description: '在同一背景下，改变字色或白色遮罩的不透明度，会怎样影响读字和看清现实？不同字色下，调遮罩的作用是否一样？',
+  },
+  RQ3: {
+    title: 'RQ3 · 背景对补偿效果的影响',
+    description: '当真实背景变了，同一字色与遮罩组合带来的识读改善和观察干扰，会怎样随之变化？',
+  },
+  RQ4: {
+    title: 'RQ4 · 视觉通道极限',
+    description: '哪些背景下，尝试各种字色与遮罩组合后，仍无法同时读清文字和辨认现实目标？',
+  },
+} satisfies Record<(typeof QUESTIONS)[number], { title: string; description: string }>;
 const domainCounts = Object.fromEntries(
   categories.map(({ id }) => [id, allPapers.filter((paper) => paper.categoryId === id).length]),
 );
@@ -388,23 +408,33 @@ export function LibraryView() {
               A4 研究问题
             </span>
             <div className="pill-list" role="group" aria-labelledby="filter-rq-label">
-              {QUESTIONS.map((question) => (
-                <button
-                  type="button"
-                  key={question}
-                  className="filter-pill"
-                  aria-pressed={Boolean(rq?.includes(question))}
-                  onClick={() =>
-                    update({
-                      rq: rq?.includes(question)
-                        ? rq.filter((value) => value !== question).join(',')
-                        : [...(rq ?? []), question].join(','),
-                    })
-                  }
-                >
-                  {question}
-                </button>
-              ))}
+              <ExplanationScope>
+                {QUESTIONS.map((question) => (
+                  <span className="rq-option" key={question}>
+                    <ExplanationButton
+                      className="filter-pill"
+                      explanation={QUESTION_EXPLANATIONS[question]}
+                      selected={Boolean(rq?.includes(question))}
+                      onSelect={() =>
+                        update({
+                          rq: rq?.includes(question)
+                            ? rq.filter((value) => value !== question).join(',')
+                            : [...(rq ?? []), question].join(','),
+                        })
+                      }
+                    >
+                      {question}
+                    </ExplanationButton>
+                    <ExplanationButton
+                      className="rq-help"
+                      label={'查看 ' + question + ' 的解释'}
+                      explanation={QUESTION_EXPLANATIONS[question]}
+                    >
+                      <CircleHelp size={16} aria-hidden="true" />
+                    </ExplanationButton>
+                  </span>
+                ))}
+              </ExplanationScope>
             </div>
           </div>
         </div>

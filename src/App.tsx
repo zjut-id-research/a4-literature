@@ -8,11 +8,12 @@ import { isGateRequired, PassphraseGate } from './components/PassphraseGate';
 import { OverviewView } from './views/OverviewView';
 import { LibraryView } from './views/LibraryView';
 import { PaperDetailView } from './views/PaperDetailView';
-import { TeamsView } from './views/TeamsView';
 import { CompareView } from './views/CompareView';
 
 const AppShell: React.FC = () => {
   const { route, statusNotice } = useApp();
+  const isOverview = route.page === 'overview';
+  const galaxyMode = route.params.get('mode') === 'teams' ? 'teams' : 'fields';
 
   return (
     <div className="app-shell">
@@ -32,13 +33,12 @@ const AppShell: React.FC = () => {
 
       <Header />
 
-      <main id="main-content" className="main-container" tabIndex={-1}>
-        {route.page === 'overview' && <OverviewView />}
+      <main id="main-content" className={isOverview ? 'main-container overview-container' : 'main-container'} tabIndex={-1}>
+        {isOverview && <OverviewView initialMode={galaxyMode} />}
         {route.page === 'library' && <LibraryView />}
         {route.page === 'paper' && route.paperKey && (
           <PaperDetailView key={route.paperKey} paperKey={route.paperKey} />
         )}
-        {route.page === 'teams' && <TeamsView />}
         {route.page === 'compare' && <CompareView />}
       </main>
 

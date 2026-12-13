@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowRight, ArrowUp, Check, Info, Plus, X } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUp, Check, Plus, X } from 'lucide-react';
 import { papersByKey } from '../dataLoader';
 import { quickTakeaways } from '../editorial';
 import { buildHashUrl, useApp } from '../state/AppContext';
 import { CategoryBadge } from './Badges';
 import { FigurePreview } from './FigurePreview';
-import { HighlightedText } from './HighlightedText';
+import { GlossaryScopeProvider, GlossaryText } from './GlossaryText';
 import { Lightbox } from './Lightbox';
+import { DesignQuestion, getReadingBrief, PaperReadingBrief } from './PaperReadingBrief';
 import { PdfDownloadButton } from './PdfDownloadButton';
 
 export function QuickPeekDrawer() {
@@ -39,8 +40,8 @@ export function QuickPeekDrawer() {
   const figureIndex = paper.figures.findIndex((figure) => Boolean(figure.src));
   const previewIndex = figureIndex >= 0 ? figureIndex : 0;
   const figure = paper.figures[previewIndex];
-  const takeaways = quickTakeaways(paper);
-  const boundary = paper.applicableBoundaries[0]?.detail;
+  const brief = getReadingBrief(paper);
+  const takeaways = brief ? [] : quickTakeaways(paper);
   const inCompare = compareKeys.includes(paper.zoteroKey);
 
   return (
@@ -60,6 +61,7 @@ export function QuickPeekDrawer() {
         if (event.target === event.currentTarget) setQuickPeekKey(null);
       }}
       onKeyDown={(event) => {
+        if (event.defaultPrevented || (event.target instanceof Element && event.target.closest('.glossary-popover'))) return;
         const direction = event.key === 'ArrowUp' ? previous : event.key === 'ArrowDown' ? next : null;
         if (lightbox === null && direction) {
           event.preventDefault();
@@ -113,26 +115,26 @@ export function QuickPeekDrawer() {
               {paper.venue}
             </span>
           </div>
-          <h2 id="peek-title">{paper.titleZh}</h2>
-          {paper.titleZh !== paper.title && <p className="english-title">{paper.title}</p>}
-          {takeaways.length > 0 ? (
-            <ul className="quick-takeaways">
-              {takeaways.map((bullet) => (
-                <li key={bullet}>
-                  <HighlightedText text={bullet} limit={2} />
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="muted">本篇可下载原文，查阅研究方法与结论。</p>
-          )}
-          {figure && <FigurePreview figure={figure} open={() => setLightbox(previewIndex)} eager />}
-          {boundary && (
-            <p className="boundary-alert" title={boundary}>
-              <Info size={15} aria-hidden="true" />
-              <span>{boundary}</span>
-            </p>
-          )}
+          <GlossaryScopeProvider key={paper.zoteroKey} scopeKey={'peek-' + paper.zoteroKey}>
+            <h2 id="peek-title" aria-label={paper.titleZh}><GlossaryText text={paper.titleZh} /></h2>
+            {paper.titleZh !== paper.title && <p className="english-title">{paper.title}</p>}
+            {brief ? (
+              <>
+                <PaperReadingBrief paper={paper} brief={brief} />
+                <DesignQuestion paper={paper} brief={brief} compact />
+              </>
+            ) : takeaways.length > 0 ? (
+              <ul className="quick-takeaways">
+                {takeaways.map((bullet) => <li key={bullet}><GlossaryText text={bullet} /></li>)}
+              </ul>
+            ) : (
+              <p className="muted">本条目已收录书目信息和原版 PDF。研究方法与结论可在原文中查阅。</p>
+            )}
+            {figure && <FigurePreview figure={figure} open={() => setLightbox(previewIndex)} eager />}
+            {lightbox !== null && (
+              <Lightbox figures={paper.figures} initialIndex={lightbox} onClose={() => setLightbox(null)} />
+            )}
+          </GlossaryScopeProvider>
         </div>
         <footer className="peek-footer">
           <a
@@ -160,9 +162,6 @@ export function QuickPeekDrawer() {
           )}
         </footer>
       </div>
-      {lightbox !== null && (
-        <Lightbox figures={paper.figures} initialIndex={lightbox} onClose={() => setLightbox(null)} />
-      )}
     </dialog>
   );
 }
