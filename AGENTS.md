@@ -4,9 +4,9 @@
 
 ## 规则与收尾
 
-- 本仓库是 A4 前期文献综述的文献库网站（计划改名为 a4-review-library）。综述正文在 a4-review，字色网页在 a4-review-colorlab。
-- 开工先读用户规则：本机 `../a4-review/context/rules.md`，没有就看 <https://github.com/zjut-id-research/a4-review/blob/main/context/rules.md>。本仓库专用的需求仍以 REQUIREMENTS.md 为准。
-- 收尾按 a4-review 的 `.agents/skills/a4-wrapup/SKILL.md` 执行：在 [docs/history/requests.md](docs/history/requests.md) 记录本次的需求和修改，按需更新 a4-review 的规则和 REQUIREMENTS.md，然后提交并推送。本仓库是公开仓库，提交前确认内容能公开。
+- 本仓库维护综述网站设计及文献库的数据与精读。综述写作在 a4-review，字色实验室的设计过程在 a4-review-colorlab。
+- 开工先读用户规则：本机 `../a4-review/context/rules.md`，没有就看 <https://github.com/zjut-id-research/a4-review/blob/main/context/rules.md>。两个网站共用的交付与交互准则见 [docs/design-rules.md](docs/design-rules.md)，本站专用需求见 [REQUIREMENTS.md](REQUIREMENTS.md)。
+- 收尾按 a4-review 的 `.agents/skills/a4-wrapup/SKILL.md` 执行：在 [docs/history/requests.md](docs/history/requests.md) 记录本次的需求和修改，按需更新通用规则、[网站设计规则](docs/design-rules.md)和 REQUIREMENTS.md，然后提交并推送。本仓库是公开仓库，提交前确认内容能公开。
 
 ## 仓库是什么
 
