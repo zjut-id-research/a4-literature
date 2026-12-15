@@ -1,5 +1,7 @@
 # A4 虚实融合文献库
 
+A4 前期文献综述的配套网站之一（计划改名为 a4-review-library）。综述正文在 [a4-review](https://github.com/zjut-id-research/a4-review)，另一个配套网页是 [OST 字色实验室](https://github.com/zjut-id-research/a4-review-colorlab)。
+
 A4 研究一个具体问题：真实背景不断变化时，怎样让人读清眼镜上的短文字，也能看清眼前的事物？网站面向企业设计师和研究团队。企业读者可以查结论、看适用条件、追溯论文。研究人员还可以比较实验设备、任务和测量方法。
 
 ## V6 桌面版
@@ -12,7 +14,7 @@ A4 研究一个具体问题：真实背景不断变化时，怎样让人读清�
 
 ## 接手开发
 
-读 [AI 接手入口与代码地图](AGENTS.md) 和 [两轮需求与验收进度](REQUIREMENTS.md)。论文按 key 查 [论文索引](docs/PAPER-INDEX.md)，历史文档在 `docs/history/`。维护者本机的 a4-literature-hub 是本仓库的克隆，PDF、原图、批注和内部资料放在被忽略的目录里（见 AGENTS.md）。下方备份为 V3 历史版本。
+读 [AI 接手入口与代码地图](AGENTS.md) 和 [两轮需求与验收进度](REQUIREMENTS.md)。用户提过的需求和修改按条记在 [需求与修改日志](docs/history/requests.md)。论文按 key 查 [论文索引](docs/PAPER-INDEX.md)，历史文档在 `docs/history/`。维护者本机的 a4-literature-hub 是本仓库的克隆，PDF、原图、批注和内部资料放在被忽略的目录里（见 AGENTS.md）。下方备份为 V3 历史版本。
 
 ## 运行工程
 
@@ -27,10 +29,10 @@ npm run dev
 
 ## 恢复完整工作资料
 
-维护者登录 GitHub 后在 [Releases](https://github.com/zjut-id-research/a4-literature/releases) 打开名为「A4 完整交接备份」的草稿，标签为 `a4-handoff-20261213`。保留草稿状态，内含仅供内部使用的研究资料。可在空目录执行以下命令取回三个文件。
+维护者登录 GitHub 后在 [Releases](https://github.com/zjut-id-research/a4-review-library/releases) 打开名为「A4 完整交接备份」的草稿，标签为 `a4-handoff-20261213`。保留草稿状态，内含仅供内部使用的研究资料。可在空目录执行以下命令取回三个文件。
 
 ~~~sh
-gh release download a4-handoff-20261213 -R zjut-id-research/a4-literature -p "A4-*.zip"
+gh release download a4-handoff-20261213 -R zjut-id-research/a4-review-library -p "A4-*.zip"
 ~~~
 
 | 文件 | 内容 | SHA-256 |
