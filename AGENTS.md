@@ -2,6 +2,12 @@
 
 先读本文件，再读 [需求与验收](REQUIREMENTS.md)，然后从本轮开始做。企业读者要能讲清研究发现、适用条件和依据，研究者要能追到具体实验。有新反馈时更新需求表里对应的那一行，其他仍然有效的需求保留不动。
 
+## 规则与收尾
+
+- 本仓库是 A4 前期文献综述的文献库网站（计划改名为 a4-review-library）。综述正文在 a4-review，字色网页在 a4-review-colorlab。
+- 开工先读用户规则：本机 `../a4-review/context/rules.md`，没有就看 <https://github.com/zjut-id-research/a4-review/blob/main/context/rules.md>。本仓库专用的需求仍以 REQUIREMENTS.md 为准。
+- 收尾按 a4-review 的 `.agents/skills/a4-wrapup/SKILL.md` 执行：在 [docs/history/requests.md](docs/history/requests.md) 记录本次的需求和修改，按需更新 a4-review 的规则和 REQUIREMENTS.md，然后提交并推送。本仓库是公开仓库，提交前确认内容能公开。
+
 ## 仓库是什么
 
 - 本仓库就是工程本身，本机同级的 `a4-literature-hub` 是它的 git 克隆，不再单向复制。本机改完 `git push`，云端改完本机 `git pull`。开工前先 `git pull`，保存当前改动后再构建。
